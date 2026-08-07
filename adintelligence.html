@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="fonts.css">
+<title>Advertisement data analytics platform — Veronika Hniličková</title>
+<script src="image-slot.js" defer></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; background: #08080a; overflow-x: hidden; }
+  body { scrollbar-width: thin; scrollbar-color: #26262a #08080a; }
+  image-slot { display: block; }
+  @keyframes aiIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 700px) {
+        .meta-table { grid-template-columns: 1fr !important; }
+        .meta-table > div { padding: 13px 18px !important; display: flex; flex-direction: column; gap: 5px; }
+        .meta-table > div > div:last-child { margin-top: 0 !important; }
+      }
+</style>
+</head>
+<body>
+
+<div style="position: relative; min-height: 100vh; color: #c8c8cc; font-family: 'Work Sans', sans-serif; line-height: 1.6;
+    background: radial-gradient(120% 80% at 50% 0%, #141416 0%, #0a0a0b 46%, #060607 100%);">
+
+  <!-- fixed atmosphere -->
+  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+      background: radial-gradient(70% 50% at 50% -6%, rgba(255,255,255,.08), transparent 64%);"></div>
+  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .4;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 64px 64px; -webkit-mask-image: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 78%); mask-image: radial-gradient(120% 80% at 50% 0%, #000 20%, transparent 78%);"></div>
+
+  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(85% 55% at 50% 100%, rgba(255,255,255,.16), transparent 72%);"></div>
+  <div style="position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .22; background: url('grain.png') repeat; background-size: 200px 200px;"></div>
+
+  <!-- top bar -->
+  <div style="position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px; background: linear-gradient(#08080acc, #08080a00); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);">
+    <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+        font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #E9582E; font-weight: 400;">
+      <span style="font-size: 15px; line-height: 1;">←</span> Back to all work
+    </a>
+    <div style="text-align: right;">
+      <div style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 15px; color: #e4e4e6;">Veronika Hniličková</div>
+      <div style="font-size: 8.5px; letter-spacing: .3em; text-transform: uppercase; color: #6e6e72; margin-top: 3px;">Product Designer</div>
+    </div>
+  </div>
+
+  <!-- content column -->
+  <main style="position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 40px 120px;">
+
+    <!-- hero -->
+    <header style="padding: 70px 0 0; animation: aiIn .7s cubic-bezier(.2,.7,.2,1) both;">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: #7a7a7e; font-weight: 400;">
+        Advertisement data analytics platform
+      </div>
+      <h1 style="font-family: 'Nyght Serif', serif; font-weight: 500; font-size: clamp(34px, 5.4vw, 66px); line-height: 1.06; letter-spacing: -.01em; color: #ececee; margin: 26px 0 0; max-width: 18ch;">
+        Raising a data analytics platform's design and strategy <em style="font-style: italic; color: #ffffff;">maturity</em>.
+      </h1>
+      <p style="font-size: clamp(16px, 1.5vw, 19px); color: #a0a0a6; max-width: 62ch; margin: 26px 0 0; font-weight: 300;">
+        An <strong style="color: #c8c8cc; font-weight: 500;">enterprise ad-intelligence platform</strong>, where customers track competitor spend, analyse market allocation and monitor ad airings across very large datasets. A powerful product that had grown feature by feature, with direction set largely on assumption and feedback, with no shared design system underneath. I was brought in to raise its product design and strategy maturity, first through a focused one-month diagnostic, then an ongoing transformation.
+      </p>
+    </header>
+
+    <!-- meta strip -->
+    <div class="meta-table" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; margin: 48px 0 0; border: 1px solid #1e1e22; border-radius: 14px; overflow: hidden; background: #1e1e22;">
+      <div style="padding: 18px 20px; background: #0c0c0e;">
+        <div style="font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: #76767a;">Sector</div>
+        <div style="font-size: 14px; color: #ececee; margin-top: 7px; font-weight: 400;">Ad intelligence · Media monitoring · Analytics</div>
+      </div>
+      <div style="padding: 18px 20px; background: #0c0c0e;">
+        <div style="font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: #76767a;">Platform</div>
+        <div style="font-size: 14px; color: #ececee; margin-top: 7px; font-weight: 400;">Enterprise web app · desktop-first SaaS</div>
+      </div>
+      <div style="padding: 18px 20px; background: #0c0c0e;">
+        <div style="font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: #76767a;">Scope</div>
+        <div style="font-size: 14px; color: #ececee; margin-top: 7px; font-weight: 400;">Diagnostic · Research · Design system · Product strategy</div>
+      </div>
+      <div style="padding: 18px 20px; background: #0c0c0e;">
+        <div style="font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: #76767a;">Duration</div>
+        <div style="font-size: 14px; color: #ececee; margin-top: 7px; font-weight: 400;">Oct 2025 – July 2026</div>
+      </div>
+      <div style="padding: 18px 20px; background: #0c0c0e;">
+        <div style="font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: #76767a;">Type</div>
+        <div style="font-size: 14px; color: #ececee; margin-top: 7px; font-weight: 400;">Client project</div>
+      </div>
+    </div>
+
+    <!-- hero visual -->
+    <figure style="margin: 30px 0 0;">
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #1e1e22; box-shadow: 0 40px 120px rgba(0,0,0,.5);">
+        <image-slot id="ai-hero" style="width: 100%; height: clamp(280px, 42vw, 540px);" shape="rect" placeholder="Landscape Analysis View — abstracted platform visual"></image-slot>
+      </div>
+      <figcaption style="font-size: 11px; color: #76767a; margin-top: 12px; letter-spacing: .04em;">Presented partially anonymised; no real data, abstracted view.</figcaption>
+    </figure>
+
+    <!-- the challenge -->
+    <section style="margin: 96px 0 0;">
+      <div style="display: flex; align-items: baseline; gap: 14px;">
+        <span style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 16px; color: #E9582E;">01</span>
+        <h2 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 16px; color: #E9582E; margin: 0;">The challenge</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 30px;">
+        <div style="border-top: 1px solid #28282e; padding-top: 18px;">
+          <h3 style="font-size: 17px; font-weight: 400; color: #ececee; margin: 0;">Assumption-driven decisions</h3>
+          <p style="font-size: 14.5px; color: #989aa0; margin: 10px 0 0; font-weight: 300;">Direction leaned on opinion and individual clients' feedback, with no steady practice for validating what users actually needed.</p>
+        </div>
+        <div style="border-top: 1px solid #28282e; padding-top: 18px;">
+          <h3 style="font-size: 17px; font-weight: 400; color: #ececee; margin: 0;">No scalable design foundation</h3>
+          <p style="font-size: 14.5px; color: #989aa0; margin: 10px 0 0; font-weight: 300;">The interface had grown without a unifying system, creating inconsistency, friction and slow development.</p>
+        </div>
+        <div style="border-top: 1px solid #28282e; padding-top: 18px;">
+          <h3 style="font-size: 17px; font-weight: 400; color: #ececee; margin: 0;">Two very different user modes</h3>
+          <p style="font-size: 14.5px; color: #989aa0; margin: 10px 0 0; font-weight: 300;">The same product had to serve deep-analysis users and quick-answer users — a hypothesis that needed testing, not assuming.</p>
+        </div>
+      </div>
+      <p style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: clamp(18px, 2vw, 23px); color: #d6d6da; max-width: 52ch; margin: 40px 0 0; line-height: 1.5;">
+        The throughline across both phases: replace assumptions with evidence, and give the product the <em style="font-style: italic; color: #ffffff;">systematic foundations</em> it didn't yet have.
+      </p>
+    </section>
+
+    <!-- selected work -->
+    <section style="margin: 100px 0 0;">
+      <div style="display: flex; align-items: baseline; gap: 14px;">
+        <span style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 16px; color: #E9582E;">02</span>
+        <h2 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 16px; color: #E9582E; margin: 0;">Selected work</h2>
+      </div>
+
+      <!-- work 1 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; margin-top: 40px;">
+        <div>
+          <div style="font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #7a7a7e; font-weight: 400;">Phase 1 · Oct–Nov 2025</div>
+          <h3 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-size: clamp(24px, 2.6vw, 32px); color: #ececee; margin: 12px 0 0; line-height: 1.15;">Product diagnostic</h3>
+          <p style="font-size: 15.5px; color: #989aa0; margin: 16px 0 0; font-weight: 300;">A focused assessment across product, design and intelligent automation. I contributed stakeholder and customer interviews, a UX/UI audit, proto-personas, journey maps and exploratory design visions — feeding a prioritised set of recommendations and a clear <em style="color: #ffffff; font-style: italic;">product North Star</em> for the year ahead.</p>
+        </div>
+        <image-slot id="ai-work1" style="width: 100%; height: clamp(220px, 26vw, 320px);" shape="rounded" radius="14" placeholder="Diagnostic — audit, journey maps, recommendations (abstracted)"></image-slot>
+      </div>
+
+      <!-- work 2 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; margin-top: 64px;">
+        <image-slot id="ai-work2" style="width: 100%; height: clamp(220px, 26vw, 320px); order: -1;" shape="rounded" radius="14" placeholder="Design-system foundations, tokens &amp; components (abstracted)"></image-slot>
+        <div>
+          <div style="font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #7a7a7e; font-weight: 400;">Design foundations</div>
+          <h3 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-size: clamp(24px, 2.6vw, 32px); color: #ececee; margin: 12px 0 0; line-height: 1.15;">Design system &amp; DesignOps from scratch</h3>
+          <p style="font-size: 15.5px; color: #989aa0; margin: 16px 0 0; font-weight: 300;">In Phase 2 I built the platform's first design system: foundations, tokens and a documented component library. I embedded design into the product development lifecycle with a lightweight <em style="color: #ffffff; font-style: italic;">DesignOps workflow</em>. It's now in active use by engineering, making development faster and more consistent.</p>
+        </div>
+      </div>
+
+      <!-- work 3 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; margin-top: 64px;">
+        <div>
+          <div style="font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #7a7a7e; font-weight: 400;">Research insights → strategy</div>
+          <h3 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-size: clamp(24px, 2.6vw, 32px); color: #ececee; margin: 12px 0 0; line-height: 1.15;">Structured research for roadmap prioritisation</h3>
+          <p style="font-size: 15.5px; color: #989aa0; margin: 16px 0 0; font-weight: 300;">To replace assumption-driven decisions with validated insight, together with a researcher, we ran <em style="color: #ffffff; font-style: italic;">in-depth interviews</em> across both customer segments: a deliberate mix of novice to advanced users spanning buyer, analyst, executive, seller and researcher roles. We launched a <em style="color: #ffffff; font-style: italic;">quantitative survey</em> right after.</p>
+          <p style="font-size: 15.5px; color: #989aa0; margin: 16px 0 0; font-weight: 300;">Synthesising that research into the roadmap: validating the core persona hypothesis (<em style="color: #ffffff; font-style: italic;">deep-analysis users vs. quick-answer users</em>), identifying the outliers that don't fit the model, and using insights to shape and prioritise what features and initiatives come next.</p>
+        </div>
+        <image-slot id="ai-work3" style="width: 100%; height: clamp(220px, 26vw, 320px);" shape="rounded" radius="14" placeholder="Research synthesis across segments (abstracted)"></image-slot>
+      </div>
+
+      <!-- work 5 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; margin-top: 64px;">
+        <div>
+          <div style="font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #7a7a7e; font-weight: 400;">Product design</div>
+          <h3 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-size: clamp(24px, 2.6vw, 32px); color: #ececee; margin: 12px 0 0; line-height: 1.15;">Quick improvements &amp; exploration</h3>
+          <p style="font-size: 15.5px; color: #989aa0; margin: 16px 0 0; font-weight: 300;">Alongside the strategy work, I turned audit quick wins into concrete UX improvements — tickets put directly in development. I also ideated next-generation features, including a <em style="color: #ffffff; font-style: italic;">personalised homepage concept</em> with AI insights — concept-tested with users before any code to cut time-to-value.</p>
+        </div>
+        <image-slot id="ai-work5" style="width: 100%; height: clamp(220px, 26vw, 320px); order: -1;" shape="rounded" radius="14" placeholder="Personalised homepage concept (abstracted)"></image-slot>
+      </div>
+    </section>
+
+    <!-- outcomes -->
+    <section style="margin: 100px 0 0;">
+      <div style="display: flex; align-items: baseline; gap: 14px;">
+        <span style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 16px; color: #E9582E;">03</span>
+        <h2 style="font-family: 'Nyght Serif', serif; font-weight: 300; font-style: normal; font-size: 16px; color: #E9582E; margin: 0;">Outcomes &amp; impact</h2>
+      </div>
+      <ul style="list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 1px;">
+        <li style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #26262a;">
+          <span style="display: flex; align-items: flex-start; min-width: 24px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top: 3px;" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="4" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="1.5" fill="#E9582E"></circle></svg></span>
+          <span style="font-size: 15.5px; color: #c6c6cc;">Delivered a diagnostic that <strong style="color: #f4f4f6; font-weight: 600;">reframed the product's direction</strong> — a North Star and prioritised recommendations across product, design and automation.</span>
+        </li>
+        <li style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #26262a;">
+          <span style="display: flex; align-items: flex-start; min-width: 24px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top: 3px;" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="4" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="1.5" fill="#E9582E"></circle></svg></span>
+          <span style="font-size: 15.5px; color: #c6c6cc;">Stood up the platform's <strong style="color: #f4f4f6; font-weight: 600;">first design system and DesignOps practice</strong>, now in active use by engineering.</span>
+        </li>
+        <li style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #26262a;">
+          <span style="display: flex; align-items: flex-start; min-width: 24px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top: 3px;" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="4" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="1.5" fill="#E9582E"></circle></svg></span>
+          <span style="font-size: 15.5px; color: #c6c6cc;">Replaced assumption-driven decisions with <strong style="color: #f4f4f6; font-weight: 600;">validated research</strong> (interviews + a survey), now feeding the roadmap.</span>
+        </li>
+        <li style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #26262a;">
+          <span style="display: flex; align-items: flex-start; min-width: 24px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top: 3px;" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="4" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="1.5" fill="#E9582E"></circle></svg></span>
+          <span style="font-size: 15.5px; color: #c6c6cc;"><strong style="color: #f4f4f6; font-weight: 600;">Validated the core persona model</strong> (deep analysis vs. quick answers) and surfaced outliers, sharpening upcoming priorities.</span>
+        </li>
+        <li style="display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid #26262a; border-bottom: 1px solid #26262a;">
+          <span style="display: flex; align-items: flex-start; min-width: 24px;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top: 3px;" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="4" stroke="#E9582E" stroke-width="1.2"></circle><circle cx="8" cy="8" r="1.5" fill="#E9582E"></circle></svg></span>
+          <span style="font-size: 15.5px; color: #c6c6cc;"><strong style="color: #f4f4f6; font-weight: 600;">Shipped early UX improvements and concept-tested next-gen features before build</strong>, aimed at reducing time-to-value.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- what I learned -->
+    <section style="margin: 96px 0 0; padding: 44px clamp(24px, 4vw, 56px); border-radius: 6px 30px 30px 30px; border: 1px solid #26262c;
+        background: radial-gradient(120% 140% at 12% 0%, rgba(255,255,255,.06), #0c0c0e 62%);">
+      <div style="font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #9a9aa0; font-weight: 400;">What I learned</div>
+      <p style="font-family: 'Nyght Serif', serif; font-weight: 300; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.32; color: #f2f2f4; max-width: 32ch; margin: 18px 0 0; letter-spacing: -.005em">
+        The core challenge is the tension between massive data <em style="font-style: italic; color: #ffffff;">volume</em> and immediate <em style="font-style: italic; color: #ffffff;">discoverability</em>. Taking one enormous dataset and presenting it differently for people who want depth and people who want a quick answer can be a tricky challenge.
+      </p>
+    </section>
+
+    <!-- footer nav -->
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 72px; padding-top: 28px; border-top: 1px solid #26262a;">
+      <a href="index.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E9582E; font-weight: 400;">
+        <span style="font-size: 15px;">←</span> All work
+      </a>
+      <a href="booxy.html" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E9582E; font-weight: 400;">
+        Next project <span style="font-size: 15px;">→</span>
+      </a>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

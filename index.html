@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="fonts.css">
+<title>Veronika Hniličková — Product Designer</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #08080a; overflow: hidden; }
+  @keyframes ldr { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="stage" style="position: fixed; inset: 0; overflow: hidden; background: radial-gradient(130% 120% at 50% 42%, #161618 0%, #0a0a0b 58%, #060607 100%);
+    font-family: 'Work Sans', sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;">
+
+  <!-- faint grid -->
+  <div style="position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 6vw 6vw; -webkit-mask-image: radial-gradient(125% 105% at 50% 46%, #000 30%, transparent 92%); mask-image: radial-gradient(125% 105% at 50% 46%, #000 30%, transparent 92%);"></div>
+
+  <!-- bottom glow -->
+  <div style="position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(85% 55% at 50% 100%, rgba(255,255,255,.06), transparent 72%);"></div>
+
+  <!-- grain -->
+  <div style="position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .22;
+      background: url('grain.png') repeat; background-size: 200px 200px;"></div>
+
+  <!-- window layer (subdivided columns for smooth bending) -->
+  <div id="layer" style="position: absolute; inset: 0; z-index: 2; perspective: 1500px; transform-style: preserve-3d; opacity: 0;">
+    <article data-node data-p="0" data-num="01" data-title="Inclusive dating app"></article>
+    <article data-node data-p="1" data-num="02" data-title="Nordic banking system"></article>
+    <article data-node data-p="2" data-num="03" data-title="Advertisement data analytics platform"></article>
+    <article data-node data-p="3" data-num="04" data-title="Booxy reading app"></article>
+    <article data-node data-p="4" data-num="05" data-title="Online eGovernmental portal"></article>
+    <article data-node data-p="0" data-num="01" data-title="Inclusive dating app"></article>
+    <article data-node data-p="1" data-num="02" data-title="Nordic banking system"></article>
+    <article data-node data-p="2" data-num="03" data-title="Advertisement data analytics platform"></article>
+    <article data-node data-p="3" data-num="04" data-title="Booxy reading app"></article>
+    <article data-node data-p="4" data-num="05" data-title="Online eGovernmental portal"></article>
+    <article data-node data-p="0" data-num="01" data-title="Inclusive dating app"></article>
+    <article data-node data-p="1" data-num="02" data-title="Nordic banking system"></article>
+    <article data-node data-p="2" data-num="03" data-title="Advertisement data analytics platform"></article>
+    <article data-node data-p="3" data-num="04" data-title="Booxy reading app"></article>
+    <article data-node data-p="4" data-num="05" data-title="Online eGovernmental portal"></article>
+  </div>
+
+  <!-- name, top-left -->
+  <header id="header" style="position: absolute; top: 0; left: 0; z-index: 6000; padding: clamp(20px, 4.5vw, 30px) clamp(20px, 5vw, 36px); pointer-events: none; opacity: 0;">
+    <div style="font-family: 'Nyght Serif', serif; font-style: normal; font-weight: 300; font-size: clamp(19px, 5vw, 23px); color: #f4f4f5; line-height: 1.1;">Veronika Hniličková</div>
+    <div style="font-family: 'Work Sans', sans-serif; font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: #6e6e72; margin-top: 8px;">Product Designer</div>
+  </header>
+
+  <!-- focused project label, bottom center -->
+  <div id="label" style="position: absolute; left: 50%; bottom: 44px; z-index: 6000; pointer-events: none; cursor: pointer; opacity: 0; transform: translateX(-50%) translateY(8px); transition: opacity .3s ease, transform .3s ease;
+      display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 100px; max-width: calc(100vw - 24px);
+      background: rgba(20,20,23,.88); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 14px 44px rgba(0,0,0,.5);">
+    <span id="labelThumb" style="width: 38px; height: 38px; border-radius: 100px; flex-shrink: 0; transition: opacity .16s ease; background: linear-gradient(135deg, #26262b, #131316) center / cover no-repeat;"></span>
+    <span id="labelTitle" style="font-family: 'Work Sans', sans-serif; font-size: 15px; font-weight: 500; letter-spacing: .01em; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(64vw, 380px); transition: opacity .16s ease;">Title</span>
+  </div>
+
+  <!-- tiny loader while card art decodes -->
+  <div id="loader" style="position: absolute; left: 50%; top: 50%; z-index: 6500; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.12); border-top-color: rgba(255,255,255,.55); animation: ldr .9s linear infinite;"></div>
+
+  <!-- open transition curtain -->
+  <div id="curtain" style="position: absolute; inset: 0; z-index: 7000; pointer-events: none; opacity: 0; background: radial-gradient(120% 120% at 50% 45%, #141416, #060607 70%);"></div>
+</div>
+
+<script>
+'use strict';
+
+// design-time tweakables (defaults from the Claude Design prop panel)
+const CONFIG = {
+  focusMode: 'hover',      // 'hover' | 'center'
+  cardSkew: 0,
+  helixRadius: 1.2,
+  angleGap: 0.84,
+  vGap: 0.42,
+  camDistance: 8,
+  focalLength: 6,
+  lensWidth: 3,
+  frontFlatten: 0.6,
+  windowTilt: 0,
+  windowSize: 120,
+  windowWidth: 310,
+  windowRotate: 0,
+  stripHeight: 1.7,
+  autoSpeed: 0.2,
+  maxScrollSpeed: 5,
+  camPitch: 9,
+  backVisibility: 0.2,
+};
+
+class HelixPortfolio {
+  constructor() {
+    this.props = CONFIG;
+    this.stage = document.getElementById('stage');
+    this.layer = document.getElementById('layer');
+    this.header = document.getElementById('header');
+    this.label = document.getElementById('label');
+    this.labelTitle = document.getElementById('labelTitle');
+    this.labelThumb = document.getElementById('labelThumb');
+    this.loader = document.getElementById('loader');
+    this.curtain = document.getElementById('curtain');
+
+    this.PROJECTS = [];
+    this.nodes = Array.from(this.layer.querySelectorAll('[data-node]'));
+    this.N = this.nodes.length;
+
+    // frame geometry + subdivision for smooth bending.
+    // RES: internal supersampling — the flat card content is laid out at 2×
+    // and the bend-warp scales it DOWN to screen size, so the browser
+    // rasterizes plenty of texture detail instead of upscaling a small layer
+    this.RES = 2;
+    this.Wf = 340 * this.RES; this.Hf = 200 * this.RES;
+    this.K = 9;                     // sub-segments per frame along the strip
+    this.colW = this.Wf / this.K;
+
+    // each frame = K column-slices, each clipping a band of the SAME
+    // full-frame content, so the window bends smoothly across the curve
+    this.frames = this.nodes.map((article, idx) => {
+      const p = parseInt(article.getAttribute('data-p') || String(idx), 10);
+      const num = article.getAttribute('data-num') || '';
+      const title = article.getAttribute('data-title') || '';
+      if (!this.PROJECTS[p]) this.PROJECTS[p] = { num, title };
+      article.innerHTML = '';
+      article.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;opacity:0;will-change:opacity,filter;pointer-events:none;';
+      const columns = [];
+      for (let k = 0; k < this.K; k++) {
+        const col = document.createElement('div');
+        col.style.cssText = `position:absolute;left:0;top:0;width:${this.colW}px;height:${this.Hf}px;transform-origin:0 0;overflow:hidden;will-change:transform;`;
+        const content = document.createElement('div');
+        content.style.cssText = `position:absolute;top:0;left:${-k * this.colW}px;width:${this.Wf}px;height:${this.Hf}px;`;
+        const win = document.createElement('div');
+        win.setAttribute('data-window', '');
+        win.dataset.fi = String(idx);
+        const R = this.RES;
+        win.style.cssText = `position:absolute;left:50%;top:50%;width:${300*R}px;height:${200*R}px;transform:translate(-50%,-50%);border:${R}px solid rgba(255,255,255,.08);border-radius:${12*R}px;box-shadow:inset 0 0 ${30*R}px rgba(255,255,255,.04);background:rgba(16,16,18,.3);overflow:hidden;pointer-events:auto;`;
+        win.innerHTML =
+          `<div data-media style="position:absolute;inset:0;background:linear-gradient(135deg, #1c1c1f, #111113);">`
+          + `<div style="position:absolute;inset:0;background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 ${9*R}px, transparent ${9*R}px ${20*R}px);"></div>`
+          + `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${9*R}px;">`
+          + `<span style="font-family:'Nyght Serif',serif;font-style:normal;font-weight:300;font-size:${42*R}px;color:rgba(230,240,252,.16);">${num}</span>`
+          + `<span style="font-family:'Work Sans',sans-serif;font-size:${9*R}px;letter-spacing:.3em;text-transform:uppercase;color:rgba(235,235,240,.3);">${title}</span>`
+          + `</div></div>`
+          + `<div data-dim style="position:absolute;inset:0;background:#0a0a0c;opacity:0;pointer-events:none;"></div>`;
+        content.appendChild(win);
+        col.appendChild(content);
+        article.appendChild(col);
+        columns.push({ el: col, win, dim: win.querySelector('[data-dim]') });
+      }
+      return { article, columns, p, lift: 0 };
+    });
+
+    this.coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    this.rot = -0.85; this.vel = 0; this.dragging = false;
+    this.focusIndex = -1; this.frontIndex = -1; this.dolly = 0.9;
+    this.opening = false; this.introActive = true;
+
+    this.measure();
+    if (this.label) this.label.addEventListener('click', () => {
+      if (!this.opening && this.labelIndex >= 0) this.open(this.labelIndex);
+    });
+    window.addEventListener('resize', this._onResize = () => this.measure());
+
+    this.stage.addEventListener('wheel', (e) => {
+      if (this.opening) return;
+      e.preventDefault();
+      this.vel += e.deltaY * 0.00055;
+      const cap = this.maxVel ?? 0.001;
+      this.vel = Math.max(-cap, Math.min(cap, this.vel));
+    }, { passive: false });
+
+    let down = false, lx = 0, ly = 0, sx0 = 0, sy0 = 0, moved = false;
+    this.stage.addEventListener('pointerdown', (e) => {
+      if (this.opening) return;
+      down = true; this.dragging = true; lx = e.clientX; ly = e.clientY; sx0 = e.clientX; sy0 = e.clientY; moved = false;
+      this.stage.style.cursor = 'grabbing';
+      this.stage.setPointerCapture && this.stage.setPointerCapture(e.pointerId);
+    });
+    this.stage.addEventListener('pointermove', (e) => {
+      if (this.opening) return;
+      this._px = e.clientX; this._py = e.clientY;
+      if (down) {
+        const d = (e.clientX - lx) + (e.clientY - ly);
+        this.rot -= d * 0.011;
+        this.vel = -d * 0.003 * 0.4 + this.vel * 0.6;
+        const cap = this.maxVel ?? 0.001;
+        this.vel = Math.max(-cap, Math.min(cap, this.vel));
+        lx = e.clientX; ly = e.clientY;
+        if (Math.abs(e.clientX - sx0) + Math.abs(e.clientY - sy0) > 6) moved = true;
+      } else if (this.mode === 'hover') {
+        this.hitHover(e.clientX, e.clientY);
+      }
+    });
+    const up = (e) => {
+      if (down && !moved && !this.opening) {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        // clicking the bottom label opens its case study (pointer capture
+        // would otherwise eat the label's own click)
+        if (this.label && el && this.label.contains(el) && this.labelIndex >= 0) {
+          this.open(this.labelIndex);
+        } else {
+          let target = this.focusIndex;
+          if (this.mode === 'hover') {
+            const win = el && el.closest ? el.closest('[data-window]') : null;
+            target = win ? parseInt(win.dataset.fi, 10) : -1;
+          }
+          // touch: first tap focuses (lift + label), second tap opens
+          if (this.coarse && this.mode === 'hover' && target !== this.focusIndex) this.setFocus(target);
+          else if (target >= 0) this.open(target);
+        }
+      }
+      down = false; this.dragging = false;
+      this.stage.style.cursor = this.mode === 'hover' ? 'default' : 'grab';
+    };
+    this.stage.addEventListener('pointerup', up);
+    this.stage.addEventListener('pointercancel', () => { down = false; this.dragging = false; });
+    this.stage.addEventListener('pointerleave', () => { this._px = this._py = undefined; if (!down && this.mode === 'hover') this.setFocus(-1); });
+
+    this.frame(16);            // immediate static paint (robust to throttled rAF)
+    this.startWhenReady();
+  }
+
+  // Case-study hero images (uploaded image-slots or static files) become the
+  // card art. All URLs are decoded BEFORE the intro plays (loader gate).
+  async preloadArt() {
+    const HERO = { 0: 'mg-hero', 1: 'nb-hero', 2: 'ai-hero', 3: 'bx-hero', 4: 'gov-hero' };
+    const urls = {};
+    Object.entries(HERO).forEach(([i, id]) => { urls[i] = `images/${id}.webp`; });
+    this.cardArt = {};
+    await Promise.all(Object.entries(urls).map(([i, u]) => new Promise((res) => {
+      const im = new Image();
+      const to = setTimeout(res, 4000);
+      im.onload = () => { clearTimeout(to); this.putArt(+i, u, im.naturalWidth, im.naturalHeight); res(); };
+      im.onerror = () => { clearTimeout(to); res(); };
+      im.src = u;
+    })));
+  }
+
+  putArt(pi, url, iw, ih) {
+    this.cardArt[pi] = url;
+    this.artDim = this.artDim || {};
+    if (iw && ih) this.artDim[pi] = { iw, ih };
+    this.frames.forEach((fr) => {
+      if (fr.p !== pi) return;
+      fr.columns.forEach((c) => {
+        const media = c.win && c.win.querySelector('[data-media]');
+        if (!media) return;
+        media.innerHTML = '';
+        media.style.background = `url("${url}") center / cover no-repeat`;
+      });
+    });
+    this.fitArt();
+  }
+
+  // The flat card content is stretched vertically by stripH when projected
+  // onto the helix, so plain `cover` renders images distorted. Pre-squash the
+  // background by that factor: crop as if the window were stripH× taller,
+  // then compress vertically so it reads undistorted on screen.
+  fitArt() {
+    if (!this.frames || !this.artDim) return;
+    const R = this.RES || 1;
+    const V = this.stripH ?? 1.7, w = (this.winWidth ?? 310) * R, h = (this.winSize ?? 120) * R;
+    Object.keys(this.artDim).forEach((pi) => {
+      const d = this.artDim[pi];
+      const s = Math.max(w / d.iw, (h * V) / d.ih);
+      const bw = (d.iw * s).toFixed(2), bh = (d.ih * s / V).toFixed(2);
+      this.frames.forEach((fr) => {
+        if (fr.p !== +pi) return;
+        fr.columns.forEach((c) => {
+          const media = c.win && c.win.querySelector('[data-media]');
+          if (media) media.style.backgroundSize = `${bw}px ${bh}px`;
+        });
+      });
+    });
+  }
+
+  startWhenReady() {
+    const go = () => {
+      this.G = window.gsap || null;
+      if (this.G) {
+        // keep timelines on wall-clock time: with default lag smoothing a
+        // throttled rAF (background tab / low-power mode) plays the intro
+        // in extreme slow motion and the header/label never appear
+        this.G.ticker.lagSmoothing(0);
+        this._tick = (t, dt) => this.frame(Math.min(48, dt || 16));
+        this.G.ticker.add(this._tick);
+      } else {
+        const loop = (t) => { const dt = Math.min(48, t - (this._lt || t)); this._lt = t; this.frame(dt); this._raf = requestAnimationFrame(loop); };
+        this._raf = requestAnimationFrame(loop);
+      }
+      const started = performance.now();
+      this.preloadArt().then(() => {
+        const wait = Math.max(0, 450 - (performance.now() - started));
+        setTimeout(() => this.runIntro(), wait);
+      });
+    };
+    if (window.gsap) return go();
+    let tries = 0;
+    const poll = () => { if (window.gsap || tries++ > 80) go(); else setTimeout(poll, 25); };
+    poll();
+  }
+
+  runIntro() {
+    const done = () => { this.introActive = false; this.updateLabel(); };
+    const G = this.G;
+    if (!G) {
+      this.rot = 0; this.dolly = 1;
+      if (this.loader) this.loader.style.display = 'none';
+      if (this.layer) this.layer.style.opacity = '1';
+      if (this.header) this.header.style.opacity = '1';
+      return done();
+    }
+    const tl = G.timeline({ onComplete: done });
+    tl.to(this.loader, { opacity: 0, duration: 0.3, onComplete: () => { this.loader.style.display = 'none'; } }, 0);
+    tl.to(this, { rot: 0, dolly: 1, duration: 1.6, ease: 'power3.out' }, 0.1);
+    tl.to(this.layer, { opacity: 1, duration: 0.9, ease: 'power1.out' }, 0.1);
+    tl.to(this.header, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 0.55);
+  }
+
+  measure() {
+    if (!this.stage) return;
+    const r = this.stage.getBoundingClientRect();
+    this.W = r.width; this.H = r.height;
+    const mob = this.W < 760;
+    this.cx = this.W * 0.5;
+    this.cy = this.H * 0.46 - 100;
+
+    this.mode = this.props.focusMode ?? 'hover';
+    this.R = this.props.helixRadius ?? 1.2;
+    this.angleGap = this.props.angleGap ?? 0.84;
+    this.vGap = this.props.vGap ?? 0.42;
+    this.skew = this.props.cardSkew ?? 0;
+    this.baseY = -0.8;
+    this.centerIndex = Math.floor(this.N / 2);
+
+    this.camDist = this.props.camDistance ?? 8;
+    this.focal = this.props.focalLength ?? 6;
+    this.lens = this.props.lensWidth ?? 3;
+    this.flat = this.props.frontFlatten ?? 0.6;
+    this.winTilt = this.props.windowTilt ?? 0;
+    this.winRotate = this.props.windowRotate ?? 0;
+    this.winSize = this.props.windowSize ?? 120;
+    this.winWidth = this.props.windowWidth ?? 310;
+    this.camY = -0.45;
+    this.pitch = (this.props.camPitch ?? 9) * Math.PI / 180;
+    this.backVis = this.props.backVisibility ?? 0.55;
+    this.auto = (this.props.autoSpeed ?? 0.2) * 0.001;
+    this.maxVel = (this.props.maxScrollSpeed ?? 5) * 0.001;
+    this.stripH = this.props.stripHeight ?? 1.7;
+
+    // portrait: bigger ring so the front card fills most of the width and the
+    // helix wraps dramatically past the screen edges (the label sits lower)
+    this.pxH = this.W * (mob ? 0.72 : 0.40);
+    this.pxV = this.H * (mob ? 0.50 : 0.52);
+    if (mob) this.cy = this.H * 0.45 - 40;
+    if (this.label) this.label.style.bottom = mob ? '22px' : '44px';
+
+    const ASPECT = 1.7;
+    this.worldChord = 2 * this.R * Math.sin(this.angleGap * 0.5);
+    this.hh = this.worldChord * this.pxH / (2 * ASPECT * this.pxV) * this.stripH;
+
+    this.applyWindows();
+    this.applyFocusVisual();
+  }
+
+  applyWindows() {
+    if (!this.frames) return;
+    const R = this.RES || 1;
+    const s = this.winSize * R, w = this.winWidth * R, t = this.winTilt, r = this.winRotate;
+    this.frames.forEach((fr) => {
+      fr.columns.forEach((c) => {
+        c.win.style.width = w + 'px';
+        c.win.style.height = s + 'px';
+        c.win.style.transform = `translate(-50%, -50%) rotateX(${r}deg) rotate(${t}deg)`;
+      });
+    });
+    this.fitArt();
+  }
+
+  applyFocusVisual() {
+    if (!this.frames) return;
+    this.frames.forEach((fr, i) => {
+      const on = i === this.focusIndex;
+      fr.columns.forEach((c) => {
+        c.win.style.borderColor = on ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.08)';
+      });
+    });
+  }
+
+  setFocus(i) {
+    if (i === this.focusIndex) return;
+    this.focusIndex = i;
+    this.applyFocusVisual();
+    this.updateLabel();
+  }
+
+  updateLabel() {
+    if (!this.label || this.introActive) return;
+    // hovering a card overrides; otherwise show the most-prominent (front) card
+    const di = this.focusIndex >= 0 ? this.focusIndex : this.frontIndex;
+    const pi = di >= 0 && this.frames && this.frames[di] ? this.frames[di].p : -1;
+    if (pi >= 0 && this.PROJECTS[pi]) {
+      // apply reads the LATEST target so a pending crossfade timer can never
+      // land on a stale project or leave the pill empty
+      const apply = () => {
+        const q = this.PROJECTS[this._labelPi];
+        if (!q) return;
+        if (this.labelTitle) { this.labelTitle.textContent = q.title; this.labelTitle.style.opacity = '1'; }
+        if (this.labelThumb) {
+          const art = this.cardArt && this.cardArt[this._labelPi];
+          this.labelThumb.style.backgroundImage = art ? `url("${art}")` : 'linear-gradient(135deg, #26262b, #131316)';
+          this.labelThumb.style.opacity = '1';
+        }
+      };
+      const changed = this._labelPi !== undefined && this._labelPi !== pi;
+      this._labelPi = pi;
+      if (changed && this.label.style.opacity === '1' && !this._labelTimer) {
+        this._labelTimer = setTimeout(() => { this._labelTimer = null; apply(); }, 170);
+        if (this.labelTitle) this.labelTitle.style.opacity = '0';
+        if (this.labelThumb) this.labelThumb.style.opacity = '0';
+      } else if (!this._labelTimer) apply();
+      this.labelIndex = di;
+      this.label.style.pointerEvents = 'auto';
+      this.label.style.opacity = '1';
+      this.label.style.transform = 'translateX(-50%) translateY(0)';
+    } else {
+      this.labelIndex = -1;
+      this.label.style.pointerEvents = 'none';
+      this.label.style.opacity = '0';
+      this.label.style.transform = 'translateX(-50%) translateY(8px)';
+    }
+  }
+
+  hitHover(x, y) {
+    const el = document.elementFromPoint(x, y);
+    const win = el && el.closest ? el.closest('[data-window]') : null;
+    const fi = win ? parseInt(win.dataset.fi, 10) : -1;
+    this.setFocus(Number.isFinite(fi) ? fi : -1);
+    this.stage.style.cursor = fi >= 0 ? 'pointer' : 'grab';
+  }
+
+  open(i) {
+    if (this.opening || i < 0) return;
+    this.opening = true;
+    if (this.curtain) this.curtain.style.background = `radial-gradient(120% 120% at 50% 45%, #1c1c1f, #060607 72%)`;
+    const N = this.N;
+    let want = i - this.centerIndex;
+    const k = Math.round((this.rot - want) / N);
+    want += k * N;
+    const pages = { 0: 'mingly.html', 1: 'nordic-bank.html', 2: 'adintelligence.html', 3: 'booxy.html', 4: 'egov-justice.html' };
+    const pi = this.frames && this.frames[i] ? this.frames[i].p : i % 5;
+    const nav = () => { window.location.href = pages[pi]; };
+    const G = this.G || window.gsap;
+    if (G) {
+      const tl = G.timeline({ onComplete: nav });
+      tl.to(this, { rot: want, dolly: 1.8, duration: 0.64, ease: 'power2.inOut' }, 0);
+      tl.to([this.label, this.header].filter(Boolean), { opacity: 0, duration: 0.3 }, 0);
+      tl.to(this.curtain, { opacity: 1, duration: 0.5 }, 0.2);
+    } else {
+      this.dolly = 1.6;
+      if (this.curtain) this.curtain.style.opacity = '1';
+      setTimeout(nav, 520);
+    }
+  }
+
+  // facing -> visibility. Front of the helix is brightest; the back stays
+  // dimly visible (down to backVis) instead of being culled.
+  faceA(facing) {
+    const front = (facing + 1) / 2;
+    const fl = this.backVis ?? 0.2;
+    return fl + (1 - fl) * Math.pow(front, 0.9);
+  }
+
+  // world helix point (parameter t, vertical offset yoff) -> screen.
+  // tY drives the vertical descent separately: passing the card's CENTER
+  // keeps its top/bottom edges level (cards step down instead of shearing)
+  ws2(t, yoff, tY = t) {
+    const Ha = t * this.angleGap;
+    let wX = Math.cos(Ha) * this.R;
+    const wZ = Math.sin(Ha) * this.R;
+    // flatten the depth curve a touch at the very front (reads more like a card)
+    const fl = this.flat * Math.pow(Math.max(0, Math.cos(Ha)), 2) * 0.5;
+    wX = wX + (this.R - wX) * fl;
+    let wY = tY * this.vGap + this.baseY + yoff - this.camY;
+    const p = this.pitch || 0;
+    if (p) {
+      const cp = Math.cos(p), sp = Math.sin(p);
+      const nX = wX * cp - wY * sp;
+      const nY = wX * sp + wY * cp;
+      wX = nX; wY = nY;
+    }
+    const depth = this.camDist - wX;
+    const pivot = this.camDist - this.R;
+    const eff = Math.max(0.3, pivot + (depth - pivot) * this.lens);
+    const f = this.focal / eff;
+    const dz = this.dolly || 1;
+    const sx = this.cx + wZ * f * this.pxH * dz;
+    const sy = this.cy - wY * f * this.pxV * dz;
+    return { sx, sy, depth };
+  }
+
+  /* ---- 2D projective (homography) warp ---- */
+  adj(m) {
+    return [
+      m[4] * m[8] - m[5] * m[7], m[2] * m[7] - m[1] * m[8], m[1] * m[5] - m[2] * m[4],
+      m[5] * m[6] - m[3] * m[8], m[0] * m[8] - m[2] * m[6], m[2] * m[3] - m[0] * m[5],
+      m[3] * m[7] - m[4] * m[6], m[1] * m[6] - m[0] * m[7], m[0] * m[4] - m[1] * m[3]
+    ];
+  }
+  mm(a, b) {
+    const c = new Array(9);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      let s = 0; for (let k = 0; k < 3; k++) s += a[3 * i + k] * b[3 * k + j];
+      c[3 * i + j] = s;
+    }
+    return c;
+  }
+  mv(m, v) {
+    return [
+      m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
+      m[3] * v[0] + m[4] * v[1] + m[5] * v[2],
+      m[6] * v[0] + m[7] * v[1] + m[8] * v[2]
+    ];
+  }
+  basis(x1, y1, x2, y2, x3, y3, x4, y4) {
+    const m = [x1, x2, x3, y1, y2, y3, 1, 1, 1];
+    const v = this.mv(this.adj(m), [x4, y4, 1]);
+    return this.mm(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]);
+  }
+  quadMatrix(w, h, d) {
+    const s = this.basis(0, 0, w, 0, 0, h, w, h);
+    const t = this.basis(d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]);
+    const m = this.mm(t, this.adj(s));
+    for (let i = 0; i < 9; i++) m[i] = m[i] / m[8];
+    return `matrix3d(${m[0]},${m[3]},0,${m[6]},${m[1]},${m[4]},0,${m[7]},0,0,1,0,${m[2]},${m[5]},0,${m[8]})`;
+  }
+
+  frame(dt) {
+    if (!this.frames) return;
+    const autoOn = !this.dragging && !this.opening && !this.introActive;
+    this.rot += (autoOn ? this.auto : 0) * dt + this.vel * dt;
+    this.vel *= Math.pow(0.93, dt / 16);
+    if (Math.abs(this.vel) < 1e-5) this.vel = 0;
+
+    let best = -1, bestF = -2;
+    for (let i = 0; i < this.N; i++) {
+      let ws = i - this.rot; ws = ((ws % this.N) + this.N) % this.N;
+      const Bc = ws - this.centerIndex;
+      const facing = Math.cos(Bc * this.angleGap);
+      // subtle fade in/out at the seam (where a card disappears at the bottom
+      // and reappears at the top). seamD: 0 at the seam, N/2 at the front.
+      // N*angleGap ≈ 4π puts the wrap seam at the FRONT of the ring, so keep
+      // wrapping cards fully hidden until they are well around the back
+      const seamD = Math.min(ws, this.N - ws);
+      let env = Math.max(0, Math.min(1, (seamD - 2.2) / 1.5));
+      env = env * env * (3 - 2 * env); // smoothstep
+      const a = env <= 0.01 ? 0 : this.faceA(facing) * env;
+      // seam-hidden phantom copies (the far side of the double loop) can
+      // also read a high raw "facing" — only real, visible cards may win
+      if (seamD > 2.2 && facing > bestF) { bestF = facing; best = i; }
+
+      const fr = this.frames[i];
+      fr.article.style.opacity = a.toFixed(3);
+      if (a <= 0.02) { fr.article.style.visibility = 'hidden'; continue; }
+      fr.article.style.visibility = '';
+
+      // hover: smoothed lift + soft glow around the whole bent card
+      const liftT = (i === this.focusIndex) ? 1 : 0;
+      fr.lift = (fr.lift ?? 0) + (liftT - (fr.lift ?? 0)) * Math.min(1, dt / 130);
+      if (fr.lift < 0.005) fr.lift = 0;
+      const glow = fr.lift < 0.02 ? '' : ` drop-shadow(0 0 ${(26 * fr.lift).toFixed(1)}px rgba(185,210,255,${(0.30 * fr.lift).toFixed(3)})) drop-shadow(0 ${(10 * fr.lift).toFixed(1)}px ${(30 * fr.lift).toFixed(1)}px rgba(0,0,0,${(0.5 * fr.lift).toFixed(3)}))`;
+      const dk = (i === this.focusIndex) ? 0 : Math.max(0, Math.min(0.5, (1 - (facing + 1) / 2) * 0.75));
+      const flt = `brightness(${(1 - dk).toFixed(3)})${glow}`;
+      if (fr._flt !== flt) { fr._flt = flt; fr.article.style.filter = flt; }
+
+      const tL = Bc - 0.5;
+      const ly = fr.lift * 14;
+      const sk = this.skew;
+      let depthSum = 0;
+      for (let k = 0; k < this.K; k++) {
+        const uA = tL + k / this.K, uB = tL + (k + 1) / this.K;
+        // vertical param: blend between card center (level card) and true
+        // helix descent (sheared card) via the cardSkew tweak
+        const vA = Bc + (uA - Bc) * sk, vB = Bc + (uB - Bc) * sk;
+        const TL = this.ws2(uA, this.hh, vA), TR = this.ws2(uB, this.hh, vB);
+        const BL = this.ws2(uA, -this.hh, vA), BR = this.ws2(uB, -this.hh, vB);
+        depthSum += TL.depth + TR.depth;
+        fr.columns[k].el.style.transform = this.quadMatrix(this.colW, this.Hf,
+          [TL.sx, TL.sy - ly, TR.sx, TR.sy - ly, BL.sx, BL.sy - ly, BR.sx, BR.sy - ly]);
+      }
+      fr.article.style.zIndex = String(4000 - Math.round((depthSum / (this.K * 2)) * 300));
+    }
+
+    if (!this.opening && !this.introActive) {
+      // re-check hover against the last pointer position every ~90ms so
+      // focus/label stay paired with what's actually under the cursor
+      if (!this.dragging && !this.coarse && this.mode === 'hover' && this._px !== undefined) {
+        if (!this._hoverT || performance.now() - this._hoverT > 90) {
+          this._hoverT = performance.now();
+          this.hitHover(this._px, this._py);
+        }
+      }
+      if (best !== this.frontIndex) { this.frontIndex = best; this.updateLabel(); }
+      if (this.mode === 'center') this.setFocus(best);
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => new HelixPortfolio());
+} else {
+  new HelixPortfolio();
+}
+</script>
+</body>
+</html>
