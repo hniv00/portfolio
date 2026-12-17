@@ -1,0 +1,120 @@
+import {guide,bindGuide} from './guides.js?v=25'
+export {bindGuide}
+import {caseStudies} from './content.js?v=23'
+import {caseDetails} from './cases.js?v=25'
+
+export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
+const number=n=>String(n+1).padStart(2,'0')
+const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+const caption=s=>s.replaceAll('"','&quot;')
+
+// Reserve the wall space before lazy images load, including when jumping to Outcomes.
+const dimensions={
+ 'ai-hero':[2400,1800],
+ 'ai-work1':[1600,1200],
+ 'ai-work2':[1600,1020],
+ 'ai-work3':[1193,672],
+ 'ai-work5':[1600,1200],
+ 'gov-hero':[1200,674],
+ 'gov-work1':[1000,750],
+ 'gov-work2':[1000,732],
+ 'gov-work3':[1000,750],
+ 'mg-hero':[1200,800],
+ 'mg-work1':[1000,668],
+ 'mg-work2':[1000,612],
+ 'mg-work3':[667,1000],
+ 'mg-work4':[1000,673],
+ 'mg-work5':[1000,667],
+ 'nb-hero':[1200,800],
+ 'nb-work1':[1600,1067],
+ 'nb-work2':[1000,667],
+ 'nb-work3':[1000,632],
+ 'nb-work4':[1600,1067],
+ 'nb-work5':[1000,750],
+ 'nb-work6':[1600,1067]
+}
+function mounted(src,alt,n,title,hero=false){
+ const [w,h]=dimensions[src.split('/').pop().split('.')[0]]||[4,3]
+ return `<figure class="mounted${hero?' feature':''}">
+  <button class="artwork" data-plate="${n}" aria-label="Enlarge ${caption(alt)}">
+   <img width="${w}" height="${h}" ${hero?'fetchpriority="high"':'loading="lazy"'} src="${src}" alt="${caption(alt)}">
+   <span aria-hidden="true">⤢</span>
+  </button>
+  <figcaption>${hero?'':'<b>'+number(n-1)+'</b>'}${title}</figcaption>
+ </figure>`
+}
+
+export function exhibition(i){
+ const item=caseStudies[i],d=caseDetails[item.id],next=(i+1)%caseStudies.length
+ let n=0
+ function block(b){
+  if(b.type==='cards')return b.cards.map(c=>'<h3>'+c.title+'</h3><p>'+c.html+'</p>').join('')
+  if(b.type==='pull')return '<blockquote>'+b.html+'</blockquote>'
+  if(b.type==='list')return list(b.items)
+  const art=b.image?mounted(b.image.src,b.image.alt,++n,b.image.alt):''
+  const heading=b.title?'<h3>'+b.title+'</h3>':''
+  return '<div class="piece">'+heading+b.paras.map(p=>'<p>'+p+'</p>').join('')+art+'</div>'
+ }
+ const walls=d.parts.map((part,k)=>`<section class="wall" tabindex="-1">
+  <h2>${part.title}</h2>${part.blocks.map(block).join('')}</section>`).join('')
+ return `<div class="exhibition" data-show="${i}">
+  <div class="show-poster">
+   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p>${d.introMore?'<p>'+d.introMore+'</p>':''}</div>
+   ${mounted(item.image,item.imageAlt,0,d.heroCaption,true)}
+  </div>
+  <div class="on-view">
+   <aside>
+    <details class="wall-card"><summary>Project details</summary>
+     <p>${d.headline}</p>
+     <dl><dt>Veronika’s role</dt><dd>${item.role}</dd>${d.facts.map(([l,t])=>'<dt>'+l+'</dt><dd>'+t+'</dd>').join('')}</dl>
+    </details>
+    ${guide(item)}
+   </aside>
+   <article>${walls}
+    <h2>What she learned</h2><p>${d.learned}</p>${d.reflection?'<p>'+d.reflection+'</p>':''}
+   </article>
+  </div>
+  <footer class="exit"><button data-go="museum">← All exhibitions</button>
+   <button data-go="case${next}">Next exhibition →</button></footer>
+  <dialog class="viewer" aria-label="Exhibition detail">
+   <div class="viewer-head"><span>${titles[i]}</span><button data-close>Close ×</button></div>
+   <div class="frame"><img alt=""></div>
+   <div class="viewer-foot"><button data-prev aria-label="Previous image">←</button><p aria-live="polite"></p><button data-next aria-label="Next image">→</button></div>
+  </dialog>
+ </div>`
+}
+export function bindGallery(main){
+ const viewer=main.querySelector('.viewer'),frame=viewer.querySelector('.frame'),image=frame.querySelector('img')
+ const prints=Array.from(main.querySelectorAll('.artwork img'))
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let current=0
+ function show(i){
+  current=(i+prints.length)%prints.length
+  const source=prints[current]
+  image.src=source.src;image.alt=source.alt
+  frame.classList.remove('enlarged');frame.scrollTo(0,0)
+  viewer.querySelector('p').textContent=number(current)+' / '+number(prints.length-1)+'  ·  '+source.alt
+  if(!reduced.matches)image.animate([{opacity:.55,translate:'5px 0'},{opacity:1,translate:'0 0'}],{duration:160,easing:'steps(4)'})
+ }
+ for(const button of main.querySelectorAll('[data-plate]')){
+  button.onclick=()=>{viewer.showModal();show(+button.dataset.plate)}
+ }
+ viewer.querySelector('[data-close]').onclick=()=>viewer.close()
+ viewer.querySelector('[data-next]').onclick=()=>show(current+1)
+ viewer.querySelector('[data-prev]').onclick=()=>show(current-1)
+ viewer.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))
+  }
+ }
+ let start=null
+ frame.onpointerdown=e=>{start=[e.clientX,e.clientY]}
+ frame.onpointercancel=()=>{start=null}
+ frame.onpointerup=e=>{
+  if(!start)return
+  const dx=e.clientX-start[0],dy=e.clientY-start[1]
+  start=null
+  if(!frame.classList.contains('enlarged')&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(current+(dx<0?1:-1))
+  else if(Math.hypot(dx,dy)<8&&e.target===image)frame.classList.toggle('enlarged')
+ }
+}

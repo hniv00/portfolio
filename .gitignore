@@ -1,10 +1,4 @@
-# macOS
 .DS_Store
-._*
-
-# Editor
-.vscode/
-.idea/
-
-# Design-project sidecar backups (images live in images/ as files)
-.image-slots.state.json*
+Thumbs.db
+*.log
+node_modules/
