@@ -1,4 +1,4 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=17'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=18'
 import {geography,buildingsIn} from './islands.js?v=20'
 import {drawObject,printIcons,objects} from './print.js?v=12'
 import {camera} from './camera.js?v=10'

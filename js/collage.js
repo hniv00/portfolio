@@ -1,15 +1,16 @@
+import {stage,bindStage} from './stage.js?v=2'
 import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=20'
 import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=18'
 import {businessCard,bindCard} from './card.js?v=22'
 import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=25'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
-import {passport,bindPass} from './stations.js?v=17'
-import {createWorld} from './explore.js?v=20'
+import {passport,bindPass} from './stations.js?v=18'
+import {createWorld} from './explore.js?v=21'
 import {buildingsIn} from './islands.js?v=20'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
-import {runLanding,runDeck} from './landing.js?v=20'
-import {studio,caseStudies as cases,places} from './content.js?v=23'
+import {runLanding,runDeck} from './landing.js?v=21'
+import {studio,caseStudies as cases} from './content.js?v=24'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
 let world=createWorld(wide.matches)
@@ -103,7 +104,7 @@ function post(){
 return heading('post','Contact')+businessCard()
 }
 const views={ferry,landing,map:mapView,pass,museum,studio:studioView,bench,post,
- talks:()=>heading('talks','Talks & workshops')+places.find(p=>p.id==='talks').body.replace(/<p>.*?<\/p>/,'<p>Veronika speaks about AI and accessibility, hosts design evenings and runs workshops.</p>')+button('post','Invite Veronika →'),
+ talks:()=>stage(state.who),
  info:()=>backToMap()+title('Festival info')+'<div class="kiosk">'+island('info')+bulletin+'</div>'+
  '<p class="guide-start">Design Islands is Veronika Hniličková’s portfolio.</p>'+islandOrigin+
  '<p>Drag the map to look around. Tap land to walk or water to take a boat. Tap a building to go in, or choose a place below.</p>'+
@@ -142,7 +143,7 @@ function render(){
  main.className=page;document.title=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands Festival · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[0]))+' · Veronika Hniličková'
  const content=isCase?exhibition(+id.at(-1)):views[page]()
  main.innerHTML=content.replace(/assets\/(?:collage|projects)\/[\w.-]+/g,p=>window.festivalFiles?.[p]||p)
- if(['studio','post','talks','info'].includes(page)){
+ if(['studio','post','info'].includes(page)){
   const aside=document.createElement('div'),detail=document.createElement('div')
   aside.className='intro';detail.className='detail'
   const split=main.querySelector(page==='info'?'.guide-start':'.venue + h1 + *')
@@ -152,6 +153,7 @@ function render(){
    main.append(aside,detail);main.classList.add('spread')
   }
  }
+ if(page==='talks')bindStage(main)
  if(page==='post')bindCard(main)
  if(isCase){bindGallery(main);stopGuide=bindGuide(main,cases[+id.at(-1)])}
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))

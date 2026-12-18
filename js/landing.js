@@ -240,18 +240,28 @@ export function runLanding(canvas,n,onEnd,display){
 
 // Crop the working ferry at its waterline. The cabin, sloping deck and
 // curved bow are three contiguous areas of the same photographic print.
-function deckPrint(w,unit,scale,vessel,wide){
+function deckPrint(w,unit,scale,vessel,wide,centre){
  const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
- const cabin=wide?Math.min(w*.287,unit*302):Math.min(w*.29,unit*140)
- const tip=w*(wide?.967:.998)
+ // On desktop the deck is centred under the three guests at 58%.
+ const tip=wide?centre+364*unit:w*.998
+ const cabin=wide?tip-728*unit:Math.min(w*.29,unit*140)
  const top=-325*unit,depth=435*unit
  sheet.width=Math.ceil((w+16)*scale)
  sheet.height=Math.ceil(depth*scale)
  g.scale(scale,scale)
  g.translate(8,0)
- const left=1438-(cabin+8)/unit
- g.drawImage(vessel,left,215,1438-left,435,-8,0,cabin+9,depth)
- g.drawImage(vessel,1438,215,728,435,cabin,0,tip-cabin,depth)
+ if(wide){
+  // One uniform scale for the hull, cabin and railing. Trim the mast and
+  // rigging at their mounts where they would otherwise run into the title.
+  g.translate(tip-2166*unit,-215*unit)
+  g.scale(unit,unit)
+  g.clip(new Path2D('M0 215H730V350L770 353 775 304H820V357L886 366 913 357 950 365 1024 343 1080 308 1115 306 1139 300 1140 235H2166V650H0Z'))
+  g.drawImage(vessel,0,0)
+ }else{
+  const left=1438-(cabin+8)/unit
+  g.drawImage(vessel,left,215,1438-left,435,-8,0,cabin+9,depth)
+  g.drawImage(vessel,1438,215,728,435,cabin,0,tip-cabin,depth)
+ }
  // Register shoe soles against the deck line, measured in the source print.
  const profile=[[1390,549],[1520,548],[1700,545],[1870,540],[2000,533],[2158,513]]
  function ground(x){
@@ -260,7 +270,7 @@ function deckPrint(w,unit,scale,vessel,wide){
   const [a,y]=profile[i-1],[b,z]=profile[i]
   return (y+(at-a)*(z-y)/(b-a)-540)*unit
  }
- return {sheet,top,ground}
+ return {sheet,top,ground,tip,stern:tip-2166*unit}
 }
 
 export function runDeck(canvas,reduce){
@@ -316,10 +326,12 @@ export function runDeck(canvas,reduce){
   centres=targets.map(b=>row.offsetLeft+b.offsetLeft+b.offsetWidth/2)
   // Keep the stripe clear of the captions when the ship rolls.
   const room=row.offsetTop+targets[0].querySelector('span').offsetTop-22
-  const unit=Math.min(w/(wide?870:454),(room-h*(wide?.291:.408))/(wide?414:401))
+  const unit=wide
+   ? Math.min(w*.765/728, (room-h*.291)/414)
+   : Math.min(w/454,(room-h*.408)/401)
   base=room-110*unit
   stature=unit*220
-  ship=deckPrint(w,unit,scale,vessel,wide)
+  ship=deckPrint(w,unit,scale,vessel,wide,centres[1])
   paint()
  }
  function paint(){
@@ -343,6 +355,7 @@ export function runDeck(canvas,reduce){
   c.fillStyle=paper
   for(let j=0;j<w/28;j++){
    const x=j*29-(f*(j%3+1)*1.6)%27
+   if(wide&&(x>ship.tip||x<ship.stern))continue
    const y=ship.top+ship.sheet.height/scale+(j*47)%6
    c.fill(new Path2D('M'+x+' '+y+'l'+(14+j%4*11)+' -1 -9 3 -32 0Z'))
   }

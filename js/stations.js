@@ -1,5 +1,5 @@
 import {objects,drawObject} from './print.js?v=12'
-import {curiosities} from './content.js?v=17'
+import {curiosities} from './content.js?v=24'
 import {stampSVG} from './imprint.js?v=12'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.

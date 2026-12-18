@@ -753,7 +753,7 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
  .boarding .guests{inset:28% auto 12px calc(58% - min(26.5%,43.5cqh,435px));width:min(53%,87cqh,870px)}
  .guest span{height:var(--caption-height);gap:11px}
  .guest strong{font-size:clamp(24px,2.24vw,37px)}
- .guest em{font-size:clamp(14px,1.22vw,21px);line-height:1.22;max-width:23ch}
+ .guest em{font-size:clamp(14px,min(1.22vw,2.4cqh),21px);line-height:1.22;max-width:23ch}
 }
 @media(min-width:820px) and (max-width:1000px){
  #app:has(.ferry) header nav{gap:1.8vw}
