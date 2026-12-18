@@ -1,7 +1,7 @@
 #app main.talks{padding:0 0 52px;max-width:1480px;margin:auto;display:block}
 .stage-poster{position:relative;isolation:isolate;overflow:hidden;height:43cqw;max-height:696px;container-type:inline-size}
 .stage-title{position:absolute;left:5%;top:29%;width:40%;z-index:1}
-#app .stage-title h1{font:500 8.2cqw/1.05 Anton,Impact,sans-serif;letter-spacing:-.032em;margin:0}
+#app .stage-title h1{font:500 8.2cqw/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:-.035em;margin:0}
 .talks>.back{margin-left:5%}
 .stage-disc{position:absolute;background:var(--red);width:29%;aspect-ratio:1;border-radius:50%;right:0;top:0}
 .stage-hall{position:absolute;width:52%;right:5%;top:10%;aspect-ratio:1.5;overflow:hidden;transform:rotate(2deg);background:#f9edda;clip-path:polygon(0 1%,12% .5%,22% 1%,25% .6%,54% 1%,56% 0,83% 1%,100% .3%,100% 100%,90% 99.3%,76% 100%,51% 99%,29% 99.6%,23% 99%,0 100%)}
@@ -14,9 +14,9 @@
 .stage-event+.stage-event,.stage-invite{border-top:1.5px solid}
 .stage-event:nth-child(even){grid-template-columns:1.15fr 1fr}
 .stage-event:nth-child(even) .stage-text{order:2}
-#app .stage-text h2{font:500 clamp(38px,4.6vw,72px)/1.1 Anton,Impact,sans-serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
-#app .stage-programme p{font-size:clamp(17px,1.45vw,22px);line-height:1.45;letter-spacing:-.022em;margin:1em 0 0}
-#app .stage-programme .venue-date{font-weight:600;line-height:1.3}
+#app .stage-text h2{font:500 clamp(38px,4.6vw,72px)/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+#app .stage-programme p{font-size:var(--fs-base);line-height:1.5;letter-spacing:-.02em;margin:1em 0 0}
+#app .stage-programme .venue-date{font-weight:550;line-height:1.3}
 .print-turn{width:100%;display:block;position:relative;perspective:1200px;touch-action:manipulation}
 .print-turn:active{opacity:1}
 .print-paper,.print-face{display:block;position:relative;aspect-ratio:1.45;transform:rotate(1.4deg);box-shadow:2px 3px 0 var(--ink)}
@@ -29,7 +29,7 @@
 .stage-berlin .print-face>img{object-position:center 63%}
 .print-paper .print-reverse{transform:rotateY(180deg)}
 .stage-event .print-turn[aria-expanded=true] .print-paper{transform:rotateY(180deg) rotate(-1deg)}
-.turn-label{position:absolute;bottom:-14px;right:5%;display:flex;align-items:center;padding:0 16px;min-height:44px;background:var(--blue);color:white;transform:rotate(-3deg);font-size:17px}
+.turn-label{position:absolute;bottom:-14px;right:5%;display:flex;align-items:center;padding:0 16px;min-height:44px;background:var(--blue);color:white;transform:rotate(-3deg);font-size:var(--fs-base)}
 .print-turn:hover .turn-label{transform:rotate(1deg)}
 .turntable{padding-bottom:18px}
 .print-story{margin:32px 0 0}
