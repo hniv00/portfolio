@@ -54,7 +54,7 @@ export function issuePass(name,who,reduced){
  const card=document.createElement('div')
  card.className='handover'
  card.setAttribute('role','status')
- card.innerHTML=passPrint(name)+'<p>Every island keeps a piece of Veronika’s work. Explore and enjoy!</p><span>Find your pass in Menu</span>'
+ card.innerHTML=passPrint(name).replace('</span></div>','</span><p class="motto">Every island keeps a piece of Veronika’s work. Explore and enjoy!</p></div>')
  document.body.append(card)
  portrait(who)
  const icon=document.querySelector('#quick svg'),rect=icon.getBoundingClientRect()

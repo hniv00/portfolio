@@ -1,6 +1,6 @@
 import {stage,bindStage} from './stage.js?v=2'
 import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=20'
-import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=19'
+import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=20'
 import {businessCard,bindCard} from './card.js?v=22'
 import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=25'
 import {paper} from './paper.js'
