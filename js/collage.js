@@ -1,6 +1,6 @@
 import {stage,bindStage} from './stage.js?v=2'
 import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=20'
-import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=18'
+import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=19'
 import {businessCard,bindCard} from './card.js?v=22'
 import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=25'
 import {paper} from './paper.js'
@@ -50,7 +50,7 @@ const index=i=>'0'+(i+1)
 const island=k=>'<canvas data-building="'+k+'" class="photo"></canvas>'
 function ferry(){
  return '<section class="boarding"><canvas class="viewfinder" aria-hidden="true"></canvas>'+
- '<div class="bill"><p>Welcome to <b>Veronika Hniličková’s</b> portfolio. She’s a Senior Product Designer and Experience Lead at Ciklum.</p><h1>Who’s <br>arriving <br>today?</h1></div>'+
+ '<div class="bill"><p>Welcome to the Design Islands Festival, a digital world inspired by the Japanese art islands of Naoshima and Teshima. It also happens to be the portfolio of <b>Veronika Hniličková</b>, senior product designer and experience lead at Ciklum.</p><h1>Who’s <br>arriving <br>today?</h1></div>'+
  '<h2 class="pick" id="pick">Choose your character</h2>'+
  '<div class="guests" role="group" aria-labelledby="pick">'+names.map((n,i)=>'<button data-go="pick'+i+'" class="guest"><span><strong>'+n+'</strong><em>'+guests[i]+'</em></span></button>').join('')+'</div></section>'
 }
