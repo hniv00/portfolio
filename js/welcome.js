@@ -54,7 +54,7 @@ export function issuePass(name,who,reduced){
  const card=document.createElement('div')
  card.className='handover'
  card.setAttribute('role','status')
- card.innerHTML=passPrint(name)+'<span>Find your pass in Menu</span>'
+ card.innerHTML=passPrint(name).replace('</span></div>','</span><p class="motto">Every island keeps a piece of Veronika’s work. Explore and enjoy!</p></div>')
  document.body.append(card)
  portrait(who)
  const icon=document.querySelector('#quick svg'),rect=icon.getBoundingClientRect()
@@ -63,19 +63,19 @@ export function issuePass(name,who,reduced){
  const y=rect.top+rect.height/2-paper.top-paper.height/2
  const motion=reduced?null:card.animate([
   {transform:'translate(-8%,75%) rotate(-12deg) scale(.77)',opacity:1,offset:0},
-  {transform:'translate(0,-5%) rotate(2deg)',opacity:1,offset:.12},
-  {transform:'rotate(-3deg)',offset:.18},
-  {transform:'rotate(-3deg)',offset:.72},
-  {transform:'translate(0,6%) rotate(-6deg)',offset:.77},
-  {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.9},
+  {transform:'translate(0,-5%) rotate(2deg)',opacity:1,offset:.08},
+  {transform:'rotate(-3deg)',offset:.12},
+  {transform:'rotate(-3deg)',offset:.81},
+  {transform:'translate(0,6%) rotate(-6deg)',offset:.85},
+  {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.93},
   {transform:'translate('+x+'px,'+y+'px) rotate(7deg) scale(.067)',offset:1}
- ],{duration:2450,easing:'steps(36,end)',fill:'both'})
+ ],{duration:3700,easing:'steps(54,end)',fill:'both'})
  const events=new AbortController()
  const clear=()=>{clearTimeout(timer);motion?.cancel();card.remove();events.abort()}
  const timer=setTimeout(()=>{
   clear()
   if(!reduced)icon.animate([{transform:'rotate(10deg) scale(1.38)'},{transform:'rotate(-9deg) scale(1.2)'},{transform:'none'}],{duration:320,easing:'steps(5)'})
- },reduced?1800:2450)
+ },reduced?3000:3700)
  for(const type of ['pointerdown','keydown','wheel','resize'])window.addEventListener(type,clear,{signal:events.signal,passive:true})
  return clear
 }

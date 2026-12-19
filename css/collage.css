@@ -1064,11 +1064,11 @@ body:has(.viewer[open]){overflow:hidden}
 
 /* Hand the visitor a single print. The animation never takes focus. */
 .handover{z-index:25;position:fixed;top:51%;left:50%;width:min(82vw,410px,85vh);translate:-50% -50%;pointer-events:none;container-type:inline-size;display:grid;justify-items:center;transform-origin:50% 42%}
-.handover>span{display:block;margin-top:12px;background:var(--ink);color:var(--paper);font:550 clamp(14px,4.6cqw,20px)/1.3 Work,sans-serif;letter-spacing:-.02em;padding:6px 15px}
 .pass-print{display:flex;justify-content:space-between;align-items:center;position:relative;width:100%;padding:7cqw 6cqw;background:#fff8e9;color:var(--ink);border-left:2cqw solid var(--red);isolation:isolate;overflow:hidden}
 .handover .pass-print{box-shadow:3px 6px 0 var(--ink),0 12px 45px #16090744;border-block:1px solid;border-right:1px solid}
 .pass-print strong{font:500 9.6cqw/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:-.03em;display:block}
 .pass-print span{display:block;font:550 4.65cqw/1 Work,sans-serif;letter-spacing:-.035em;margin-top:2cqw}
+.pass-print .motto{margin:4.5cqw 0 0;font:400 3.5cqw/1.3 Work,sans-serif;letter-spacing:-.02em;max-width:52cqw;text-wrap:pretty}
 .pass-print .idphoto{width:27cqw;flex:none;margin-left:1cqw}
 .pass-print .seal{position:absolute;right:23cqw;bottom:1.7cqw;width:15cqw;rotate:14deg;color:#ed391c;mix-blend-mode:multiply}
 .handover .seal{animation:markPass .25s steps(4) .52s backwards}
@@ -1357,3 +1357,15 @@ html:has(main.bench){scrollbar-gutter:stable}
 #app .island-origin{margin:18px 0 26px}
 #app .island-origin h2{margin:0 0 10px;font-size:clamp(25px,5.9cqw,36px)}
 #app .island-origin p{margin:8px 0}
+
+/* Intro text: the bill flows top-down so the headline always sits below the paragraph, however long it is */
+.boarding .bill{position:absolute;inset:0;z-index:0;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;padding-top:1.6cqh}
+.boarding .bill p{position:static;margin-left:5%}
+.boarding .bill h1{position:static;margin:1.6cqh 0 0 4.7%}
+@media(max-width:819px),(max-aspect-ratio:1/1){.boarding .bill h1{font-size:min(14vw,6.9cqh)}}
+@media(max-height:710px) and (max-width:819px){.boarding .bill h1{font-size:5.6cqh}}
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+ .boarding .bill{padding-top:3cqh}
+ .boarding .bill p{margin-left:4%}
+ .boarding .bill h1{margin:1.6cqh 0 0 3.85%}
+}
