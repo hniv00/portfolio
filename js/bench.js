@@ -53,6 +53,7 @@ const questions = [
   {
     question: 'What does feedback mean to her?',
     answer: [
+      'Veronika wants to hear what isn’t working while she can still do something about it. Feedback shows her what she can’t see on her own, and it’s one of the ways she keeps pushing herself.',
       'It can be hard to point out a problem when you’re worried about making someone feel bad. Veronika’s found it gets easier when everyone on the team is used to giving and receiving feedback.',
       'She’s noticed that in Czechia, people tend to save praise for big achievements. She tries to tell colleagues what they did well, even when it’s something small. That way, they don’t just hear from her when something goes wrong.'
     ]

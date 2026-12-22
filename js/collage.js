@@ -1,5 +1,5 @@
 import {stage,bindStage} from './stage.js?v=2'
-import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=21'
+import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=22'
 import {staffDoor,festivalStory} from './backstage.js?v=1'
 import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=20'
 import {businessCard,bindCard} from './card.js?v=23'
