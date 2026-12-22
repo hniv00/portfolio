@@ -1,9 +1,9 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=18'
-import {geography,buildingsIn} from './islands.js?v=20'
-import {drawObject,printIcons,objects} from './print.js?v=12'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=19'
+import {geography,buildingsIn} from './islands.js?v=21'
+import {drawObject,printIcons,objects} from './print.js?v=13'
 import {camera} from './camera.js?v=10'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=20'
+import {drawPassenger,crewReady} from './landing.js?v=22'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide){
@@ -181,6 +181,9 @@ function greet(icon,q,flavour){
    fly(light,['scale(.3)','scale(1.05)','scale(.65)','scale(1.22)','scale(1.45)'],1380)
    break
   }
+  case 'telescope':
+   move(['scaleX(1)','scaleX(.7)','scaleX(.7)','scaleX(1.05)','scaleX(1)'],1100)
+   break
   case 'torii':
    for(let i=0;i<3;i++){
     const gull=scrap('gate-gull','<i></i>')

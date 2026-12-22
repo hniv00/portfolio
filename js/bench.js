@@ -1,6 +1,27 @@
 // The festival guide tells the stories. Veronika signs the farewell herself.
 const questions = [
   {
+    question: 'Why does she think curiosity matters so much?',
+    answer: [
+      'Veronika thinks the best designers, and not only visual ones, are the ones who stay curious. To solve a problem well, you have to want to know what’s really behind it.',
+      'She doesn’t think curiosity fades with age. It fades with comfort. Once things work well enough, people stop asking questions and stop challenging themselves. She tries hard not to let that happen to her.'
+    ]
+  },
+  {
+    question: 'What does she do when things get comfortable?',
+    answer: [
+      'She picks something she can’t do yet. She studied for a master’s in digital design while working. She organised a whole film festival. She signed herself up to speak at a conference in Tokyo, even though she gets stage fright.',
+      'Challenging herself is how she moves forward.'
+    ]
+  },
+  {
+    question: 'What kind of problems does she want to work on?',
+    answer: [
+      'The ones where nobody can tell her yet what to build. She’d rather be in the room for the first messy conversation than receive a finished spec.',
+      'She wants to own the whole thing: understand the problem with the people who have it, decide what’s worth building and see it shipped. When the work makes sense to her, she puts everything into it.'
+    ]
+  },
+  {
     question: 'What does good design mean to Veronika?',
     answer: [
       'Veronika shares architect Louis Sullivan’s belief that form should follow function. She appreciates little things like being able to open a package with just one hand.',
@@ -18,14 +39,8 @@ const questions = [
     question: 'How does she test an idea when time is short?',
     answer: [
       'Veronika makes a point of explaining why research and testing matter. She wants to find out what’s causing the problem and check that her solution actually solves it.',
-      'Even if she only has an hour, she’ll at least take a prototype into the hallway and ask a few colleagues to try it.'
-    ]
-  },
-  {
-    question: 'What does she notice during usability tests?',
-    answer: [
-      'She’s especially interested in workarounds. She loves seeing how inventive people can be.',
-      'It bothers her when they have to be that inventive just to do the basics. That’s where she’d start looking for ways to improve the product.'
+      'Even if she only has an hour, she’ll at least take a prototype into the hallway and ask a few colleagues to try it.',
+      'When she watches people use it, she looks for workarounds. They show where a product makes people more inventive than they should have to be.'
     ]
   },
   {
@@ -36,10 +51,24 @@ const questions = [
     ]
   },
   {
-    question: 'How does she give feedback?',
+    question: 'What does feedback mean to her?',
     answer: [
       'It can be hard to point out a problem when you’re worried about making someone feel bad. Veronika’s found it gets easier when everyone on the team is used to giving and receiving feedback.',
       'She’s noticed that in Czechia, people tend to save praise for big achievements. She tries to tell colleagues what they did well, even when it’s something small. That way, they don’t just hear from her when something goes wrong.'
+    ]
+  },
+  {
+    question: 'How does she use AI?',
+    answer: [
+      'Every day, at almost every step: research, prototypes, testing and, lately, code. She didn’t wait for a company process to tell her how. AI did most of the heavy lifting on this festival. The idea was hers.',
+      'She thinks AI is changing who gets to build. When anyone can generate code, the scarce part is knowing what’s worth building, and for whom. That’s the part she’s good at.'
+    ]
+  },
+  {
+    question: 'What is she still working on?',
+    answer: [
+      'Veronika is a perfectionist. Deciding when something is good enough is the easy part. Not feeling guilty about the details she had no time to explore is harder, and she’s still learning that.',
+      'Saying no is the other one. She loves being part of many things and finds it hard to give any of them up. Luckily, she’s good at managing her time.'
     ]
   },
   {
@@ -49,13 +78,6 @@ const questions = [
       'She wants to pass that enthusiasm on. She hopes someone goes home curious enough to try what they’ve seen and learn more about it.'
     ],
     link: ['talks', 'Talks and workshops']
-  },
-  {
-    question: 'How does she use AI?',
-    answer: [
-      'AI is part of almost every stage of her design process, from research to building and testing prototypes. It did a lot of the heavy lifting on this portfolio, too.',
-      'She wants the original idea to be her own. She loves it when a small detail in a product or service tells you something about the person who made it. That human touch is what makes it unique.'
-    ]
   }
 ]
 
@@ -98,8 +120,8 @@ export function benchConversation(){
 
 export const islandOrigin = `<section class="island-origin">
   <h2>Why islands?</h2>
-  <p>On a trip to Japan, Veronika took ferries between islands to visit art exhibitions. She felt completely herself there. When she started thinking about how to introduce herself and her work, she kept coming back to that trip.</p>
-  <p>She made up the islands on this map and turned her projects into museum exhibitions. She’s fascinated by little differences in everyday customs, so she kept a detail from Japan, too. Your character takes off their shoes at the door.</p>
+  <p>The islands on this map are made up, but they began with a real trip to Japan. The whole story is in the museum, behind the staff door.</p>
+  <button class="back" data-go="backstage">How this festival was made ↗</button>
 </section>`
 
 // Keep the map usable. The browser dismisses the note on Escape or an outside tap.
@@ -111,6 +133,7 @@ export function leaveBench(main){
   note.innerHTML=`<button aria-label="Close note">×</button>
     <h2 id="farewell">Thanks for sitting here for a while.</h2>
     <p>Next time you’re on a boat (or a bus, tram, whatever), look at the people around you. Where are they going? What kind of day have they had? What little details are you noticing?</p>
+    <p>Stay curious. Comfort wears it out easily.</p>
     <footer>— Veronika</footer>`
   main.append(note)
   const close=note.querySelector('button')
@@ -135,7 +158,7 @@ export function bindBench(root,reduce){
     current=(index+questions.length)%questions.length
     deck.querySelector('.place-in-deck').textContent=number(current)+' / '+number(questions.length-1)
     stack.innerHTML=card(current)
-    root.querySelector('.bench-ferry').style.left=(14+current*5.2)+'%'
+    root.querySelector('.bench-ferry').style.left=(14+current*36.4/(questions.length-1))+'%'
     if(!reduce.matches){
       stack.firstElementChild.animate([
         {transform:'translateX('+dir*15+'%) rotate('+dir*5+'deg)',opacity:.28},
