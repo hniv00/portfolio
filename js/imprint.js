@@ -8,6 +8,7 @@ const MOTIF = {
   can: `<rect ${S} x="40" y="38" width="20" height="32" rx="4"/><path ${S} d="M40 48h20M40 60h20M46 34h8"/>`,
   lighthouse: `<path ${S} d="M43 70l3-26h8l3 26zM44 44h12l-2-8h-8zM50 30v6M36 36l-6-3M64 36l6-3"/><path ${S} d="M45 56h10"/>`,
   gate: `<path ${S} d="M32 40c12 3 24 3 36 0M36 48h28M40 40v30M60 40v30"/>`,
+  telescope: `<path ${S} d="M34 42l20-5 4 13-20 5zM54 36l9-3 5 18-9 2zM48 53v8M48 61l-9 10M48 61l9 10"/>`,
   cup: `<path ${S} d="M36 50h26v8c0 8-6 12-13 12s-13-4-13-12zM62 52c6 0 6 8 0 8"/><path ${S} d="M44 44c-3-3 3-5 0-9M52 44c-3-3 3-5 0-9"/>`,
 };
 

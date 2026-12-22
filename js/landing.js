@@ -1,5 +1,5 @@
-import {loadPlate} from './print.js?v=12'
-import {cast,wardrobe} from './feet.js?v=10'
+import {loadPlate} from './print.js?v=13'
+import {cast,wardrobe} from './feet.js?v=11'
 import {stock,redInk,mountains} from './paper.js'
 import {sky} from './sky.js?v=14'
 

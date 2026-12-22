@@ -1,6 +1,6 @@
-import {objects,drawObject} from './print.js?v=12'
-import {curiosities} from './content.js?v=24'
-import {stampSVG} from './imprint.js?v=12'
+import {objects,drawObject} from './print.js?v=13'
+import {site,curiosities} from './content.js?v=26'
+import {stampSVG} from './imprint.js?v=13'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.
 // Island index, artwork [x, ground, width], then a safe place to stand.
@@ -11,6 +11,7 @@ const layout={
  'ogi-cat':      [2,[985,683,54],[927,692]],
  vending:        [3,[181,56,56],[134,117]],
  lighthouse:     [4,[181,67,78],[135,104]],
+ telescope:      [2,[1236,392,44],[1196,420]],
  torii:          [3,[-170,90,90],[-93,115]],
  tea:            [4,[-179,79,80],[-119,105]]
 }
@@ -88,6 +89,23 @@ function vending(story,onVend){
  story.append(unit)
 }
 
+// Two round lenses, with an island in the haze that the map leaves out.
+const lookout=`<svg class="lookout" viewBox="0 0 320 172" role="img" aria-label="Through the telescope: an island on the horizon that isn’t on the map">
+ <defs><clipPath id="lenses"><circle cx="106" cy="86" r="80"/><circle cx="214" cy="86" r="80"/></clipPath></defs>
+ <path fill="#111116" d="M106 0A86 86 0 0 1 160 19 86 86 0 1 1 160 153 86 86 0 1 1 106 0Z"/>
+ <g clip-path="url(#lenses)">
+  <rect width="320" height="172" fill="#f3e0c2"/>
+  <g class="far-shore">
+   <circle cx="196" cy="70" r="37" fill="#ff441c"/>
+   <path fill="#5f6f9f" d="M92 108L104 97 117 93 128 79 141 74 152 60 165 55 176 62 186 60 199 73 213 78 222 90 239 94 254 108Z"/>
+   <path fill="#46568d" d="M118 108L133 96 149 93 163 84 177 91 193 89 207 99 226 101 236 108Z"/>
+   <path fill="#f3e0c2" opacity=".62" d="M70 91L117 88 160 92 208 87 262 91 262 98 204 95 151 100 104 96 70 99Z"/>
+  </g>
+  <rect y="107" width="320" height="65" fill="#0a2fbb"/>
+  <path fill="none" stroke="#f3e0c2" stroke-width="2" opacity=".75" d="M46 121H78M120 117H166M206 124H252M88 137H131M176 141H214M236 151H262M62 153H92"/>
+ </g>
+</svg>`
+
 // On the map and in the pass, print the same story from the same copy.
 export function tellStory(root,q,onVend){
  const story=document.createElement('article')
@@ -103,8 +121,16 @@ export function tellStory(root,q,onVend){
   p.textContent=copy
   story.append(p)
  }
+ if(q.motif==='telescope')story.insertAdjacentHTML('beforeend',lookout)
  paragraph(q.fact)
  paragraph(q.ending,q.rainyEnding?'fair-weather':'')
+ if(q.link){
+  const link=document.createElement('button')
+  link.className='story-link'
+  link.dataset.go=q.link[0]
+  link.textContent=q.link[1]+' ↗'
+  story.append(link)
+ }
  if(q.motif==='can')vending(story,onVend)
  if(q.rainyEnding){
   paragraph(q.rainyEnding,'wet-weather')
@@ -125,11 +151,14 @@ function slot(q,state){
   ${impression(q,date)}<strong>${q.name}</strong><span>${action}${seen?'':' ↗'}</span>
  </button>`
 }
+const complete=state=>stations.every(q=>state.stamps[q.id])
+const letter=`<div class="stamp-letter" role="status"><p>${site.letter}</p></div>`
 const count=state=>stations.filter(q=>state.stamps[q.id]).length+' / '+stations.length
 
 export function passport(state){
  return `<section class="keepsakes">
   <h2>Island stamps <span>${count(state)}</span></h2>
+  ${complete(state)?letter:''}
   <p>Tap an object on the map to learn something about Veronika. You can stamp your pass at each stop.</p>
   <p class="find-help">${stations.some(q=>!state.finds[q.id]&&!state.stamps[q.id])?'Tap “Find on map” to see where to go.':'Tap a stamp to read its story again.'}</p>
   <div class="collection">${stations.map(q=>slot(q,state)).join('')}</div>
@@ -154,6 +183,7 @@ export function bindPass(root,state,save){
    button.classList.add('printed')
    button.querySelector('span').textContent='Read story'
    book.querySelector('h2 span').textContent=count(state)
+   if(complete(state)&&!book.querySelector('.stamp-letter'))book.querySelector('h2').insertAdjacentHTML('afterend',letter)
   })
   // Keep the story immediately below its own row, also on the narrow pass.
   let end=button
@@ -199,7 +229,7 @@ export function station(root,item,state,save,onPrint){
  host.append(pad)
  function receipt(fresh=false){
   pad.innerHTML=impression(q,state.stamps[q.id])+
-   (onMap?'<button data-go="pass" data-locate="'+q.id+'">View in your pass ↗</button>':'<span role="status">Stamp added</span>')
+   (onMap?(complete(state)?'<button data-go="pass" data-locate="letter">You’ve got a letter ↗</button>':'<button data-go="pass" data-locate="'+q.id+'">View in your pass ↗</button>'):'<span role="status">Stamp added</span>')
   if(fresh)pad.classList.add('just-printed')
  }
  if(state.stamps[q.id])return receipt()

@@ -23,14 +23,16 @@
 export const site = {
   name: 'Veronika Hniličková',
   shortName: 'Veronika',
-  tagline: 'Senior Product Designer & Experience Lead',
+  tagline: 'Product designer who builds · Experience Lead at Ciklum',
+  jobTitle: 'Senior Product Designer & Experience Lead', // for the downloadable contact
   email: 'hnilickova.vh@gmail.com',
   linkedin: 'https://www.linkedin.com/in/veronika-hnilickova/',
   behance: 'https://www.behance.net/veronikahnilickova',
   replyTime: 'I usually reply within a couple of days.',
-  // The letter waiting at the post office for visitors with a full passport. ✏️ Make it yours.
-  letter: `Dear stamp collector,<br><br>you found every single stamp. That's the kind of curiosity I like
-    working with. Thank you for wandering around my islands.<br><br>Veronika`,
+  // Shown above the contacts at the post office.
+  invitation: 'Let’s start a conversation about roles where one person shapes the strategy and builds it too, about forward-deployed and product engineering teams, design leadership or AI. Or just say hi.',
+  // The letter that appears in the pass once every stamp is collected.
+  letter: `Dear visitor,<br><br>you found every single stamp. That’s the kind of curiosity I like working with. If you’re building something nobody has figured out yet, I’d love to hear about it.<br><br>Veronika`,
 };
 
 // ── Places ───────────────────────────────────────────────────
@@ -117,11 +119,12 @@ export const places = [
 //   A working studio: each part of the CV is something lying around.
 //   data-interests highlights a line for visitors who came for that interest.
 export const studio = {
-  intro: 'Veronika Hniličková is a Senior Product Designer and Experience Lead at Ciklum.',
+  intro: 'Veronika Hniličková is a product designer who started out as a developer. Today she’s a Senior Product Designer and Experience Lead at Ciklum.',
   bio: [
-    'She enjoys working on products where the problem hasn’t been solved yet, from discovery, research and strategy through early concepts to tested prototypes.',
-    'Before moving into design, she worked as a developer. She still enjoys getting into the technical details.',
-    'These days, she’s particularly interested in accessibility, agent experience and how AI can support her everyday work. She also leads a multidisciplinary team of eight, runs workshops and occasionally gets on stage to share what she’s passionate about.'
+    'She’s at her best before anyone knows what the product should be. She talks to the people who have the problem, works out what’s really going on, sets the direction and stays until it works.',
+    'She spent two years building web apps in React before she moved into design, so “and then the developers build it” was never the end of the story for her. Now she prototypes and builds with AI. This festival is one of the things she’s built.',
+    'Since July 2026, she’s led Ciklum’s Experience team in Czechia and Slovakia and set its strategy. That same summer, she began hosting evenings for Prague’s design community. She speaks about agent experience and accessibility, most recently on the main stage of Design Matters Tokyo.',
+    'Next, she wants to own a problem from the first conversation to the shipped product, at a company that’s building what comes next.'
   ],
   line: {
     title: 'On the line',
@@ -169,7 +172,7 @@ export const studio = {
         when: 'Oct 2019 – Dec 2021',
         role: 'React JS Developer',
         where: 'CN Group CZ a.s.',
-        line: 'She built responsive web apps in React. She still speaks fluent developer.',
+        line: 'She built responsive web apps in React. She still speaks fluent developer, and these days she ships with AI too.',
       },
       {
         when: 'Jun 2019 – Jun 2020',
@@ -393,17 +396,25 @@ export const curiosities = [
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
-    lines: ['The first version'],
+    lines: ['Runs on tokens'],
     motif: 'can',
-    fact: 'Veronika built two versions of this portfolio in six months. Both times she used up her AI credits before she finished.',
-    ending: 'The second one is the island you’re standing on.',
+    fact: 'So did this portfolio. Veronika designed and built two versions of it with AI in six months. Both times, she ran out of credits long before she ran out of ideas.',
+    ending: 'She kept going. The second version is the island you’re standing on.',
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
-    lines: ['A student film festival'],
+    lines: ['Who wants to run a festival?'],
     motif: 'lighthouse',
-    fact: 'Long before this island festival, Veronika led the team behind MULTIFEST, a student film festival for more than 200 people.',
-    ending: 'She also designed its visual identity.',
+    fact: 'A student film festival called MULTIFEST needed someone to run it for a semester. Veronika had never done anything like it, so she said yes. She led a team of about five, and more than 200 people came.',
+    ending: 'She decided who’d look after what, designed the visuals, worked on sponsorship and kept everyone involved in the loop.',
+  },
+  {
+    id: 'telescope', kind: 'telescope', x: 1760, y: 700, name: 'Coin telescope',
+    lines: ['The next island'],
+    motif: 'telescope',
+    fact: 'Look past the last island. That one isn’t on the map yet. It’s where Veronika is heading: fulfilling work, a challenging project and a great culture.',
+    ending: 'If your company is sailing that way, the post office is open. Send her a letter.',
+    link: ['post', 'Go to the post office'],
   },
   {
     id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside Gate',

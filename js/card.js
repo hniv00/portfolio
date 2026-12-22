@@ -1,5 +1,5 @@
 // Two printed hands support the edges, leaving all contact links usable.
-import {site} from './content.js?v=17'
+import {site} from './content.js?v=26'
 
 function hand(side){
  return `<svg class="offering ${side}" aria-hidden="true" viewBox="0 0 170 150">
@@ -19,14 +19,14 @@ function hand(side){
 
 const vcard=[
  'BEGIN:VCARD','VERSION:3.0','N:Hniličková;Veronika;;;','FN:'+site.name,
- 'TITLE:'+site.tagline,'EMAIL;TYPE=INTERNET:'+site.email,'URL:'+site.linkedin,'END:VCARD',''
+ 'TITLE:'+site.jobTitle,'EMAIL;TYPE=INTERNET:'+site.email,'URL:'+site.linkedin,'END:VCARD',''
 ].join('\r\n')
 
 export function businessCard({compact=false}={}){
  const links=`<a href="mailto:${site.email}">${site.email}</a><a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>`
  return `<section class="meishi" aria-label="Veronika’s business card">
  <div class="exchange">
-  <div class="calling-card"><strong>${site.name}</strong><span>${site.tagline}</span>${links}</div>
+  <div class="calling-card"><strong>${site.name}</strong><span>${site.tagline.replace(' · ','<br>')}</span>${links}</div>
   ${compact?'':hand('left')+hand('right')}
  </div>
  ${!compact?`<div class="card-actions">

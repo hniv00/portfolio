@@ -14,7 +14,7 @@ function shoe(c,n,left,floor,width){
 }
 const photo=()=>document.getElementById('cast')
 export const names=cast.map(a=>a.name)
-export function shoeroom(who,tickets){
+export function shoeroom(who,tickets,exit=''){
  const a=cast[who]
  return '<section class="foyer"><div class="gallery-sky"><h1>Museum</h1><i class="disc"></i></div>'+
  '<canvas class="facade" data-building="museum" aria-hidden="true"></canvas>'+
@@ -22,7 +22,7 @@ export function shoeroom(who,tickets){
  '<div class="walker"><canvas width="620" height="830" aria-label="'+a.name+' · '+a.feet+'"></canvas></div>'+
  '<p class="shoe-tag">Shoes off, please.</p>'+
  '<button class="left-boots" aria-label="Replay shoe check"><canvas width="270" height="186"></canvas><canvas width="270" height="186"></canvas></button></section>'+
- '<section class="ticket-tray" aria-label="Museum tickets"><div class="tray-head"><h2>Exhibitions on view</h2><span>Tap a ticket to enter.</span></div><div class="fan">'+tickets+'</div></section>'
+ '<section class="ticket-tray" aria-label="Museum tickets"><div class="tray-head"><h2>Exhibitions on view</h2><span>Tap a ticket to enter.</span></div><div class="fan">'+tickets+'</div>'+exit+'</section>'
 }
 
 export function shoeCheck(main,who,reduce){
