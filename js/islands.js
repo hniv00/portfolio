@@ -48,12 +48,13 @@ function torn(poly){
 }
 const routes=[
  'M628 32 C685 168 793 84 736 304 M1186 133 C1251 220 1076 187 1122 360 M864 738 C775 881 618 749 610 952 M913 740 C960 886 1235 790 1184 1012',
- 'M318 241 C516 190 424 448 617 436 M1517 266 C1330 241 1409 485 1211 471 M357 838 C571 714 735 897 864 738 M901 743 C1075 891 1233 705 1491 858'
+ 'M318 241 C516 190 424 448 617 436 M1517 266 C1330 241 1409 485 1211 471 M357 838 C571 714 735 897 864 738 M901 743 C1075 891 1233 705 1491 858',
+ 'M318 327 C516 276 424 448 617 436 M1517 352 C1330 327 1409 485 1211 471 M357 752 C571 667 735 897 864 738 M901 743 C1075 891 1233 670 1491 772'
 ]
 function harbour(){
  return '<image href="'+document.getElementById('jetty-print').dataset.src+'" x="842" y="741" width="82" height="22" preserveAspectRatio="none"/>'
 }
-export function geography(coasts,offsets,bounds,wide){
+export function geography(coasts,offsets,bounds,wide,panorama){
  const [x,y,w,h]=bounds
  const islets=wide?[[907,110,1.3],[432,580,.68],[1363,634,.93],[1133,947,.84],[572,138,.79]]:[[460,164,1.05],[1324,777,.72],[932,1250,.91],[468,811,.86],[960,-126,.8]]
  let land=coasts.map(p=>'<path d="'+torn(p)+'"/>').join('')
@@ -69,5 +70,5 @@ export function geography(coasts,offsets,bounds,wide){
  return '<svg class="sea" aria-hidden="true" viewBox="'+bounds.join(' ')+'"><g class="sea-rain" fill="none" stroke="#fff7df" stroke-width="1.7">'+
   Array.from({length:110},(_,i)=>'<ellipse cx="'+(x+(i*311)%w)+'" cy="'+(y+(i*1297)%h)+'" rx="14" ry="3.7" style="animation-delay:-'+((i*37)%140)/100+'s"/>').join('')+
   '</g><g class="sea-fog" fill="#fff3db">'+Array.from({length:20},(_,i)=>'<path transform="translate('+(x+((i*421)%w)-94)+' '+(y+((i*277)%h))+') scale('+(1+i%3*.55)+')" d="M0 4L32 1 36 -2 73 -4 96 -9 114 -7 129 -1 174 1 192 3 127 4 120 6 62 5 41 7Z"/>').join('')+
-  '</g><path stroke="#fff2dc" stroke-width="3.7" fill="none" stroke-dasharray="14 10" d="'+routes[+wide]+'"/><g fill="#f8eddd">'+land+'</g>'+harbour()+'<g transform="translate(1147 510) skewY(-4)" fill="#291e19"><path d="M4 3H92L90 10H6ZM5 13H90L89 20H6ZM0 25H95V33H0ZM8 29H15L12 48H5ZM79 30H86L90 48H83Z"/><path stroke="#271e16" stroke-width="4" d="M11 3L13 28M83 3L81 28"/></g></svg>'+buildings.join('')
+  '</g><path stroke="#fff2dc" stroke-width="3.7" fill="none" stroke-dasharray="14 10" d="'+routes[panorama?2:+wide]+'"/><g fill="#f8eddd">'+land+'</g>'+harbour()+'<g transform="translate(1147 510) skewY(-4)" fill="#291e19"><path d="M4 3H92L90 10H6ZM5 13H90L89 20H6ZM0 25H95V33H0ZM8 29H15L12 48H5ZM79 30H86L90 48H83Z"/><path stroke="#271e16" stroke-width="4" d="M11 3L13 28M83 3L81 28"/></g></svg>'+buildings.join('')
 }

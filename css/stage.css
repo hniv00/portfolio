@@ -2,7 +2,6 @@
 .stage-poster{position:relative;isolation:isolate;overflow:hidden;height:43cqw;max-height:696px;container-type:inline-size}
 .stage-title{position:absolute;left:5%;top:29%;width:40%;z-index:1}
 #app .stage-title h1{font:500 8.2cqw/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:-.035em;margin:0}
-.talks>.back{margin-left:5%}
 .stage-disc{position:absolute;background:var(--red);width:29%;aspect-ratio:1;border-radius:50%;right:0;top:0}
 .stage-hall{position:absolute;width:52%;right:5%;top:10%;aspect-ratio:1.5;overflow:hidden;transform:rotate(2deg);background:#f9edda;clip-path:polygon(0 1%,12% .5%,22% 1%,25% .6%,54% 1%,56% 0,83% 1%,100% .3%,100% 100%,90% 99.3%,76% 100%,51% 99%,29% 99.6%,23% 99%,0 100%)}
 .stage-hall>img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.13);mix-blend-mode:multiply}

@@ -10,8 +10,8 @@ const questions = [
   {
     question: 'What does she do when things get comfortable?',
     answer: [
-      'She picks something she can’t do yet. She studied for a master’s in digital design while working. She organised a whole film festival. She signed herself up to speak at a conference in Tokyo, even though she gets stage fright.',
-      'Challenging herself is how she moves forward.'
+      "She signs up for something she hasn’t done before. That’s how she ended up on stage at Design Matters Tokyo.",
+      "She gets stage fright."
     ]
   },
   {
@@ -68,8 +68,7 @@ const questions = [
   {
     question: 'What is she still working on?',
     answer: [
-      'Veronika is a perfectionist. Deciding when something is good enough is the easy part. Not feeling guilty about the details she had no time to explore is harder, and she’s still learning that.',
-      'Saying no is the other one. She loves being part of many things and finds it hard to give any of them up. Luckily, she’s good at managing her time.'
+      "Veronika usually knows when a design is good enough to ship. The harder part is letting go of all the little things she would have liked to try."
     ]
   },
   {
@@ -115,15 +114,8 @@ export function benchConversation(){
       </div>
       <div class="bench-stack" aria-live="polite" aria-atomic="true">${card(0)}</div>
     </section>
-    <button class="back leave-bench" data-go="map">Get up and return to the map →</button>
   </div>`
 }
-
-export const islandOrigin = `<section class="island-origin">
-  <h2>Why islands?</h2>
-  <p>The islands on this map are made up, but they began with a real trip to Japan. The whole story is in the museum, behind the staff door.</p>
-  <button class="back" data-go="backstage">How this festival was made ↗</button>
-</section>`
 
 // Keep the map usable. The browser dismisses the note on Escape or an outside tap.
 export function leaveBench(main){

@@ -1,16 +1,17 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=19'
-import {geography,buildingsIn} from './islands.js?v=21'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=25'
+import {geography,buildingsIn} from './islands.js?v=22'
 import {drawObject,printIcons,objects} from './print.js?v=13'
 import {camera} from './camera.js?v=10'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=22'
+import {drawPassenger,crewReady} from './landing.js?v=23'
 
 // All hit targets and coasts share the print's original pixel coordinates.
-export function createWorld(wide){
+export function createWorld(wide,panorama=false){
 // Each satellite has its own local origin so the shores can spread out in landscape.
-const bounds=wide?[-115,-80,2040,1210]:[338,-350,1134,1740]
+const inset=panorama?86:0
+const bounds=wide?[-115,-30+inset,2040,1110-2*inset]:[338,-350,1134,1740]
 const [left,top,width,height]=bounds
-const offsets=wide?[[188,198],[1624,181],[0,0],[220,876],[1604,874],[0,0]]:[[636,-112],[1190,8],[0,0],[626,1072],[1186,1140],[0,0]]
+const offsets=wide?[[188,198+inset],[1624,181+inset],[0,0],[220,876-inset],[1604,874-inset],[0,0]]:[[636,-112],[1190,8],[0,0],[626,1072],[1186,1140],[0,0]]
 const shift=([x,y,...rest],i)=>[x+offsets[i][0],y+offsets[i][1],...rest]
 const ids=['studio','talks','museum','post','info']
 const place=(p,id)=>shift(p,id==='bench'?2:ids.indexOf(id))
@@ -104,7 +105,7 @@ function worldHTML({state,venues}){
   return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
  }).join('')
  return '<div class="ocean" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
- geography(coasts,offsets,bounds,wide)+doorsHTML+objects+
+ geography(coasts,offsets,bounds,wide,panorama)+doorsHTML+objects+
  '<div class="destination-mark" hidden></div><span class="pin" aria-hidden="true">You</span><canvas class="rider" width="300" height="390"></canvas></div>'+
  '<div class="lenses" role="group" aria-label="Map controls"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><span class="zoom-label">Zoom</span><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
  '<button class="locate" aria-label="Find your character" title="Find your character"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="7"/><path d="M12 1V5 M12 19V23 M1 12H5 M19 12H23"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button></div>'+
@@ -153,14 +154,6 @@ function greet(icon,q,flavour){
   case 'pumpkin':
    move(['rotate(0)','rotate(-13deg)','rotate(9deg)','rotate(-3deg)','rotate(0)'],690)
    break
-  case 'heartHut':{
-   // Swing out the printed door on its right hinge.
-   const door=scrap('hut-door','<canvas width="73" height="149"></canvas>')
-   door.firstChild.getContext('2d').drawImage(print,181,87,73,149,0,0,73,149)
-   const swing=play(door.firstChild,[{transform:'perspective(65px) rotateY(0)'},{transform:'perspective(65px) rotateY(113deg)',offset:.34},{transform:'perspective(65px) rotateY(115deg)',offset:.71},{transform:'perspective(65px) rotateY(0)'}],1550)
-   swing.onfinish=swing.oncancel=()=>door.remove()
-   break
-  }
   case 'cat':{
    // A slow blink. The cat stays put.
    const eyes=scrap('cat-blink','')
@@ -218,19 +211,19 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  const prints=Promise.all([printIcons(main),buildingsIn(main)])
  prints.then(()=>{if(!stopped)chart.dispatchEvent(new Event('project'))})
  function relocate(){
-  const old=createWorld(!wide)
+  const old=createWorld(state.wasWide,state.wasPanorama)
   const i=old.island(state.location)
   if(i<0){
    // During a crossing, preserve the boat's position relative to the main island.
    const [x,y]=state.location
-   const dest=legal([927+(x-927)*(wide?1.55:1/1.55),y])
+   const dest=legal([state.wasWide===wide?x:927+(x-927)*(wide?1.55:1/1.55),y])
    if(!onLand(dest))return dest
    return [929,805]
   }
   const id=ids[i]
   return state.location.map((v,k)=>v-old.doors[id][k]+doors[id][k])
  }
- let pos=legal(state.wasWide===wide?state.location:relocate()),face=1,travel=0,mode='',queue=[],task=null
+ let pos=legal(state.wasWide===wide&&!!state.wasPanorama===panorama?state.location:relocate()),face=1,travel=0,mode='',queue=[],task=null
  const cam=camera(ocean,chart,bounds,wide,state,pos)
  const lenses=$('.lenses')
  let drag,frame,last=0,exposure=0,noticeTimer,hopTime=0,stopped=false,loaded=false
@@ -238,7 +231,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  bubble.addEventListener('wheel',e=>e.stopPropagation(),{passive:true})
  ocean.addEventListener('wheel',hide,{passive:true})
  const keys=new Set(),control={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0],arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]}
- function persist(){state.wasWide=wide;state.location=pos.slice();save()}
+ function persist(){state.wasWide=wide;state.wasPanorama=panorama;state.location=pos.slice();save()}
  function paint(now=performance.now(),moving=false){
   const next=onLand(pos)?state.bike?'bike':'foot':'boat'
   if(mode!==next){
@@ -480,5 +473,5 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  return {stop(){stopped=true;fitStory.disconnect();cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
 }
 
-return {doors,worldHTML,startWorld,waypoints,points,clear,legal,dry,island,onLand}
+return {wide,panorama,doors,worldHTML,startWorld,waypoints,points,clear,legal,dry,island,onLand}
 }

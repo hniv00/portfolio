@@ -1,6 +1,6 @@
 // The art director's contact sheet. Use the actual trim of each photograph.
 const trims={
- bikes:[10,45,300,259],'yellow-pumpkin':[322,31,293,276],'heart-hut':[945,44,302,265],
+ bikes:[10,45,300,259],'yellow-pumpkin':[322,31,293,276],
  'ogi-cat':[340,321,226,311],vending:[993,325,213,303],
  lighthouse:[31,631,267,322],torii:[312,666,308,276],tea:[939,661,310,282],
  bike:[7,994,306,222],boat:[315,1041,314,151],boot:[641,1003,297,207],can:[1020,974,170,260],

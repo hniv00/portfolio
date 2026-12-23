@@ -1,13 +1,12 @@
 import {objects,drawObject} from './print.js?v=13'
-import {site,curiosities} from './content.js?v=26'
-import {stampSVG} from './imprint.js?v=13'
+import {site,curiosities} from './content.js?v=31'
+import {stampSVG} from './imprint.js?v=14'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.
 // Island index, artwork [x, ground, width], then a safe place to stand.
 const layout={
  bikes:          [2,[709,603,113],[811,669]],
  'yellow-pumpkin':[1,[-179,97,76],[-112,119]],
- 'heart-hut':    [0,[177,39,73],[134,98]],
  'ogi-cat':      [2,[985,683,54],[927,692]],
  vending:        [3,[181,56,56],[134,117]],
  lighthouse:     [4,[181,67,78],[135,104]],
@@ -25,9 +24,10 @@ const today=()=>{
  const d=new Date()
  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 }
+const angle=q=>stations.indexOf(q)*7%17-8
 function impression(q,date){
  const n=stations.indexOf(q)
- return stampSVG(q,date,{ink:date?(n%2?'#b32c13':'#0d37ad'):'#554b40',tilt:date?(n*7%17)-8:0,o:date ? .95 : .33})
+ return stampSVG(q,date,{ink:date?(n%2?'#b32c13':'#0d37ad'):'#554b40',tilt:date?angle(q):0,o:date ? .95 : .33})
 }
 // One complimentary festival token per drink. No balance or stamp required.
 const drinks={peach:'Peach Juice',pocari:'POCARI SWEAT'}
@@ -123,7 +123,7 @@ export function tellStory(root,q,onVend){
  }
  if(q.motif==='telescope')story.insertAdjacentHTML('beforeend',lookout)
  paragraph(q.fact)
- paragraph(q.ending,q.rainyEnding?'fair-weather':'')
+ if(q.ending)paragraph(q.ending,q.rainyEnding?'fair-weather':'')
  if(q.link){
   const link=document.createElement('button')
   link.className='story-link'
@@ -193,32 +193,11 @@ export function bindPass(root,state,save){
  })
 }
 
-// A single articulated paper cutout holds the rubber stamp over its print area.
-const hand=`<svg class="stamp-hand" viewBox="0 0 157 116" aria-hidden="true">
- <defs>
-  <pattern id="engraving" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
-   <circle cx="1" cy="1" r=".86" fill="#221d1c"/>
-  </pattern>
- </defs>
- <g fill="#f3e5ce" stroke="#151419" stroke-width="1.7" stroke-linejoin="round">
-  <path d="M143 12L96 19 63 9Q54 7 39 15L17 30Q11 36 20 41L32 39Q8 51 24 61L39 66 64 58Q90 66 111 49L155 47Z"/>
-  <path fill="url(#engraving)" stroke="none" d="M112 21L100 41Q87 44 59 33L25 40 14 54 43 65 67 57Q103 66 112 46Z"/>
-  <path fill="#292529" d="M38 81C44 54 17 45 26 23Q31 10 46 12Q65 15 63 32C59 50 47 54 52 81Z"/>
-  <path d="M33 35Q27 21 41 18L43 18Q34 25 36 35Z" fill="#a89885"/>
-  <path d="M30 74H60L75 86 74 97H16L15 86Z" fill="#554139"/>
-  <path d="M17 86L31 75 37 75 25 86Z" stroke="none"/>
-  <path d="M16 88H74V97H16Z" fill="#19171c"/>
-  <path d="M15 97H75V102H15Z" fill="#fd4822"/>
-  <path d="M19 48Q9 37 23 35L34 36Q41 38 38 46L34 49Q41 52 37 58Q39 65 30 67L20 64Q13 61 18 55Q13 51 19 48Z"/>
-  <path d="M18 47L34 49M18 56L36 58M20 60L28 63M26 39L33 41" fill="none" stroke-width="1.1"/>
-  <path d="M98 23L72 14Q65 11 55 18L39 29Q31 35 39 41Q45 45 62 35L68 38C64 52 75 62 92 56"/>
-  <path d="M36 37Q39 31 48 28L52 33 41 40ZM60 21L65 27M57 23L61 29M75 41L71 39" stroke-width="1" fill="none"/>
-  <path fill="url(#engraving)" stroke="none" d="M37 39L61 30 73 37Q70 51 91 56L75 56 65 44 63 36 43 44Z"/>
-  <path d="M107 13L122 8 139 55 120 62Z" fill="#fffdf3"/>
-  <path d="M116 9L157 0V58L132 60Z" fill="#19191d"/>
-  <path d="M122 14L155 6M127 20L155 14" stroke="#857e78" fill="none"/>
- </g></svg>`
-
+// One paper cutout casts a separate shadow as the rubber approaches the page.
+const tool=`<i class="stamp-site" aria-hidden="true">
+ <i class="cast-shadow"></i>
+ <i class="stamp-cutout"></i>
+</i>`
 export function station(root,item,state,save,onPrint){
  const q=stations.find(s=>s.id===item.id)
  if(!q)return
@@ -227,32 +206,47 @@ export function station(root,item,state,save,onPrint){
  const onMap=root.classList.contains('bubble')
  const host=onMap?root.querySelector('.island-story'):root
  host.append(pad)
- function receipt(fresh=false){
-  pad.innerHTML=impression(q,state.stamps[q.id])+
-   (onMap?(complete(state)?'<button data-go="pass" data-locate="letter">You’ve got a letter ↗</button>':'<button data-go="pass" data-locate="'+q.id+'">View in your pass ↗</button>'):'<span role="status">Stamp added</span>')
-  if(fresh)pad.classList.add('just-printed')
+ function receipt(){
+  const link=complete(state)?['letter','You’ve got a letter']: [q.id,'View in your pass']
+  pad.innerHTML=impression(q,state.stamps[q.id])+(onMap?
+   `<button data-go="pass" data-locate="${link[0]}"><span>${link[1]} ↗</span></button>`:
+   '<span role="status">Stamp added</span>')
  }
  if(state.stamps[q.id])return receipt()
- pad.innerHTML='<button class="press-print"><span>Stamp your pass</span><i>'+hand+'</i></button>'
+ pad.style.setProperty('--angle',angle(q)+'deg')
+ if(['cat','gate','can'].includes(q.motif))pad.classList.add('square-die')
+ pad.innerHTML=`<button class="press-print"><span>Stamp your pass</span>${tool}</button>`
  const press=pad.firstElementChild
- press.onclick=()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ // A quick tap runs the full stroke. Hold to keep pressure on the paper.
+ function lower(){
+  if(!reduced.matches)press.classList.add('lower')
+ }
+ function cancel(){
+  if(!press.disabled)press.classList.remove('lower')
+ }
+ press.onpointerdown=e=>{if(e.isPrimary&&e.button===0)lower()}
+ press.onpointercancel=press.onblur=cancel
+ press.onpointerleave=e=>{if(e.buttons)cancel()}
+ press.onkeydown=e=>{if(e.key===' ')lower()}
+ press.onclick=async()=>{
   if(press.disabled)return
   const keyboard=press.matches(':focus-visible')
+  lower()
   press.disabled=true
   state.stamps[q.id]=today()
   save()
-  onPrint?.()
-  function finish(){
-   receipt(true)
-   if(keyboard&&root.isConnected)(pad.querySelector('button')||root.closest('.collection')?.querySelector('[aria-expanded=true]'))?.focus({preventScroll:true})
+  const waitForStroke=()=>Promise.allSettled(press.getAnimations({subtree:true}).map(a=>a.finished))
+  if(!reduced.matches){
+   await waitForStroke()
+   // Deposit a stationary image while the die is still covering it.
+   press.insertAdjacentHTML('afterbegin',impression(q,state.stamps[q.id]))
+   press.classList.replace('lower','lift')
+   await waitForStroke()
   }
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish()
-  const tool=press.querySelector('.stamp-hand')
-  const hit=tool.animate([
-   {transform:'translate(0,-5px) rotate(-12deg)'}, {transform:'translate(0,-12px) rotate(-4deg)',offset:.24},
-   {transform:'translate(0,12px)',offset:.48},{transform:'translate(0,12px)',offset:.64},
-   {transform:'translate(20px,-19px) rotate(12deg)',opacity:0}
-  ],{duration:420,easing:'steps(8)',fill:'forwards'})
-  hit.onfinish=hit.oncancel=finish
+  onPrint?.()
+  if(!pad.isConnected)return
+  receipt()
+  if(keyboard)(pad.querySelector('button')||root.closest('.collection')?.querySelector('[aria-expanded=true]'))?.focus({preventScroll:true})
  }
 }

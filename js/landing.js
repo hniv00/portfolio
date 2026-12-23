@@ -327,8 +327,8 @@ export function runDeck(canvas,reduce){
   // Keep the stripe clear of the captions when the ship rolls.
   const room=row.offsetTop+targets[0].querySelector('span').offsetTop-22
   const unit=wide
-   ? Math.min(w*.765/728, (room-h*.291)/414)
-   : Math.min(w/454,(room-h*.408)/401)
+   ? Math.min(w*.765/728, (room-h*.324)/414)
+   : Math.min(w/454,(room-h*.419)/401)
   base=room-110*unit
   stature=unit*220
   ship=deckPrint(w,unit,scale,vessel,wide,centres[1])

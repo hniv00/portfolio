@@ -24,7 +24,6 @@ export const site = {
   name: 'Veronika Hniličková',
   shortName: 'Veronika',
   tagline: 'Product designer who builds · Experience Lead at Ciklum',
-  jobTitle: 'Senior Product Designer & Experience Lead', // for the downloadable contact
   email: 'hnilickova.vh@gmail.com',
   linkedin: 'https://www.linkedin.com/in/veronika-hnilickova/',
   behance: 'https://www.behance.net/veronikahnilickova',
@@ -134,12 +133,12 @@ export const studio = {
         when: 'Jul 2026 – now',
         role: 'Experience Lead CZ/SK',
         where: 'Ciklum',
-        line: 'Leading the Experience service line (design, product management, business analysis, research) in the Czech and Slovak delivery centre, a team of 8.',
+        line: 'Veronika is responsible for Ciklum’s Experience practice in Czechia and Slovakia, covering design, product management, business analysis and research.',
         events: true,
         interests: 'leadership teaching',
         points: [
-          'She sets the strategy for the Experience team in Czechia and Slovakia, shapes the services it offers and showcases the team’s work.',
-          'She leads hiring and onboarding.',
+          'She sets the strategy, shapes the services the team offers and showcases its work.',
+          'She works with the hiring team, interviews candidates and helps new colleagues get started.',
         ],
       },
       {
@@ -199,8 +198,8 @@ export const studio = {
     title: 'The team sketchbook',
     note: 'Leadership and teaching',
     items: [
-      { text: 'Leading a team of 8 across design, product management, business analysis and research', interests: 'leadership' },
-      { text: 'Line-managing senior team members: hiring, growth plans and onboarding new talents', interests: 'leadership teaching' },
+      { text: 'Setting the direction for design, product management, business analysis and research', interests: 'leadership' },
+      { text: 'Interviewing candidates and onboarding new colleagues', interests: 'leadership teaching' },
       { text: 'Knowledge sharing: public events and company workshops', interests: 'teaching facilitation' },
       { text: 'Lectures at VŠE on digital accessibility and designer–developer collaboration', interests: 'teaching speaking accessibility' },
     ],
@@ -346,8 +345,7 @@ export const looks = {
 
 // ── Curiosities ──────────────────────────────────────────────
 //   The map and pass share a headline and one or two short paragraphs.
-//     motif   the drawing on the rubber stamp: cat | pumpkin | dots | heart
-//             | ogre | can | lighthouse | gate | olive | cup
+//     motif   the drawing on the rubber stamp, defined in imprint.js
 //     fact    the first paragraph. An optional ending carries the last line.
 export const curiosities = [
   {
@@ -357,23 +355,16 @@ export const curiosities = [
   },
   {
     id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Dotted pumpkin',
-    lines: ['How a street changes'],
+    lines: ['Prague in the making'],
     motif: 'dots',
-    fact: 'Veronika loves following the way Prague changes. When a street gets a new layout, she’s curious to see where people cross, where they stop to talk and whether anyone stays a while.',
-    ending: 'That’s what draws her to urban planning and architecture. It’s UX you can walk through.',
+    fact: 'Veronika has a soft spot for architecture and urban planning. She loves learning about how Prague is changing, whether it’s at CAMP, Prague’s Centre for Architecture and Metropolitan Planning, or on a run with Archirun Club.',
+    ending: 'What she enjoys most is seeing how thoughtful design can make everyday life in a city a little better. In a way, it’s UX in the physical world.',
   },
   {
     id: 'brief', kind: 'mobileBrief', x: 290, y: 965, name: 'Moving brief',
     lines: ['The brief has changed. Please admire its new position.', 'It was signed off in the previous position.'],
     motif: 'brief',
     fact: 'Veronika has seen a design brief from both sides. Before she designed products, she built interfaces in React.',
-  },
-  {
-    id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat Hut', burst: 'hearts',
-    lines: ['One hand free'],
-    motif: 'heart',
-    fact: 'Imagine getting home with a bag of groceries in one hand and trying to open the door with the other.',
-    ending: 'Veronika notices the small pleasure of being able to do that without putting the bag down.',
   },
   {
     id: 'oni', kind: 'oni', x: 900, y: 1098, name: 'Friendly ogre',
@@ -383,10 +374,9 @@ export const curiosities = [
   },
   {
     id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island Cat', burst: 'hearts',
-    lines: ['Away from the screen'],
+    lines: ["After work"],
     motif: 'cat',
-    fact: 'After a day at the computer, Veronika likes to head outside for a run or a long walk in nature.',
-    ending: 'An evening around a board game suits her just as well.',
+    fact: "Once she’s closed her laptop, Veronika likes to go for a run, get out into the woods or spend an evening playing board games.",
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
@@ -396,32 +386,31 @@ export const curiosities = [
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
-    lines: ['Runs on tokens'],
+    lines: ["Runs on tokens"],
     motif: 'can',
-    fact: 'So did this portfolio. Veronika designed and built two versions of it with AI in six months. Both times, she ran out of credits long before she ran out of ideas.',
-    ending: 'She kept going. The second version is the island you’re standing on.',
+    fact: "So does Veronika’s AI assistant. While building these islands, she kept running out of credits long before she ran out of ideas.",
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
-    lines: ['Who wants to run a festival?'],
+    lines: ["Her first festival"],
     motif: 'lighthouse',
-    fact: 'A student film festival called MULTIFEST needed someone to run it for a semester. Veronika had never done anything like it, so she said yes. She led a team of about five, and more than 200 people came.',
-    ending: 'She decided who’d look after what, designed the visuals, worked on sponsorship and kept everyone involved in the loop.',
+    fact: "When the student film festival MULTIFEST needed someone to run it for a semester, Veronika had never done anything like it. That was a good enough reason to say yes.",
+    ending: "She led the team, designed the festival’s visual identity and welcomed over 200 people.",
   },
   {
     id: 'telescope', kind: 'telescope', x: 1760, y: 700, name: 'Coin telescope',
     lines: ['The next island'],
     motif: 'telescope',
-    fact: 'Look past the last island. That one isn’t on the map yet. It’s where Veronika is heading: fulfilling work, a challenging project and a great culture.',
-    ending: 'If your company is sailing that way, the post office is open. Send her a letter.',
-    link: ['post', 'Go to the post office'],
+    fact: 'See that island in the distance? Veronika hasn’t been there yet.',
+    ending: 'She’d love to work somewhere she can help decide what gets built, get her hands dirty building it and stick around to see what difference it makes.',
+    link: ['post', 'Know a place like that?'],
   },
   {
     id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside Gate',
     lines: ['What stays with her'],
     motif: 'gate',
-    fact: 'In Copenhagen, Veronika found herself watching how people got around by bike. In Vietnam, she kept noticing families running businesses together.',
-    ending: 'Those glimpses of everyday life are what she remembers about a place.',
+    fact: 'Ask Veronika about Copenhagen and she’ll probably tell you about the cycling infrastructure. Ask her about Vietnam and she’ll tell you about the little family businesses.',
+    ending: 'She travels out of curiosity. A lot of her inspiration comes from noticing how everyday life differs from one culture to the next.',
   },
   {
     id: 'old-olive', kind: 'bigOlive', x: 1810, y: 880, name: 'Old olive tree',
@@ -431,10 +420,10 @@ export const curiosities = [
   },
   {
     id: 'tea', kind: 'tea', x: 1590, y: 880, name: 'Tea stall',
-    lines: ['Time for tea'],
+    lines: ["Time for tea"],
     motif: 'cup',
-    fact: 'Give Veronika a good cup of tea and a few hours to catch up with someone close to her.',
-    ending: 'She likes to take the conversation outside and go for a walk.',
-    rainyEnding: 'Even in the rain, she’d happily take her tea along for a walk.',
+    fact: "Veronika’s idea of a good catch-up is a few hours with someone close and tea to take along.",
+    ending: "If the weather’s good, they can go for a long walk.",
+    rainyEnding: "In the rain? Same plan. Bring an umbrella.",
   },
 ];

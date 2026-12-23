@@ -59,8 +59,7 @@ function eventPrint(event){
 }
 
 export function stage(who){
-  return `<button class="back" data-go="map">← Map</button>
-  <section class="stage-poster">
+  return `<section class="stage-poster">
     <div class="stage-title"><h1>Talks &amp;<br>workshops</h1>
     </div>
     <div class="stage-disc" aria-hidden="true"></div>

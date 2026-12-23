@@ -1,15 +1,26 @@
 // The same pass is handed over at the pier and tucked away in Menu.
-export function passPrint(name,who){
- const front=who===undefined
+export function passPrint(name,who,venues,interactive=false){
  const notes=['Hiring for my team.','Curious about the process.','Looking for a designer.']
  return `<div class="pass-print">
-   <div><strong>${front?'Festival pass':name}</strong><span>${front?name:notes[who]}</span></div>
-   <div class="idphoto"><canvas width="288" height="288" aria-hidden="true"></canvas></div>
-   <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="2.5">
-     <circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="25" stroke-dasharray="2 2"/>
-     <path d="M12 35h40M17 40h30M24 45h16"/><path fill="currentColor" d="M21 31a11 11 0 0 1 22 0Z"/>
-    </g></svg>
+   <div class="pass-id">
+    <div><strong>${interactive?name:'Festival pass'}</strong><span>${interactive?notes[who]:name}</span></div>
+    <div class="idphoto"><canvas width="288" height="288" aria-hidden="true"></canvas></div>
+    <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+     <g fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="25" stroke-dasharray="2 2"/>
+      <path d="M12 35h40M17 40h30M24 45h16"/><path fill="currentColor" d="M21 31a11 11 0 0 1 22 0Z"/>
+     </g></svg>
+   </div>
+   <div class="pass-route">
+    <div class="route-label">Suggested route</div>
+    <ol>${routes[who].map(id=>{
+     const [place,topic]=venues[id]
+     const label=routes[who].includes('talks')?topic.replace(/ (\S+)$/,'<br>$1'):topic
+     return interactive
+      ? `<li><button data-go="${id}"><b>${label}</b><span>${place} ↗</span></button></li>`
+      : `<li><b>${label}</b></li>`
+    }).join('')}</ol>
+   </div>
   </div>`
 }
 export function portrait(who){
@@ -50,11 +61,27 @@ export function quickMenu(onChange){
  return ()=>show(false)
 }
 
-export function issuePass(name,who,reduced){
+const routes=[
+ ['studio','museum','post'],
+ ['museum','bench','talks'],
+ ['bench','museum','post']
+]
+export function markStops(main,who,animate){
+ routes[who].forEach((id,i)=>{
+  const caption=main.querySelector(`.caption[data-place="${id}"]`)
+  if(!caption)return
+  caption.classList.add('suggested')
+  const door=caption.previousElementSibling
+  door.setAttribute('aria-label',door.getAttribute('aria-label')+', suggested stop '+(i+1))
+  if(animate)caption.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:540,delay:i*280,easing:'steps(6)'})
+ })
+}
+
+export function issuePass(name,who,reduced,venues,reveal){
  const card=document.createElement('div')
  card.className='handover'
  card.setAttribute('role','status')
- card.innerHTML=passPrint(name).replace('</span></div>','</span><p class="motto">Every island keeps a piece of Veronika’s work. Explore and enjoy!</p></div>')
+ card.innerHTML=passPrint(name,who,venues)
  document.body.append(card)
  portrait(who)
  const icon=document.querySelector('#quick svg'),rect=icon.getBoundingClientRect()
@@ -69,13 +96,17 @@ export function issuePass(name,who,reduced){
   {transform:'translate(0,6%) rotate(-6deg)',offset:.85},
   {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.93},
   {transform:'translate('+x+'px,'+y+'px) rotate(7deg) scale(.067)',offset:1}
- ],{duration:3700,easing:'steps(54,end)',fill:'both'})
+ ],{duration:4900,easing:'steps(54,end)',fill:'both'})
  const events=new AbortController()
- const clear=()=>{clearTimeout(timer);motion?.cancel();card.remove();events.abort()}
+ const clear=()=>{
+  if(!card.isConnected)return
+  clearTimeout(timer);motion?.cancel();card.remove();events.abort()
+  reveal()
+ }
  const timer=setTimeout(()=>{
   clear()
   if(!reduced)icon.animate([{transform:'rotate(10deg) scale(1.38)'},{transform:'rotate(-9deg) scale(1.2)'},{transform:'none'}],{duration:320,easing:'steps(5)'})
- },reduced?3000:3700)
+ },reduced?4300:4900)
  for(const type of ['pointerdown','keydown','wheel','resize'])window.addEventListener(type,clear,{signal:events.signal,passive:true})
  return clear
 }
@@ -83,7 +114,7 @@ export function issuePass(name,who,reduced){
 const stops=[
  ['museum','Museum','See Veronika’s four case studies as museum exhibitions.'],
  ['studio','Studio','Read Veronika’s CV and see what she does at Ciklum.'],
- ['talks','Stage','Browse Veronika’s talks and workshops on AI and accessibility.'],
+ ['talks','Stage','Browse talks, workshops and guest lectures in Tokyo, Berlin and Prague.'],
  ['bench','Philosophical Bench','Join Veronika for tea and read how she approaches design.'],
  ['post','Post office','Find Veronika’s email address and LinkedIn profile.'],
  ['pass','Festival pass','See your stamps, find the ones you missed or change your character.']

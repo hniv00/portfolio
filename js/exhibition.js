@@ -1,6 +1,6 @@
 import {guide,bindGuide} from './guides.js?v=25'
 export {bindGuide}
-import {caseStudies} from './content.js?v=26'
+import {caseStudies} from './content.js?v=31'
 import {caseDetails} from './cases.js?v=25'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
@@ -44,8 +44,9 @@ function mounted(src,alt,n,title,hero=false){
  </figure>`
 }
 
-export function exhibition(i){
+export function exhibition(i,who){
  const item=caseStudies[i],d=caseDetails[item.id],next=(i+1)%caseStudies.length
+ const jump=['Role & scope','Design process','Outcomes'][who]
  let n=0
  function block(b){
   if(b.type==='cards')return b.cards.map(c=>'<h3>'+c.title+'</h3><p>'+c.html+'</p>').join('')
@@ -59,12 +60,13 @@ export function exhibition(i){
   <h2>${part.title}</h2>${part.blocks.map(block).join('')}</section>`).join('')
  return `<div class="exhibition" data-show="${i}">
   <div class="show-poster">
-   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p>${d.introMore?'<p>'+d.introMore+'</p>':''}</div>
+   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p>${d.introMore?'<p>'+d.introMore+'</p>':''}
+    <button class="show-jump" data-section="${who}">${jump} ↓</button></div>
    ${mounted(item.image,item.imageAlt,0,d.heroCaption,true)}
   </div>
   <div class="on-view">
    <aside>
-    <details class="wall-card"><summary>Project details</summary>
+    <details class="wall-card"${who===0?' open':''}><summary>Project details</summary>
      <p>${d.headline}</p>
      <dl><dt>Veronika’s role</dt><dd>${item.role}</dd>${d.facts.map(([l,t])=>'<dt>'+l+'</dt><dd>'+t+'</dd>').join('')}</dl>
     </details>
@@ -84,6 +86,15 @@ export function exhibition(i){
  </div>`
 }
 export function bindGallery(main){
+ const jump=main.querySelector('.show-jump')
+ jump.onclick=()=>{
+  const walls=[...main.querySelectorAll('.wall')]
+  const details=main.querySelector('.wall-card')
+  const target=[details.querySelector('summary'),walls.at(-2),walls.at(-1)][jump.dataset.section]
+  if(jump.dataset.section==='0')details.open=true
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'start'})
+ }
  const viewer=main.querySelector('.viewer'),frame=viewer.querySelector('.frame'),image=frame.querySelector('img')
  const prints=Array.from(main.querySelectorAll('.artwork img'))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
