@@ -392,10 +392,10 @@ export const curiosities = [
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
-    lines: ["Her first festival"],
+    lines: ["A real-life festival"],
     motif: 'lighthouse',
-    fact: "When the student film festival MULTIFEST needed someone to run it for a semester, Veronika had never done anything like it. That was a good enough reason to say yes.",
-    ending: "She led the team, designed the festival’s visual identity and welcomed over 200 people.",
+    fact: "Did you know Veronika once organised a festival in the physical world?\n\nIt was called MULTIFEST, a student film festival that brought together over 200 people. She led a team of five, designed the visual identity, worked with sponsors, handled communications and made sure everything came together.",
+    ending: "She loved the experience. It also taught her a thing or two about thinking on her feet when things didn’t quite go according to plan.",
   },
   {
     id: 'telescope', kind: 'telescope', x: 1760, y: 700, name: 'Coin telescope',
@@ -422,8 +422,7 @@ export const curiosities = [
     id: 'tea', kind: 'tea', x: 1590, y: 880, name: 'Tea stall',
     lines: ["Time for tea"],
     motif: 'cup',
-    fact: "Veronika’s idea of a good catch-up is a few hours with someone close and tea to take along.",
-    ending: "If the weather’s good, they can go for a long walk.",
-    rainyEnding: "In the rain? Same plan. Bring an umbrella.",
+    fact: "Tea, long walks and even longer conversations with friends. That’s pretty much Veronika’s idea of a perfect afternoon.",
+    rainyEnding: "And when it rains? She’ll trade the walk for a cosy tearoom and a cup of “A Memory of Bombay”.",
   },
 ];

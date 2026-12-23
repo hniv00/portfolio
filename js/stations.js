@@ -1,5 +1,5 @@
 import {objects,drawObject} from './print.js?v=13'
-import {site,curiosities} from './content.js?v=31'
+import {site,curiosities} from './content.js?v=34'
 import {stampSVG} from './imprint.js?v=14'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.
@@ -122,7 +122,7 @@ export function tellStory(root,q,onVend){
   story.append(p)
  }
  if(q.motif==='telescope')story.insertAdjacentHTML('beforeend',lookout)
- paragraph(q.fact)
+ for(const part of q.fact.split('\n\n'))paragraph(part)
  if(q.ending)paragraph(q.ending,q.rainyEnding?'fair-weather':'')
  if(q.link){
   const link=document.createElement('button')
@@ -135,7 +135,7 @@ export function tellStory(root,q,onVend){
  if(q.rainyEnding){
   paragraph(q.rainyEnding,'wet-weather')
   const menu=document.createElement('div')
-  menu.className='tea-order'
+  menu.className='tea-order fair-weather'
   menu.innerHTML='<b>Matcha latte</b><span>No syrup. No sugar.<br>Absolutely no coffee.</span>'
   story.append(menu)
  }

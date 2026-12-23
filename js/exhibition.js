@@ -1,6 +1,6 @@
 import {guide,bindGuide} from './guides.js?v=25'
 export {bindGuide}
-import {caseStudies} from './content.js?v=31'
+import {caseStudies} from './content.js?v=34'
 import {caseDetails} from './cases.js?v=25'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']

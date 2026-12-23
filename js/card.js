@@ -1,5 +1,5 @@
 // Two printed hands support the edges, leaving all contact links usable.
-import {site} from './content.js?v=31'
+import {site} from './content.js?v=34'
 
 function hand(side){
  return `<span class="offering ${side}" aria-hidden="true"></span>`

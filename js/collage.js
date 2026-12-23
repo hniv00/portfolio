@@ -1,17 +1,17 @@
 import {stage,bindStage} from './stage.js?v=3'
-import {benchConversation,bindBench,leaveBench} from './bench.js?v=26'
+import {benchConversation,bindBench,leaveBench} from './bench.js?v=37'
 import {islandOrigin} from './backstage.js?v=3'
 import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=22'
-import {businessCard} from './card.js?v=29'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=31'
+import {businessCard} from './card.js?v=32'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=34'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
-import {passport,bindPass} from './stations.js?v=25'
-import {createWorld} from './explore.js?v=28'
+import {passport,bindPass} from './stations.js?v=28'
+import {createWorld} from './explore.js?v=31'
 import {buildingsIn,placesImage} from './islands.js?v=22'
 import {shoeCheck,shoeroom,names} from './feet.js?v=12'
 import {runLanding,runDeck} from './landing.js?v=23'
-import {site,studio,caseStudies as cases} from './content.js?v=31'
+import {site,studio,caseStudies as cases} from './content.js?v=34'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
 const panorama=matchMedia('(min-width: 820px) and (min-aspect-ratio: 9/5)')

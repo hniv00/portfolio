@@ -1,81 +1,87 @@
 // The festival guide tells the stories. Veronika signs the farewell herself.
 const questions = [
   {
-    question: 'Why does she think curiosity matters so much?',
+    question: 'Does curiosity fade with age?',
     answer: [
-      'Veronika thinks the best designers, and not only visual ones, are the ones who stay curious. To solve a problem well, you have to want to know what’s really behind it.',
-      'She doesn’t think curiosity fades with age. It fades with comfort. Once things work well enough, people stop asking questions and stop challenging themselves. She tries hard not to let that happen to her.'
+      'Veronika is convinced that it has more to do with comfort than age.',
+      'Think about your first week at a new job. You question everything. One year later, you might be the one saying, “Oh, we’ve always done it that way.”',
+      'Once things work well enough, people stop asking questions and stop challenging themselves. She tries hard not to let that happen to her.'
     ]
   },
   {
-    question: 'What does she do when things get comfortable?',
+    question: 'So, what do you do when things get comfortable?',
     answer: [
-      "She signs up for something she hasn’t done before. That’s how she ended up on stage at Design Matters Tokyo.",
-      "She gets stage fright."
+      "Veronika signs up for something she’s never done before. That’s how she ended up giving a talk at Design Matters Tokyo.",
+      "Probably worth mentioning that she gets stage fright."
     ]
   },
   {
-    question: 'What kind of problems does she want to work on?',
+    question: 'Which part of a project would you hate to miss?',
     answer: [
-      'The ones where nobody can tell her yet what to build. She’d rather be in the room for the first messy conversation than receive a finished spec.',
-      'She wants to own the whole thing: understand the problem with the people who have it, decide what’s worth building and see it shipped. When the work makes sense to her, she puts everything into it.'
+      'For Veronika, it’s that very first conversation. The one where people sit down to discuss a problem and realise it’s going to be a long one.',
+      'A close second? The moment someone actually uses what she built.'
     ]
   },
   {
-    question: 'What does good design mean to Veronika?',
+    question: 'What does good design mean to you?',
     answer: [
-      'Veronika shares architect Louis Sullivan’s belief that form should follow function. She appreciates little things like being able to open a package with just one hand.',
-      'Her favourite kind of design is almost invisible. You finish what you came to do, and only then does it occur to you how easy it was. As a designer, she knows how much work went into making it feel that simple.'
+      'Veronika shares architect Louis Sullivan’s belief that form follows function.',
+      'Her favourite kind of design is the almost invisible one. When things feel so natural and intuitive that you barely give them a second thought.',
+      'As a designer, though, you know just how much thought and effort went into making something feel that effortless. That’s what she appreciates most.'
     ]
   },
   {
-    question: 'What does she look for in a brief?',
+    question: 'A client says, “We need an app.” What’s your first question?',
     answer: [
-      'A brief can describe every screen of an app and still leave out the most important part.',
-      '“What should the app help people do?” is one of the first questions she’d ask. She wants to understand what the client hopes to achieve and what the people who’ll use the app actually need. The product they end up with can be quite different from the one the client had in mind.'
+      'Veronika’s would probably be, “What made you think you needed one?”',
+      'She’d want to understand what the client is trying to achieve and how the people who would use the app are getting things done today.',
+      'Sometimes, by the end of those conversations, nobody’s quite so sure they need an app anymore.'
     ]
   },
   {
-    question: 'How does she test an idea when time is short?',
+    question: 'You have a prototype and an hour to spare. What do you do?',
     answer: [
-      'Veronika makes a point of explaining why research and testing matter. She wants to find out what’s causing the problem and check that her solution actually solves it.',
-      'Even if she only has an hour, she’ll at least take a prototype into the hallway and ask a few colleagues to try it.',
-      'When she watches people use it, she looks for workarounds. They show where a product makes people more inventive than they should have to be.'
+      'Veronika would probably be wandering around the office looking for unsuspecting colleagues to test it on.',
+      'One of her favourite things to observe is how people find their way around a poorly designed experience.',
+      'Humans are incredibly inventive. Sometimes more than a designer should ever ask them to be.'
     ]
   },
   {
-    question: 'How does she make sure everyone gets heard in a workshop?',
+    question: 'Have you ever left a workshop with an idea you never got to share?',
     answer: [
-      'Veronika knows how hard it can be to get a word in when a few loud people do most of the talking.',
-      'For a brainstorm, she might ask everyone to write down their ideas first, one per slip of paper. The group then discusses every slip. That way, even the quietest person in the room gets to put an idea forward.'
+      'Maybe you were still thinking it through. Maybe you were waiting for someone to take a breath.',
+      'Veronika knows how hard it can be to get a word in when a few loud people do most of the talking. It’s one of the things she pays particular attention to when facilitating workshops.',
+      'One way she approaches this is by asking everyone to brainstorm in silence first. Then they go around the table, sharing their ideas until every single one has been heard.'
     ]
   },
   {
-    question: 'What does feedback mean to her?',
+    question: 'When was the last time you gave someone feedback?',
     answer: [
-      'Veronika wants to hear what isn’t working while she can still do something about it. Feedback shows her what she can’t see on her own, and it’s one of the ways she keeps pushing herself.',
-      'It can be hard to point out a problem when you’re worried about making someone feel bad. Veronika’s found it gets easier when everyone on the team is used to giving and receiving feedback.',
-      'She’s noticed that in Czechia, people tend to save praise for big achievements. She tries to tell colleagues what they did well, even when it’s something small. That way, they don’t just hear from her when something goes wrong.'
+      'Veronika has noticed that in Czechia, we tend to save praise for the big things. She makes a conscious effort to acknowledge the little ones, too.',
+      'She’s found that bringing up the more difficult things becomes a little easier when feedback is part of everyday conversations.',
+      'She loves receiving feedback, too. It helps her grow, especially when it comes early enough for her to act on it.'
     ]
   },
   {
-    question: 'How does she use AI?',
+    question: 'What would you build if you could build almost anything?',
     answer: [
-      'Every day, at almost every step: research, prototypes, testing and, lately, code. She didn’t wait for a company process to tell her how. AI did most of the heavy lifting on this festival. The idea was hers.',
-      'She thinks AI is changing who gets to build. When anyone can generate code, the scarce part is knowing what’s worth building, and for whom. That’s the part she’s good at.'
+      'Apparently, Veronika would build an archipelago.',
+      'She uses AI daily, from research and prototyping to testing and writing code. What excites her most is how much shorter the distance between having an idea and actually bringing it to life has become.',
+      'But if almost anyone can build almost anything, how do we decide what’s worth building in the first place?'
     ]
   },
   {
-    question: 'What is she still working on?',
+    question: 'How do you know when you’re done?',
     answer: [
-      "Veronika usually knows when a design is good enough to ship. The harder part is letting go of all the little things she would have liked to try."
+      'Veronika usually knows when a design is ready to ship. The harder part is resisting the urge to try just one more thing. Do you see yourself in it too?'
     ]
   },
   {
-    question: 'How did she get into teaching and sharing her work?',
+    question: 'Did you ever love a subject just because of your teacher?',
     answer: [
-      'Her favourite teachers could get her interested in a subject just by talking about it with passion. Much of what she knows about design came from people who shared that kind of enthusiasm.',
-      'She wants to pass that enthusiasm on. She hopes someone goes home curious enough to try what they’ve seen and learn more about it.'
+      'Veronika did. Some of her favourite teachers could get her genuinely excited about things she’d never given much thought to before.',
+      'Much of what she knows about design came from people who were generous enough to share their knowledge and enthusiasm.',
+      'Whenever she teaches or gives a talk, she hopes someone in the room goes home thinking, “I’d love to try that.”'
     ],
     link: ['talks', 'Talks and workshops']
   }
