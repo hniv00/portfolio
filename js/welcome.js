@@ -70,10 +70,17 @@ export function markStops(main,who,animate){
  routes[who].forEach((id,i)=>{
   const caption=main.querySelector(`.caption[data-place="${id}"]`)
   if(!caption)return
-  caption.classList.add('suggested')
+  const tab=document.createElement('span')
+  tab.className='route-tab'
+  tab.textContent=i+1
+  caption.firstElementChild.prepend(tab)
   const door=caption.previousElementSibling
   door.setAttribute('aria-label',door.getAttribute('aria-label')+', suggested stop '+(i+1))
-  if(animate)caption.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:540,delay:i*280,easing:'steps(6)'})
+  if(animate)tab.animate([
+   {transform:'translateY(-8px) rotate(12deg) scale(1.35)',opacity:0},
+   {transform:'translateY(1px) rotate(-4deg) scale(.97)',opacity:1,offset:.72},
+   {transform:'none'}
+  ],{duration:360,delay:i*235,easing:'steps(7)',fill:'backwards'})
  })
 }
 

@@ -2,7 +2,7 @@
 .stage-poster{position:relative;isolation:isolate;overflow:hidden;height:43cqw;max-height:696px;container-type:inline-size}
 .stage-title{position:absolute;left:5%;top:29%;width:40%;z-index:1}
 #app .stage-title h1{font:500 8.2cqw/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:-.035em;margin:0}
-.stage-disc{position:absolute;background:var(--red);width:29%;aspect-ratio:1;border-radius:50%;right:0;top:0}
+.stage-disc{position:absolute;background:var(--red) var(--vermilion);width:29%;aspect-ratio:1;border-radius:50%;right:0;top:0}
 .stage-hall{position:absolute;width:52%;right:5%;top:10%;aspect-ratio:1.5;overflow:hidden;transform:rotate(2deg);background:#f9edda;clip-path:polygon(0 1%,12% .5%,22% 1%,25% .6%,54% 1%,56% 0,83% 1%,100% .3%,100% 100%,90% 99.3%,76% 100%,51% 99%,29% 99.6%,23% 99%,0 100%)}
 .stage-hall>img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.13);mix-blend-mode:multiply}
 .stage-guest{position:absolute;left:27%;bottom:-5%;width:28%;aspect-ratio:1;background:url(../assets/stage/audience-guests.png) 50% bottom/300% auto no-repeat;filter:drop-shadow(-2px 0 var(--paper)) drop-shadow(1px -2px var(--paper))}
@@ -28,13 +28,13 @@
 .stage-berlin .print-face>img{object-position:center 63%}
 .print-paper .print-reverse{transform:rotateY(180deg)}
 .stage-event .print-turn[aria-expanded=true] .print-paper{transform:rotateY(180deg) rotate(-1deg)}
-.turn-label{position:absolute;bottom:-14px;right:5%;display:flex;align-items:center;padding:0 16px;min-height:44px;background:var(--blue);color:white;transform:rotate(-3deg);font-size:var(--fs-base)}
+.turn-label{position:absolute;bottom:-14px;right:5%;display:flex;align-items:center;padding:0 16px;min-height:44px;background:var(--blue) var(--sea-ink);color:white;transform:rotate(-3deg);font-size:var(--fs-base)}
 .print-turn:hover .turn-label{transform:rotate(1deg)}
 .turntable{padding-bottom:18px}
 .print-story{margin:32px 0 0}
 #app .stage-programme .print-story p{font-size:clamp(16px,1.18vw,19px);margin-top:.7em}
 .stage-invite{padding-top:12px}
-.stage-invite .action{max-width:420px}
+.stage-invite .action{max-width:420px;background:var(--blue) var(--sea-ink);clip-path:polygon(.3% 3%,34% 1%,48% 4%,78% 1%,100% 2%,99.6% 96%,63% 100%,45% 97%,15% 99%,0 98%)}
 @container (max-width:740px){
  .stage-poster{height:auto;padding:2cqw 0 4cqw}
  .stage-title{position:relative;left:5%;width:93%}
@@ -48,7 +48,14 @@
 @media(prefers-reduced-motion:no-preference){
  .stage-disc{animation:light-on .46s steps(5) both}
  .stage-guest{animation:take-seat 1.14s .18s steps(9) both}
- .print-paper{transition:transform .46s steps(9)}
+ .print-paper{transition:transform .5s steps(12)}
+ .print-turn[aria-expanded=true] .print-paper{animation:turn-print .5s steps(12)}
+ @keyframes turn-print{
+  from{transform:rotateY(0) rotate(1deg)}
+  48%{transform:translateY(-3%) rotateY(86deg) rotate(4deg) scale(1.035)}
+  86%{transform:rotateY(183deg) rotate(-1.6deg)}
+  to{transform:rotateY(180deg) rotate(-1deg)}
+ }
 }
 @keyframes light-on{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes take-seat{0%{transform:translate(24%,105%)}55%{transform:translate(3%,-13%) rotate(3deg)}72%{transform:translateY(-15%)}92%{transform:translateY(2%)}100%{transform:none}}

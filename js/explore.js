@@ -1,9 +1,9 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=28'
-import {geography,buildingsIn} from './islands.js?v=22'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=29'
+import {geography,buildingsIn} from './islands.js?v=23'
 import {drawObject,printIcons,objects} from './print.js?v=13'
-import {camera} from './camera.js?v=10'
+import {camera} from './camera.js?v=11'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=23'
+import {drawPassenger,crewReady} from './landing.js?v=24'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide,panorama=false){
@@ -19,7 +19,7 @@ const locations=table=>Object.fromEntries(Object.entries(table).map(([id,p])=>[i
 const coasts=[
  [[-251,-6],[-201,-91],[-136,-111],[-71,-162],[56,-167],[136,-120],[220,-126],[252,-44],[208,23],[236,77],[144,118],[66,171],[-49,148],[-115,182],[-161,129],[-229,106],[-222,50]],
  [[-244,64],[-225,-53],[-151,-132],[-90,-117],[-14,-143],[85,-135],[151,-54],[207,-47],[255,17],[191,75],[179,139],[56,179],[-58,143],[-164,169]],
- [[516,462],[564,345],[671,308],[723,266],[810,278],[897,226],[989,264],[1080,244],[1132,311],[1210,297],[1315,401],[1279,465],[1342,541],[1295,664],[1182,693],[1123,737],[1020,702],[935,727],[922,747],[873,740],[822,696],[745,716],[671,677],[585,684],[493,597],[553,541]],
+ [[516,462],[564,345],[671,308],[723,266],[810,278],[897,226],[989,264],[1080,244],[1132,311],[1210,297],[1315,401],[1307,465],[1395,541],[1372,664],[1182,702],[1123,737],[1020,702],[935,727],[922,747],[873,740],[822,696],[745,716],[671,677],[585,684],[493,597],[553,541]],
  [[-240,-46],[-188,-121],[-96,-115],[-3,-167],[102,-183],[149,-112],[209,-100],[251,-6],[215,38],[239,117],[153,164],[62,136],[-46,190],[-139,150],[-213,151],[-252,65]],
  [[-247,12],[-185,-68],[-158,-133],[-84,-169],[-12,-143],[114,-163],[174,-103],[235,-70],[258,12],[209,83],[214,146],[123,170],[21,137],[-51,180],[-123,131],[-185,136],[-236,88]],
  [[832,736],[890,713],[920,729],[917,764],[839,764]]
@@ -29,14 +29,14 @@ function island([x,y]){
  return i===5?2:i // the pier belongs to the museum
 }
 const onLand=p=>island(p)>=0
-const doors=locations({studio:[137,108],talks:[134,128],museum:[928,710],post:[133,119],info:[137,109],bench:[1276,533]})
+const doors=locations({studio:[137,108],talks:[188,72],museum:[928,710],post:[147,128],info:[137,109],bench:[1276,533]})
 const buildings=locations({
  studio:[-123,-96,242,94],talks:[-139,-102,273,104],museum:[730,356,334,120],
  post:[-123,-101,238,93],info:[-135,-97,258,94],bench:[1140,503,103,54]
 })
 const labels=locations({
- studio:[-86,16,172,78],talks:[-133,17,266,78],museum:[787,492,222,78],
- post:[-110,16,220,78],info:[-116,16,232,78],bench:[1053,564,275,78]
+ studio:[-86,16,172,78],talks:[-97,17,254,78],museum:[790,492,222,78],
+ post:[-115,16,220,78],info:[-116,16,232,78],bench:[1058,582,275,78]
 })
 // Walk around the printed architecture. The water itself is traversable.
 const blocks=Object.entries(buildings).filter(([id])=>id!=='talks').map(([, [x,y,w,h]])=>[x,y,x+w,y+h])
@@ -97,7 +97,8 @@ const box=([x,y,w,h])=>position([x,y])+';width:'+w+'px;height:'+h+'px'
 function worldHTML({state,venues}){
  const doorsHTML=Object.entries(buildings).map(([id,rect])=>{
   const label=labels[id]
-  return '<button class="door '+id+'-door" data-place="'+id+'" style="'+box(rect)+'" aria-label="'+venues[id].join(" · ")+'"></button><span class="caption '+(state.visited.includes(id)?'seen':'')+'" data-place="'+id+'" aria-hidden="true" style="'+box(label)+'"><span>'+venues[id][0]+'<small>'+venues[id][1]+' ↗</small></span></span>'
+  const topic=venues[id][1].replace(' & workshops','<span class="long-topic"> &amp; workshops</span>')
+  return '<button class="door '+id+'-door" data-place="'+id+'" style="'+box(rect)+'" aria-label="'+venues[id].join(" · ")+'"></button><span class="caption '+(state.visited.includes(id)?'seen':'')+'" data-place="'+id+'" aria-hidden="true" style="'+box(label)+'"><span>'+venues[id][0]+'<small>'+topic+' ↗</small></span></span>'
  }).join('')
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
@@ -273,6 +274,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  const nearest=()=>points.filter(q=>dist(pos,q.pos)<43||dist(pos,q.stand)<7).sort((a,b)=>dist(pos,a.pos)-dist(pos,b.pos))[0]
  let anchorIcon
  function hide(){
+  $(".locator-slip")?.remove()
   $(".hinted")?.classList.remove("hinted")
   clearTimeout(noticeTimer)
   anchorIcon?.querySelectorAll('.scrap').forEach(el=>el.remove())
@@ -466,8 +468,26 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  const hint=points.find(q=>q.id===findOnMap)
  if(hint){
   const icon=$('[data-find="'+hint.id+'"]')
-  cam.centre(hint.pos)
+  cam.locate(hint.pos)
+  // A name slip sits on the cutout until the visitor moves or selects it.
+  // Leave the actual button (and its enlarged touch target) in place.
+  const slip=document.createElement('span')
+  slip.className='locator-slip'
+  slip.setAttribute('aria-hidden','true')
+  slip.textContent=hint.name
+  icon.append(slip)
   icon.classList.add('hinted')
+  prints.then(()=>{
+   if(stopped||!slip.isConnected)return
+   const frame=ocean.getBoundingClientRect(),box=slip.getBoundingClientRect()
+   const scale=chart.getBoundingClientRect().width/width
+   const dx=Math.max(0,frame.left+8-box.left)+Math.min(0,frame.right-8-box.right)
+   slip.style.marginLeft=dx/scale+'px'
+   if(!reduce.matches)icon.querySelector('canvas').animate([
+    {transform:'none'},{transform:'translateY(-9%) rotate(-5deg) scale(1.12)',offset:.38},
+    {transform:'rotate(2deg) scale(1.04)',offset:.73},{transform:'none'}
+   ],{duration:490,easing:'steps(10)'})
+  })
   icon.focus({preventScroll:true})
  }
  return {stop(){stopped=true;fitStory.disconnect();cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}

@@ -1,3 +1,4 @@
+import {torn} from './paper.js?v=2'
 // The festival guide tells the stories. Veronika signs the farewell herself.
 const questions = [
   {
@@ -98,7 +99,11 @@ function card(index){
 }
 
 export function benchConversation(){
-  return `<div class="bench-view">
+  const edge=torn([[-12,19],[380,9],[920,21],[1270,14],[1610,10],[1610,192],[1210,184],[730,199],[280,186],[-12,196]])
+  return `<svg class="sea-edge" aria-hidden="true" width="0" height="0"><defs>
+    <clipPath id="sea-edge" clipPathUnits="objectBoundingBox"><path transform="scale(.000625 .004762)" d="${edge}"/></clipPath>
+  </defs></svg>
+  <div class="bench-view">
     <div class="tea-scene">
       <img class="bench-sky" src="assets/collage/bench.webp" width="1024" height="1200" alt="">
       <div class="bench-copy">
@@ -156,14 +161,27 @@ export function bindBench(root,reduce){
   function select(index,dir=1){
     current=(index+questions.length)%questions.length
     deck.querySelector('.place-in-deck').textContent=number(current)+' / '+number(questions.length-1)
+    const old=stack.firstElementChild
     stack.innerHTML=card(current)
     root.querySelector('.bench-ferry').style.left=(14+current*36.4/(questions.length-1))+'%'
     if(!reduce.matches){
-      stack.firstElementChild.animate([
-        {transform:'translateX('+dir*15+'%) rotate('+dir*5+'deg)',opacity:.28},
-        {transform:'translateX('+dir*-1+'%) rotate('+dir*-.8+'deg)',opacity:1,offset:.77},
+      // Deal the top card off the pile, keeping the next card legible underneath.
+      const next=stack.firstElementChild
+      old.inert=true
+      old.classList.add('dealt')
+      old.setAttribute('aria-hidden','true')
+      stack.append(old)
+      const release=old.animate([
+        {transform:old.style.transform||'none'},
+        {transform:`translate(${-dir*12}%, -5%) rotate(${-dir*5}deg)`,boxShadow:'8px 14px 18px #24180026',offset:.44},
+        {transform:`translate(${-dir*31}%, 1%) rotate(${-dir*11}deg)`,opacity:0}
+      ],{duration:270,easing:'steps(8)'})
+      release.onfinish=()=>old.remove()
+      next.animate([
+        {transform:'rotate(1.7deg) translateY(3px)'},
+        {transform:'rotate(-.45deg) translateY(-2px)',offset:.76},
         {transform:'none'}
-      ],{duration:330,easing:'steps(6,end)'})
+      ],{duration:390,easing:'steps(10)'})
     }
     const bar=document.querySelector('#bar').getBoundingClientRect()
     const bounds=deck.getBoundingClientRect()
@@ -199,11 +217,11 @@ export function bindBench(root,reduce){
   stack.onpointerup=e=>{
     if(!start||!e.isPrimary)return
     const dx=e.clientX-start[0],dy=e.clientY-start[1]
-    stack.onpointercancel()
+    start=null
     if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5)){
       const dir=dx<0?1:-1
       select(current+dir,dir)
-    }
+    }else stack.onpointercancel()
   }
   return teaScene(root,reduce)
 }

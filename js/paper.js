@@ -17,6 +17,20 @@ export function stock(color){
  return tile
 }
 export const blueInk='#062ac5',redInk='#ff401b'
+export function torn(poly){
+ let seed=737
+ const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296-.5}
+ let d='M'+poly[0].join(' ')
+ function cut(a,b){
+  const [x,y]=a,dx=b[0]-x,dy=b[1]-y,len=Math.hypot(dx,dy)
+  if(len<2.6){d+='L'+b.map(v=>v.toFixed(1)).join(' ');return}
+  const jitter=rand()*Math.min(.4,12/len)
+  const m=[x+dx/2+dy*jitter,y+dy/2-dx*jitter]
+  cut(a,m);cut(m,b)
+ }
+ poly.forEach((v,i)=>cut(v,poly[(i+1)%poly.length]))
+ return d+'Z'
+}
 export function paper(){
  for(const [name,color] of [['sea-ink',blueInk],['vermilion',redInk],['stone','#ddd2c0']]){
   const url='url('+stock(color).toDataURL()+')'

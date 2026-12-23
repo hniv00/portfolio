@@ -1,5 +1,6 @@
 import {objects,drawObject} from './print.js?v=13'
 import {site,curiosities} from './content.js?v=34'
+import {mountains,stock,redInk,blueInk} from './paper.js?v=2'
 import {stampSVG} from './imprint.js?v=14'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.
@@ -89,22 +90,37 @@ function vending(story,onVend){
  story.append(unit)
 }
 
-// Two round lenses, with an island in the haze that the map leaves out.
-const lookout=`<svg class="lookout" viewBox="0 0 320 172" role="img" aria-label="Through the telescope: an island on the horizon that isn’t on the map">
- <defs><clipPath id="lenses"><circle cx="106" cy="86" r="80"/><circle cx="214" cy="86" r="80"/></clipPath></defs>
- <path fill="#111116" d="M106 0A86 86 0 0 1 160 19 86 86 0 1 1 160 153 86 86 0 1 1 106 0Z"/>
- <g clip-path="url(#lenses)">
-  <rect width="320" height="172" fill="#f3e0c2"/>
-  <g class="far-shore">
-   <circle cx="196" cy="70" r="37" fill="#ff441c"/>
-   <path fill="#5f6f9f" d="M92 108L104 97 117 93 128 79 141 74 152 60 165 55 176 62 186 60 199 73 213 78 222 90 239 94 254 108Z"/>
-   <path fill="#46568d" d="M118 108L133 96 149 93 163 84 177 91 193 89 207 99 226 101 236 108Z"/>
-   <path fill="#f3e0c2" opacity=".62" d="M70 91L117 88 160 92 208 87 262 91 262 98 204 95 151 100 104 96 70 99Z"/>
-  </g>
-  <rect y="107" width="320" height="65" fill="#0a2fbb"/>
-  <path fill="none" stroke="#f3e0c2" stroke-width="2" opacity=".75" d="M46 121H78M120 117H166M206 124H252M88 137H131M176 141H214M236 151H262M62 153H92"/>
- </g>
-</svg>`
+// Scan across the ferry's printed headland through a stationary binocular mask.
+function lookout(){
+ const view=document.createElement('div')
+ view.className='lookout'
+ view.setAttribute('role','img')
+ view.setAttribute('aria-label','Through the telescope: an island on the horizon that isn’t on the map')
+ const scene=document.createElement('canvas')
+ scene.width=1440;scene.height=344;scene.className='far-shore'
+ const ctx=scene.getContext('2d')
+ ctx.scale(2,2)
+ ctx.beginPath();ctx.arc(395,71,41,0,Math.PI*2)
+ ctx.fillStyle=redInk;ctx.fill()
+ ctx.fillStyle=ctx.createPattern(stock(redInk),'repeat');ctx.fill()
+ mountains(ctx,488,106,282)
+ ctx.fillStyle=blueInk;ctx.fillRect(0,106,720,66)
+ ctx.fillStyle=ctx.createPattern(stock(blueInk),'repeat')
+ ctx.fillRect(0,106,720,66)
+ ctx.fillStyle='#fffaee'
+ for(let i=0;i<48;i++){
+  const x=(i*127)%720,y=110+i*37%61
+  ctx.globalAlpha=.4+i%3*.2
+  ctx.fillRect(x,y,6+i*7%25,1.3)
+ }
+ const ferry=document.createElement('img')
+ ferry.src=document.getElementById('ferry-print').src
+ ferry.alt=''
+ const glass=document.createElement('div')
+ glass.append(scene,ferry)
+ view.append(glass)
+ return view
+}
 
 // On the map and in the pass, print the same story from the same copy.
 export function tellStory(root,q,onVend){
@@ -121,7 +137,7 @@ export function tellStory(root,q,onVend){
   p.textContent=copy
   story.append(p)
  }
- if(q.motif==='telescope')story.insertAdjacentHTML('beforeend',lookout)
+ if(q.motif==='telescope')story.append(lookout())
  for(const part of q.fact.split('\n\n'))paragraph(part)
  if(q.ending)paragraph(q.ending,q.rainyEnding?'fair-weather':'')
  if(q.link){

@@ -1,6 +1,6 @@
 import {loadPlate} from './print.js?v=13'
-import {cast,wardrobe} from './feet.js?v=11'
-import {stock,redInk,mountains} from './paper.js'
+import {cast,wardrobe} from './feet.js?v=12'
+import {stock,redInk,mountains} from './paper.js?v=2'
 import {sky} from './sky.js?v=14'
 
 // Wind speed is in km/h. Keep the ferry's timing independent of the gusts.
@@ -130,7 +130,9 @@ export function runLanding(canvas,n,onEnd,display){
  let left=0,span=600,edge=600
  function horizon(f){
   rect(left-1,0,span+2,860,paper)
-  discPrint(c,457,sky.phase==='dusk'?319:193,sky.phase==='night'?71:Math.min(270,span*.29))
+  // The top of the print sits below the menu on this shot.
+  const radius=sky.phase==='night'?71:Math.min(211,span*.29)
+  discPrint(c,left+span*(span>970?.68:.76),sky.phase==='dusk'?319:Math.max(193,radius+16),radius)
   mountains(c,edge+3,355,Math.min(span*1.1,1290))
   for(let i=0;i<3;i++){
    let bx=(span>970?260:100)+f*5+i*53,by=173+i*22-Math.round(18*Math.sin(f*.14+i)),tilt=[-7,-3,0,5,0,-3][(f+i)%6]
@@ -316,9 +318,11 @@ export function runDeck(canvas,reduce){
   s.scale(scale,scale)
   water=Math.round(h*(wide?.375:.409))
   s.fillStyle='#f8eddd';s.fillRect(0,0,w,h)
-  const r=wide?Math.min(w*.224,h*.39):Math.min(w*.373,h*.205)
+  const r=wide?Math.min(w*.214,h*.375):Math.min(w*.355,h*.159)
   phase=sky.phase
-  discPrint(s,w*(wide?.809:.887),phase==='dusk'?water-r*.17:h*(wide?.273:.258),phase==='night'?r*.5:r)
+  const intro=root.querySelector('.bill p')
+  const rise=wide?h*.273:Math.max(water-r*.61,intro.offsetTop+intro.offsetHeight+r+9)
+  discPrint(s,w*(wide?.818:.886),phase==='dusk'?Math.max(rise,water-r*.17):rise,phase==='night'?r*.5:r)
   mountains(s,w+1,water,wide?Math.min(w*.411,h*.72):w*.65)
   s.clearRect(0,water,w+1,h)
   // The cutouts share their centres with their clickable captions.

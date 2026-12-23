@@ -1,16 +1,16 @@
 import {stage,bindStage} from './stage.js?v=3'
-import {benchConversation,bindBench,leaveBench} from './bench.js?v=37'
-import {islandOrigin} from './backstage.js?v=3'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=22'
+import {benchConversation,bindBench,leaveBench} from './bench.js?v=38'
+import {islandOrigin} from './backstage.js?v=4'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=23'
 import {businessCard} from './card.js?v=32'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=34'
-import {paper} from './paper.js'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=35'
+import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
-import {passport,bindPass} from './stations.js?v=28'
-import {createWorld} from './explore.js?v=31'
-import {buildingsIn,placesImage} from './islands.js?v=22'
+import {passport,bindPass} from './stations.js?v=29'
+import {createWorld} from './explore.js?v=32'
+import {buildingsIn,placesImage} from './islands.js?v=23'
 import {shoeCheck,shoeroom,names} from './feet.js?v=12'
-import {runLanding,runDeck} from './landing.js?v=23'
+import {runLanding,runDeck} from './landing.js?v=24'
 import {site,studio,caseStudies as cases} from './content.js?v=34'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
@@ -32,7 +32,7 @@ const closeMenu=quickMenu(open=>{
  }
 })
 let arriving=false,clearPass
-const venues={museum:['Museum','Case studies'],studio:['Studio','CV'],talks:['Stage','Talks & workshops'],bench:['Philosophical Bench','Design approach'],post:['Post office','Contact'],info:['Festival info','Island guide']}
+const venues={museum:['Museum','Case studies'],studio:['Studio','CV'],talks:['Stage','Talks & workshops'],bench:['Philosophical Bench','Design approach'],post:['Post office','Contact'],info:['Island Guide','About this site']}
 const guests=[
  'I’m hiring. Is Veronika the one I’m looking for?',
  'I design products too. Curious to see her work.',
@@ -67,7 +67,7 @@ function pass(){
     <div class="pass-links">${button('ferry','Change character','swap')}${button('landing','Replay arrival','swap')}</div>
    </div>
    <div class="choices">
-    ${button('info','How the festival works ↗','island-link')}
+    ${button('info','About this site ↗','island-link')}
    </div>
   </div>
   <div class="pass-pages">${passport(state)}</div>
@@ -103,7 +103,7 @@ return heading('post','Contact')+'<p class="lead">'+site.invitation+'</p>'+busin
 }
 const views={ferry,landing,map:mapView,pass,museum,studio:studioView,bench,post,
  talks:()=>stage(state.who),
- info:()=>title('Festival info')+'<div class="kiosk">'+island('info')+bulletin+'</div>'+
+ info:()=>title('Island Guide')+'<div class="kiosk">'+island('info')+bulletin+'</div>'+
  '<p class="guide-start">Design Islands is Veronika Hniličková’s portfolio.</p>'+islandOrigin+
  '<p>Drag the map to look around. Tap land to walk or water to take a boat. Tap a building to go in, or choose a place below.</p>'+
  directory
@@ -113,7 +113,7 @@ function dock(){
  state.location=[905,754]
  state.wasWide=wide.matches;state.wasPanorama=panorama.matches
  state.bike=false
- state.phoneScale=2
+ state.phoneScale=0
  state.wideScale=0
  save()
 }
@@ -145,7 +145,7 @@ function render(){
  if(['studio','post','info'].includes(page)){
   const aside=document.createElement('div'),detail=document.createElement('div')
   aside.className='intro';detail.className='detail'
-  const split=main.querySelector(page==='info'?'.guide-start':'.venue + h1 + *')
+  const split=main.querySelector({info:'.island-origin + p',studio:'.lead + p',post:'.lead'}[page])
   if(split){
    while(main.firstChild!==split)aside.append(main.firstChild)
    while(main.firstChild)detail.append(main.firstChild)
@@ -157,7 +157,10 @@ function render(){
   main.insertAdjacentHTML('beforeend',button('map','← Back to map','map-return'))
  }
  if(page==='talks')bindStage(main)
- if(isCase){bindGallery(main);stopGuide=bindGuide(main,cases[+id.at(-1)])}
+ if(isCase){
+  const releaseGallery=bindGallery(main),stopAudio=bindGuide(main,cases[+id.at(-1)])
+  stopGuide=()=>{releaseGallery();stopAudio()}
+ }
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
  main.focus({preventScroll:true});window.scrollTo(0,0)
  if(page==='map'){

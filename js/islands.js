@@ -1,3 +1,4 @@
+import {torn} from './paper.js?v=2'
 import {loadPlate} from './print.js?v=13'
 // High-resolution plate coordinates. Each crop is drawn at source resolution.
 const plates={
@@ -32,25 +33,17 @@ const ground={
  studio:[-153,2,305,127],talks:[-162,4,326,137],museum:[636,481,544,155],
  post:[-149,1,295,126],info:[-158,4,316,118]
 }
-function torn(poly){
- let seed=737
- const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296-.5}
- let d='M'+poly[0].join(' ')
- function cut(a,b){
-  const [x,y]=a,dx=b[0]-x,dy=b[1]-y,len=Math.hypot(dx,dy)
-  if(len<2.6){d+='L'+b.map(v=>v.toFixed(1)).join(' ');return}
-  const jitter=rand()*Math.min(.4,12/len)
-  const m=[x+dx/2+dy*jitter,y+dy/2-dx*jitter]
-  cut(a,m);cut(m,b)
- }
- poly.forEach((v,i)=>cut(v,poly[(i+1)%poly.length]))
- return d+'Z'
-}
 const routes=[
  'M628 32 C685 168 793 84 736 304 M1186 133 C1251 220 1076 187 1122 360 M864 738 C775 881 618 749 610 952 M913 740 C960 886 1235 790 1184 1012',
  'M318 241 C516 190 424 448 617 436 M1517 266 C1330 241 1409 485 1211 471 M357 838 C571 714 735 897 864 738 M901 743 C1075 891 1233 705 1491 858',
  'M318 327 C516 276 424 448 617 436 M1517 352 C1330 327 1409 485 1211 471 M357 752 C571 667 735 897 864 738 M901 743 C1075 891 1233 670 1491 772'
 ]
+// The same bench as the reading scene, cut along the slats and feet.
+function seat(){
+ const edge='M94 451L305 464L308 484L302 484L303 487L308 487L311 501L307 501L308 504L311 504L313 512L351 517L351 525L334 532L334 569L328 572L323 541L293 546L284 581L276 581L275 537L173 522L177 542L166 542L161 521L136 516L128 549L121 550L123 518L113 491L101 492L99 479L109 479L109 476L98 476L96 467L105 466L104 463L96 463Z'
+ return '<defs><clipPath id="seat"><path d="'+edge+'"/></clipPath></defs>'+
+  '<g transform="translate(1135 502) scale(.43) translate(-94 -451)"><image href="assets/collage/bench.webp" width="512" height="600" clip-path="url(#seat)"/></g>'
+}
 function harbour(){
  return '<image href="'+document.getElementById('jetty-print').dataset.src+'" x="842" y="741" width="82" height="22" preserveAspectRatio="none"/>'
 }
@@ -70,5 +63,5 @@ export function geography(coasts,offsets,bounds,wide,panorama){
  return '<svg class="sea" aria-hidden="true" viewBox="'+bounds.join(' ')+'"><g class="sea-rain" fill="none" stroke="#fff7df" stroke-width="1.7">'+
   Array.from({length:110},(_,i)=>'<ellipse cx="'+(x+(i*311)%w)+'" cy="'+(y+(i*1297)%h)+'" rx="14" ry="3.7" style="animation-delay:-'+((i*37)%140)/100+'s"/>').join('')+
   '</g><g class="sea-fog" fill="#fff3db">'+Array.from({length:20},(_,i)=>'<path transform="translate('+(x+((i*421)%w)-94)+' '+(y+((i*277)%h))+') scale('+(1+i%3*.55)+')" d="M0 4L32 1 36 -2 73 -4 96 -9 114 -7 129 -1 174 1 192 3 127 4 120 6 62 5 41 7Z"/>').join('')+
-  '</g><path stroke="#fff2dc" stroke-width="3.7" fill="none" stroke-dasharray="14 10" d="'+routes[panorama?2:+wide]+'"/><g fill="#f8eddd">'+land+'</g>'+harbour()+'<g transform="translate(1147 510) skewY(-4)" fill="#291e19"><path d="M4 3H92L90 10H6ZM5 13H90L89 20H6ZM0 25H95V33H0ZM8 29H15L12 48H5ZM79 30H86L90 48H83Z"/><path stroke="#271e16" stroke-width="4" d="M11 3L13 28M83 3L81 28"/></g></svg>'+buildings.join('')
+  '</g><path stroke="#fff2dc" stroke-width="3.7" fill="none" stroke-dasharray="14 10" d="'+routes[panorama?2:+wide]+'"/><g fill="#f8eddd">'+land+'</g>'+harbour()+seat()+'</svg>'+buildings.join('')
 }

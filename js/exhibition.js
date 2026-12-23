@@ -66,6 +66,12 @@ export function exhibition(i,who){
   </div>
   <div class="on-view">
    <aside>
+    <nav class="exhibit-list" aria-label="In this case study">
+     <div class="exhibit-stub"><small>№ ${number(i)} / ${item.year}</small><strong>${titles[i]}</strong></div>
+     ${[...d.parts.map(part=>part.title), 'What she learned'].map((title,k)=>
+       `<button data-wall="${k}"><span>${number(k)}</span>${title==='Some of what Veronika worked on'?'Design process':title}</button>`
+     ).join('')}
+    </nav>
     <details class="wall-card"${who===0?' open':''}><summary>Project details</summary>
      <p>${d.headline}</p>
      <dl><dt>Veronika’s role</dt><dd>${item.role}</dd>${d.facts.map(([l,t])=>'<dt>'+l+'</dt><dd>'+t+'</dd>').join('')}</dl>
@@ -73,7 +79,7 @@ export function exhibition(i,who){
     ${guide(item)}
    </aside>
    <article>${walls}
-    <h2>What she learned</h2><p>${d.learned}</p>${d.reflection?'<p>'+d.reflection+'</p>':''}
+    <h2 tabindex="-1">What she learned</h2><p>${d.learned}</p>${d.reflection?'<p>'+d.reflection+'</p>':''}
    </article>
   </div>
   <footer class="exit"><button data-go="museum">← All exhibitions</button>
@@ -87,9 +93,30 @@ export function exhibition(i,who){
 }
 export function bindGallery(main){
  const jump=main.querySelector('.show-jump')
+ const headings=[...main.querySelectorAll('.on-view article h2')]
+ const tabs=[...main.querySelectorAll('[data-wall]')]
+ const details=main.querySelector('.wall-card')
+ let active=-1
+ function markSection(){
+  if(!tabs[0].offsetWidth)return
+  const bottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-4
+  const section=bottom?tabs.length-1:Math.max(0,headings.findLastIndex(h=>h.getBoundingClientRect().top<=Math.max(135,innerHeight*.28)))
+  if(section===active)return
+  tabs[active]?.removeAttribute('aria-current')
+  tabs[section].setAttribute('aria-current','location')
+  active=section
+ }
+ tabs.forEach((tab,k)=>tab.onclick=()=>{
+  const section=headings[k].closest('.wall')||headings[k]
+  section.focus({preventScroll:true})
+  section.scrollIntoView({block:'start'})
+ })
+ const events=new AbortController()
+ for(const name of ['scroll','resize'])window.addEventListener(name,markSection,{passive:true,signal:events.signal})
+ details.ontoggle=markSection
+ markSection()
  jump.onclick=()=>{
   const walls=[...main.querySelectorAll('.wall')]
-  const details=main.querySelector('.wall-card')
   const target=[details.querySelector('summary'),walls.at(-2),walls.at(-1)][jump.dataset.section]
   if(jump.dataset.section==='0')details.open=true
   target.focus({preventScroll:true})
@@ -128,4 +155,5 @@ export function bindGallery(main){
   if(!frame.classList.contains('enlarged')&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(current+(dx<0?1:-1))
   else if(Math.hypot(dx,dy)<8&&e.target===image)frame.classList.toggle('enlarged')
  }
+ return ()=>events.abort()
 }

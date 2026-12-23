@@ -6,14 +6,14 @@ export function camera(ocean,chart,bounds,wide,state,initial){
  const controls=ocean.querySelector('.lenses')
  const zoomLabel=ocean.querySelector('.zoom-label')
  const key=wide?'wideScale':'phoneScale'
- let level=state[key]??(wide?0:2)
+ let level=state[key]??0
  const clamp=(v,l,r)=>Math.max(l,Math.min(v,r))
  function project(){
   const vx=width/z,vy=height/z
   cx=vx>=w?x+w/2:clamp(cx,x+vx/2,x+w-vx/2)
   cy=vy>=h?y+h/2:clamp(cy,y+vy/2,y+h-vy/2)
   chart.style.transform='translate3d('+(width/2-(cx-x)*z)+'px,'+(height/2-(cy-y)*z)+'px,0) scale('+z+')'
-  zoomLabel.textContent='Zoom '+Math.round(z/levels[wide?0:2]*100)+'%'
+  zoomLabel.textContent='Zoom '+Math.round(z/levels[0]*100)+'%'
   chart.classList.toggle('overview',z<.5)
   chart.style.setProperty('--reading',Math.max(1,Math.min(1.46,.65/z)))
   chart.style.setProperty('--avatar',Math.max(128,Math.min(159,96/z))+'px')
@@ -27,11 +27,18 @@ export function camera(ocean,chart,bounds,wide,state,initial){
   // Use the visible water above the controls for both projection and picking.
   height=Math.max(1,controls.offsetTop-8)
   const fit=Math.min(width/w,height/h)
-  const base=wide?fit:Math.max(fit*1.4,.59,Math.min(width/580,height/890,1.22))
-  levels=wide?[fit,base*1.32,base*1.72,base*2.12,base*2.65]:[fit,(fit+base)/2,base,base*1.35,base*1.78]
+  // Start with the archipelago. Two steps in, the visitor can inspect a single island.
+  const close=Math.max(fit*1.55,.59,Math.min(width/580,height/890,1.22))
+  levels=wide?[fit,fit*1.32,fit*1.72,fit*2.12,fit*2.65]:[fit,(fit+close)/2,close,close*1.35,close*1.78]
   z=levels[level];project()
  }
  function centre(p){cx=p[0];cy=p[1]-Math.min(105,height/z*.15);project()}
+ // A passport lookup is temporary. Keep the preferred zoom for the next visit.
+ function locate(p){
+  level=Math.max(level,wide?1:2)
+  z=levels[level]
+  centre(p)
+ }
  function track(p){
   const dx=width/z*.34,dy=height/z*.32
   cx=clamp(cx,p[0]-dx,p[0]+dx);cy=clamp(cy,p[1]-dy,p[1]+dy-60)
@@ -58,5 +65,5 @@ export function camera(ocean,chart,bounds,wide,state,initial){
    if(Date.now()-lastWheel>155){zoom(Math.sign(-e.deltaY),point(e));lastWheel=Date.now()}
   }else pan(e.deltaX,e.deltaY)
  }
- return {point,pan,zoom,centre,track,stop:()=>observer.disconnect()}
+ return {point,pan,zoom,centre,locate,track,stop:()=>observer.disconnect()}
 }
