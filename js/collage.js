@@ -1,9 +1,9 @@
-import {stage,bindStage} from './stage.js?v=3'
+import {stage,bindStage} from './stage.js?v=4'
 import {benchConversation,bindBench,leaveBench} from './bench.js?v=38'
-import {islandOrigin} from './backstage.js?v=4'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=23'
+import {islandOrigin} from './backstage.js?v=6'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=24'
 import {businessCard} from './card.js?v=32'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=35'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=36'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
 import {passport,bindPass} from './stations.js?v=29'
@@ -43,7 +43,7 @@ let state={stamps:{},who:1,visited:[],torn:[],spot:'museum',finds:{},bike:false,
 try{Object.assign(state,JSON.parse(localStorage.getItem(store)))}catch{}
 const save=()=>{try{localStorage.setItem(store,JSON.stringify(state))}catch{}}
 const collect=(arr,k)=>{if(!arr.includes(k))arr.push(k);save()}
-let findOnMap,locatePrint,movie,page,timeout,skipClick=false,clearWeather,stopGuide
+let findOnMap,locatePrint,movie,page,timeout,skipClick=false,clearWeather,releasePage
 const button=(id,label,c='action')=>'<button class="'+c+'" data-go="'+id+'">'+label+'</button>'
 const label=t=>'<small>'+t+'</small>'
 const title=(t,sub)=>'<h1>'+t+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')
@@ -90,10 +90,10 @@ function experience(r){
 }
 function studioView(){
  return heading('studio','Veronika’s CV')+'<p class="lead">'+studio.intro+'</p>'+
-   studio.bio.map(text=>'<p>'+text+'</p>').join('')+
-   '<h2>Experience</h2>'+studio.line.roles.map(experience).join('')+
+   '<div class="studio-copy">'+studio.bio.map(text=>'<p>'+text+'</p>').join('')+
+   '</div><div class="studio-file"><h2>Experience</h2>'+studio.line.roles.map(experience).join('')+
    '<h2>Education</h2>'+studio.wall.items.map(i=>'<details><summary>'+i.text+label(i.when)+'</summary><p>'+i.where+'</p></details>').join('')+
-   businessCard({compact:true})
+   '</div>'+businessCard({compact:true})
 }
 function bench(){
  return '<div class="bench-layout">'+benchConversation()+'</div>'
@@ -129,7 +129,7 @@ function render(){
  movie?.stop();movie=null
 
  clearTimeout(timeout)
- stopGuide?.();stopGuide=null
+ releasePage?.();releasePage=null
  clearWeather?.()
  let id=location.hash.slice(1)
  if(id==='visitors'||id==='backstage')id='museum'
@@ -145,7 +145,7 @@ function render(){
  if(['studio','post','info'].includes(page)){
   const aside=document.createElement('div'),detail=document.createElement('div')
   aside.className='intro';detail.className='detail'
-  const split=main.querySelector({info:'.island-origin + p',studio:'.lead + p',post:'.lead'}[page])
+  const split=main.querySelector({info:'.island-origin + p',studio:'.studio-copy',post:'.lead'}[page])
   if(split){
    while(main.firstChild!==split)aside.append(main.firstChild)
    while(main.firstChild)detail.append(main.firstChild)
@@ -156,10 +156,10 @@ function render(){
  if(isCase||page==='pass'||Object.hasOwn(venues,page)){
   main.insertAdjacentHTML('beforeend',button('map','← Back to map','map-return'))
  }
- if(page==='talks')bindStage(main)
+ if(page==='talks')releasePage=bindStage(main)
  if(isCase){
   const releaseGallery=bindGallery(main),stopAudio=bindGuide(main,cases[+id.at(-1)])
-  stopGuide=()=>{releaseGallery();stopAudio()}
+  releasePage=()=>{releaseGallery();stopAudio()}
  }
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
  main.focus({preventScroll:true});window.scrollTo(0,0)

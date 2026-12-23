@@ -1,4 +1,4 @@
-import {guide,bindGuide} from './guides.js?v=25'
+import {guide,bindGuide} from './guides.js?v=26'
 export {bindGuide}
 import {caseStudies} from './content.js?v=34'
 import {caseDetails} from './cases.js?v=25'
@@ -36,16 +36,19 @@ const dimensions={
 function mounted(src,alt,n,title,hero=false){
  const [w,h]=dimensions[src.split('/').pop().split('.')[0]]||[4,3]
  return `<figure class="mounted${hero?' feature':''}">
+  ${hero?'':`<div class="hanging${h>w?' portrait-plate':''}">`}
   <button class="artwork" data-plate="${n}" aria-label="Enlarge ${caption(alt)}">
    <img width="${w}" height="${h}" ${hero?'fetchpriority="high"':'loading="lazy"'} src="${src}" alt="${caption(alt)}">
    <span aria-hidden="true">⤢</span>
   </button>
+  ${hero?'':'</div>'}
   <figcaption>${hero?'':'<b>'+number(n-1)+'</b>'}${title}</figcaption>
  </figure>`
 }
 
 export function exhibition(i,who){
  const item=caseStudies[i],d=caseDetails[item.id],next=(i+1)%caseStudies.length
+ const duration=d.facts.find(([key])=>key==='Duration')
  const jump=['Role & scope','Design process','Outcomes'][who]
  let n=0
  function block(b){
@@ -64,19 +67,25 @@ export function exhibition(i,who){
     <button class="show-jump" data-section="${who}">${jump} ↓</button></div>
    ${mounted(item.image,item.imageAlt,0,d.heroCaption,true)}
   </div>
+  <details class="wall-card"${who===0?' open':''}>
+   <summary><strong>Project details</strong>
+    <span><small>Veronika’s role</small>${item.role}</span>
+    ${duration?`<span><small>Duration</small>${duration[1]}</span>`:''}
+   </summary>
+   <div class="wall-facts">
+    <p>${d.headline}</p>
+    <dl>${d.facts.filter(fact=>fact!==duration).map(([l,t])=>'<div><dt>'+l+'</dt><dd>'+t+'</dd></div>').join('')}</dl>
+   </div>
+  </details>
   <div class="on-view">
    <aside>
+    ${guide(item)}
     <nav class="exhibit-list" aria-label="In this case study">
      <div class="exhibit-stub"><small>№ ${number(i)} / ${item.year}</small><strong>${titles[i]}</strong></div>
      ${[...d.parts.map(part=>part.title), 'What she learned'].map((title,k)=>
        `<button data-wall="${k}"><span>${number(k)}</span>${title==='Some of what Veronika worked on'?'Design process':title}</button>`
      ).join('')}
     </nav>
-    <details class="wall-card"${who===0?' open':''}><summary>Project details</summary>
-     <p>${d.headline}</p>
-     <dl><dt>Veronika’s role</dt><dd>${item.role}</dd>${d.facts.map(([l,t])=>'<dt>'+l+'</dt><dd>'+t+'</dd>').join('')}</dl>
-    </details>
-    ${guide(item)}
    </aside>
    <article>${walls}
     <h2 tabindex="-1">What she learned</h2><p>${d.learned}</p>${d.reflection?'<p>'+d.reflection+'</p>':''}

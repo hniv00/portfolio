@@ -72,7 +72,7 @@ export function markStops(main,who,animate){
   if(!caption)return
   const tab=document.createElement('span')
   tab.className='route-tab'
-  tab.textContent=i+1
+  tab.setAttribute('aria-hidden','true')
   caption.firstElementChild.prepend(tab)
   const door=caption.previousElementSibling
   door.setAttribute('aria-label',door.getAttribute('aria-label')+', suggested stop '+(i+1))

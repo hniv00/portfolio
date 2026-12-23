@@ -9,14 +9,20 @@ const scripts={
 export function guide(item){
  const recorded=Boolean(item.audio)
  const listen=recorded||('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window)
- if(!listen)return ''
- return '<section class="listening"><button id="listen" aria-pressed="false">'+(recorded?'Play audio guide':'Read guide aloud')+'</button><small role="status"></small></section>'
+ const script=item.audioScript||scripts[item.id]
+ return `<section class="listening">
+   ${listen?`<button id="listen" aria-pressed="false">
+    <img src="assets/collage/phones.webp" alt="" width="420" height="420">
+    <span>Audio guide<strong>${recorded?'Play guide':'Read guide aloud'}</strong></span>
+   </button><small role="status"></small>`:''}
+   ${script?`<details><summary>${listen?'Transcript':'Audio guide transcript'}</summary><p>${script}</p></details>`:''}
+ </section>`
 }
 export function bindGuide(root,item){
  const button=root.querySelector('#listen')
  if(!button)return ()=>{}
  const box=button.closest('.listening'),status=box.querySelector('small')
- const idle=button.textContent,label=status.textContent
+ const action=button.querySelector('strong'),idle=action.textContent
  let current=null
  function stop(){
   const source=current
@@ -24,11 +30,11 @@ export function bindGuide(root,item){
   if(source instanceof HTMLAudioElement)source.pause()
   else if(source)window.speechSynthesis.cancel()
   button.setAttribute('aria-pressed','false')
-  button.textContent=idle
+  action.textContent=idle
  }
  button.onclick=()=>{
   if(current){stop();return}
-  status.textContent=label
+  status.textContent=''
   const source=item.audio?new Audio(item.audio):new SpeechSynthesisUtterance(item.audioScript||scripts[item.id])
   current=source
   const finish=()=>{if(current===source)stop()}
@@ -36,9 +42,11 @@ export function bindGuide(root,item){
    if(current!==source)return
    stop()
    status.textContent='Audio unavailable.'
+   const transcript=box.querySelector('details')
+   if(transcript)transcript.open=true
   }
   button.setAttribute('aria-pressed','true')
-  button.textContent='Stop guide'
+  action.textContent='Stop guide'
   source.onerror=fail
   if(item.audio){
    source.onended=finish

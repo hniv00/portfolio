@@ -73,10 +73,25 @@ export function stage(who){
     <p>${e.copy}</p></div>
     ${eventPrint(e)}
   </section>`).join('')}
-  <div class="stage-invite"><p>Interested in a talk or a workshop for your team?</p><button class="action" data-go="post">Invite Veronika →</button></div></div>`
+  <div class="invite-wrap"><button class="stage-invite" data-go="post">
+   <span>Interested in a talk or a workshop for your team?</span>
+   <strong>Invite Veronika →</strong>
+  </button></div></div>`
 }
 
 export function bindStage(main){
+  const invite=main.querySelector('.stage-invite')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const observer=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return
+    observer.disconnect()
+    if(!reduced.matches)invite.animate([
+      {transform:'translate(4%,35%) rotate(5deg)'},
+      {transform:'translateY(-3%) rotate(-2.2deg)',offset:.75},
+      {transform:'none'}
+    ],{duration:540,easing:'cubic-bezier(.15,.83,.31,1)'})
+  })
+  observer.observe(invite)
   for(const button of main.querySelectorAll('.print-turn')){
     const label=button.querySelector('.turn-label')
     const original=label.textContent
@@ -91,4 +106,5 @@ export function bindStage(main){
       holder.querySelector('.print-story').hidden=!open
     }
   }
+  return ()=>observer.disconnect()
 }
