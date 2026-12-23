@@ -850,11 +850,6 @@ main.landing{position:relative}
 @media(max-height:500px){
  #app .ocean .bubble:not([hidden]){max-height:calc(100% - 20px);overflow:auto;touch-action:pan-y}
 }
-.listening{margin:20px 0 26px;padding:14px 0;border-block:1px solid;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
-.listening button{font:650 var(--fs-base)/1.1 Work,sans-serif;text-decoration:underline;color:var(--blue);text-align:left}
-.listening button:before{display:inline-block;content:'▶';font-size:.75em;margin-right:6px}
-.listening button[aria-pressed=true]:before{content:'■'}
-.listening small{font:400 var(--fs-xs)/1.3 Work,sans-serif;text-transform:none;text-align:right}
 @media(prefers-reduced-motion:reduce){
 }
 #app .ocean{background:var(--blue) var(--ocean)}
@@ -973,7 +968,7 @@ main.landing{position:relative}
 .artwork:hover span{background:var(--blue);color:white}
 .feature{background:var(--blue) var(--sea-ink);color:var(--paper);display:grid;isolation:isolate;align-content:center;position:relative;padding:7% 10% 6%;overflow:hidden;margin:0;clip-path:polygon(0 1%,22% 0,23% .6%,29% .3%,100% 0,100% 99%,68% 100%,31% 99.3%,30% 100%,0 99%)}
 .feature:before{position:absolute;content:"";top:-20%;right:-6%;width:52%;aspect-ratio:1;background:var(--red) var(--vermilion);border-radius:50%;z-index:-1}
-.feature .artwork{rotate:-2deg;box-shadow:0 5px 12px #0802195e;outline:4px solid #fff9ec}
+.feature .artwork{rotate:-2deg;box-shadow:0 5px 12px #0802195e}
 .feature figcaption{font-size:var(--fs-s);margin-top:5%;line-height:1.3;max-width:55ch}
 .exhibition[data-show="1"] .feature:before,.exhibition[data-show="3"] .feature:before{right:auto;left:-9%}
 .exhibition:is([data-show="1"],[data-show="3"]) .feature .artwork{rotate:2deg}
@@ -983,12 +978,6 @@ main.landing{position:relative}
 .exhibit-list{display:none}
 .on-view{padding-top:14px;display:grid;gap:28px;align-items:start}
 .on-view aside,.on-view article{min-width:0}
-.on-view .listening{margin:0;padding-block:10px;border-bottom:0}
-#app .wall-card{border-block:1px solid;margin:0;padding:0}
-#app .wall-card summary{font:650 var(--fs-base)/1.1 Work,sans-serif;letter-spacing:-.035em;padding:12px 0}
-.wall-card p,.wall-card dl{font-size:var(--fs-base);letter-spacing:-.02em;line-height:1.5}
-.wall-card dt{font-weight:650;margin-top:10px}
-.wall-card dd{margin:0}
 .on-view article{font-size:var(--fs-base)}
 .on-view blockquote{margin:0 0 30px;font-size:clamp(21px,2.65vw,33px);letter-spacing:-.035em;line-height:1.3}
 .on-view article blockquote{margin:32px 0}
@@ -1024,7 +1013,7 @@ main.landing{position:relative}
  .on-view aside{position:sticky;top:100px;max-height:calc(100dvh - 116px);overflow:auto}
  .feature{padding:8% 10% 6%}
 }
-body:has(.viewer[open]){overflow:hidden}
+body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 .viewer{background:#15151b;color:var(--paper);margin:0;padding:0 4% env(safe-area-inset-bottom);width:100%;max-width:none;height:100dvh;max-height:none;border:0}
 .viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
 .viewer-head,.viewer-foot{font-size:var(--fs-base);font-weight:650;letter-spacing:-.035em;min-height:62px;padding:6px 0}
@@ -1136,9 +1125,6 @@ body:has(.viewer[open]){overflow:hidden}
 .pass-route button span{display:block;font:420 clamp(12px,3.15cqw,16px)/1.16 Work,sans-serif;letter-spacing:-.02em;margin-top:1.6cqw}
 .pass-route button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.14em}
 .pass-route button:focus-visible{outline-offset:3px;outline-color:currentColor}
-.show-jump{margin:12px 0 0;color:var(--blue);font-size:var(--fs-base);letter-spacing:-.03em;font-weight:650;padding-block:8px}
-.show-jump:hover{text-decoration:underline}
-.exhibition :is(.wall,.wall-card summary){scroll-margin-top:16px}
 .handover .seal{animation:markPass .25s steps(4) .52s backwards}
 @keyframes markPass{from{scale:2;opacity:0}to{scale:1;opacity:1}}
 #app .pass-front h1{margin:0 0 16px}
@@ -1596,7 +1582,6 @@ main.spread{row-gap:0}
  .slot:is(:hover,:focus-visible) .stamp-ink{transform:rotate(-5deg) translateY(-2px)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .artwork img{transition:filter .25s,translate .22s steps(5)}
 
 }
 
@@ -1630,62 +1615,78 @@ main.spread{row-gap:0}
 .studio summary small{color:var(--ink)}
 
 
-/* Museum label. Keep the two most useful facts visible when folded. */
-#app .exhibition .wall-card{margin:clamp(24px,4vw,60px) var(--gutter) 0}
-#app .exhibition .wall-card summary{display:grid;grid-template-columns:29% 33% 30%;gap:4%;justify-content:start;
- align-items:center;padding:22px 40px 22px 0;scroll-margin-top:calc(var(--bar) + 10px)}
-#app .wall-card summary strong,.listening button span{font:400 clamp(30px,3vw,44px)/1.13 Anton,sans-serif;letter-spacing:-.02em}
-#app .wall-card summary:after{font:400 36px/1 Work,sans-serif;color:var(--blue)}
-.wall-card summary:is(:hover,:focus-visible) strong{color:var(--blue)}
-.wall-card summary span{font:500 var(--fs-base)/1.26 Work,sans-serif;letter-spacing:-.03em}
-.wall-card summary small,.wall-facts dt{display:block;font:550 var(--fs-xs)/1.25 Work,sans-serif;letter-spacing:.045em;text-transform:uppercase;margin:0 0 6px}
-.wall-facts{display:grid;grid-template-columns:29% 1fr;gap:4%;padding:24px 40px 28px 0;border-top:1px dashed #36220966}
-.wall-facts p,.wall-facts dl{margin:0;line-height:1.35}
-.wall-facts dl{display:grid;grid-template-columns:1.1fr 1fr;gap:22px 6%}
+/* One credit line, with the full catalogue label available on request. */
+.show-intro .show-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 14px;
+ font-size:var(--fs-base);line-height:1.28;font-weight:600;letter-spacing:-.03em;margin:14px 0 24px}
+.show-credit b{font-weight:inherit;text-wrap:balance}
+.show-credit span{font:400 var(--fs-s)/1.2 'Syne Mono',monospace;white-space:nowrap}
+.show-actions{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.4vw,36px);margin-top:14px}
+.show-actions button{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font:600 var(--fs-base)/1.25 Work,sans-serif;letter-spacing:-.035em}
+.show-actions button:hover{text-decoration:underline}
+.show-details span{font:450 1.3em/1 Work,sans-serif}
+#app dialog.wall-card{border:0;margin:auto;padding:0;width:min(620px,93vw);max-width:none;
+ max-height:90dvh;overscroll-behavior:contain;color:var(--ink);background:#fffaef;
+ box-shadow:2px 4px 0 #19131360,0 16px 54px #26160842}
+.wall-card::backdrop{background:#12121bc2}
+.wall-card .label-bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;
+ padding:4px 3% 4px 6%;background:var(--red) var(--vermilion);border-bottom:2px dashed #2118099c}
+.label-bar small{font-size:14px}
+.label-bar button{width:44px;font:500 32px/1 Work,sans-serif}
+.label-bar button:focus-visible{outline-color:var(--ink)}
+.label-copy{padding:5% 6% 6%}
+#app .wall-card h2{margin:0;font:400 clamp(36px,10vw,58px)/1.15 Anton,sans-serif;letter-spacing:-.02em}
+.wall-card .label-copy p{margin:10px 0 22px;line-height:1.4;letter-spacing:-.02em;font-size:var(--fs-base)}
+.wall-card dl{margin:0;font-size:var(--fs-base);line-height:1.35;letter-spacing:-.02em}
+.wall-card dl div{display:grid;grid-template-columns:29% 1fr;gap:4%;border-top:1px solid #34271240;padding:12px 0}
+.wall-card dl div:last-child{padding-bottom:0}
+.wall-card dt{font-weight:600}
+.wall-card dd{margin:0}
+@media(max-width:520px){
+ .show-actions{column-gap:20px}
+ .wall-card dl div{font-size:15px;grid-template-columns:clamp(68px,23%,84px) 1fr;padding-block:10px}
+ .wall-card .label-copy p{margin-bottom:16px}
+}
 @media(max-width:859px){
- #app .exhibition .wall-card summary,.wall-facts,.wall-facts dl{grid-template-columns:1fr;gap:15px;padding-right:0}
- #app .exhibition .wall-card summary:after{top:19px}
- .wall-facts{padding-block:18px}
- .wall-card summary small,.wall-facts dt{margin-bottom:3px}
  .on-view{gap:0}
  #app .on-view article .wall:first-child h2{margin-top:24px}
 }
-.on-view .listening{display:block;border:0;padding:0 6px;margin:0 0 22px;container-type:inline-size}
-.listening #listen{display:flex;width:100%;align-items:center;text-align:left;gap:4%;text-decoration:none;color:var(--ink)}
-.listening #listen:before{display:none}
-.listening #listen img{width:34%;height:auto;rotate:-13deg;filter:drop-shadow(2px 3px 1px #46270c36)}
-.listening #listen span{font-size:clamp(28px,11cqw,42px)}
-.listening #listen strong{display:block;font:600 clamp(16px,5.4cqw,21px)/1.25 Work,sans-serif;letter-spacing:-.035em;color:var(--blue);margin-top:.45em}
-.listening #listen strong:before{content:'▶';font-size:.76em;margin-right:.45em}
+
+/* A small audio control in the same left margin as the reading column. */
+.listening{--phones:64px;--indent:calc(var(--phones) + 10px);position:relative;
+ text-align:left;margin:0 0 22px;padding:0;min-width:0}
+.listening #listen{display:flex;align-items:center;min-height:44px;padding-left:var(--indent);
+ font:600 var(--fs-base)/1.25 Work,sans-serif;letter-spacing:-.03em;text-align:left;color:var(--blue)}
+.listening #listen img{position:absolute;top:7px;left:0;width:var(--phones);height:auto;rotate:-12deg;filter:drop-shadow(1px 2px 1px #46270c36)}
+#app .listening #listen strong{font:inherit;letter-spacing:inherit}
+.listening #listen strong:before{content:'▶';font-size:.76em;margin-right:.55em}
 .listening #listen[aria-pressed=true] strong:before{content:'■'}
-.listening #listen:is(:focus-visible,:hover) strong{text-decoration:underline}
+.listening #listen:hover strong,.listening summary:hover{text-decoration:underline}
 .listening details{border:none;margin:0;padding:0}
 .listening details summary{width:fit-content;font:500 var(--fs-s)/1.2 Work,sans-serif;letter-spacing:-.02em}
-.listening:has(button) summary{margin-left:38%}
+.listening:has(button) summary{margin-left:var(--indent)}
 .listening details summary:after{font-size:1.25em}
-.listening small:not(:empty){display:block;text-align:left;padding-top:10px}
-.listening details p{font-size:var(--fs-s);line-height:1.45;margin:0 0 18px}
-@media(max-width:859px){.on-view .listening{margin:4px auto 0;max-width:380px}}
+.listening small:not(:empty){display:block;font:400 var(--fs-s)/1.25 Work,sans-serif;text-transform:none;letter-spacing:0;margin-left:var(--indent)}
+.listening details p{font-size:var(--fs-base);line-height:1.45;margin:12px 0 18px}
+@media(max-width:859px){.listening{margin:2px 0 0}}
 .exhibition .wall{scroll-margin-top:calc(var(--bar) + 14px)}
 
-/* Hanging prints. The nine-slice rail leaves portrait and landscape plates intact. */
-.wall .mounted:has(.portrait-plate){max-width:clamp(390px,45vh,610px);margin-inline:auto}
-.wall .mounted{--hang:clamp(32px,5vw,68px);position:relative;margin:38px 0 56px}
-.wall .hanging:before,.wall .hanging:after{content:'';position:absolute;left:50%;top:0}
-.wall .hanging{display:block;position:relative;padding-top:var(--hang);transform-origin:50% 0}
-.wall .hanging:before{width:62%;height:calc(var(--hang) + 10px);translate:-50% 0;
- background:var(--ink);clip-path:polygon(0 100%,50% 0,100% 100%,98% 100%,50% 3px,2% 100%)}
-.wall .hanging:after{background:#282325;width:9px;height:9px;border-radius:50%;translate:-50% -50%;box-shadow:inset 1px 2px 1px #ffffff66,1px 2px 1px #341c1559}
-.wall .artwork{border:clamp(12px,1.9vw,24px) solid transparent;border-image:url(../assets/collage/rail.webp) 79 stretch;
- background:#fffaf0;padding:2.6%;box-shadow:1px 3px 1px #432e1944,3px 9px 16px #28190b26;
- transform-origin:50% calc(-1 * var(--hang));rotate:-.5deg}
-.piece:nth-child(even) .artwork{rotate:.48deg}
+/* The original print has 31px of clear stock and 100px of wood.
+   Float the moulding over the edge of the photograph, without a mat. */
+.wall .mounted{container-type:inline-size;margin:32px 0 48px}
+.wall .portrait-plate{max-width:clamp(390px,49vh,610px);margin-inline:auto}
+.wall .artwork{--rim:clamp(14px,5.6cqw,44px);padding:var(--rim)}
+.wall .artwork:before{content:'';position:absolute;inset:calc(-.31 * var(--rim));pointer-events:none;
+ filter:drop-shadow(1px 3px 1px #38230f40) drop-shadow(2px 8px 7px #38230f26);
+ border:calc(1.31 * var(--rim) + 2px) solid transparent;border-image:url(../assets/collage/rail.webp?v=2) 132 stretch}
 .wall .artwork img{display:block;width:100%}
-.wall .mounted figcaption{margin-top:21px}
+.wall .artwork span{right:0;top:calc(100% + 3px);width:44px;height:44px;justify-items:end;
+ background:none;color:var(--blue);box-shadow:none;font-size:23px}
+.wall .mounted figcaption{margin-top:16px;padding-right:48px}
 @media(prefers-reduced-motion:no-preference){
- .wall .hanging:has(.artwork:is(:hover,:focus-visible)){animation:sway .96s ease-in-out}
- @keyframes sway{25%{transform:rotate(1.05deg)}55%{transform:rotate(-.55deg)}80%{transform:rotate(.22deg)}}
+ .wall .artwork span{transition:translate .22s}
+ .wall .artwork:is(:hover,:focus-visible) span{translate:2px -2px}
  .listening #listen img{transition:rotate .23s}
  .listening #listen:is(:hover,:focus-visible,[aria-pressed=true]) img{rotate:1deg}
- .wall-card[open] .wall-facts{animation:uncover .24s steps(6) both}
+ .wall-card[open]{animation:label-in .23s ease-out}
+ @keyframes label-in{from{transform:translateY(12px) rotate(-1.5deg);opacity:.5}}
 }

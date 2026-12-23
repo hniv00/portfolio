@@ -13,7 +13,7 @@ export function guide(item){
  return `<section class="listening">
    ${listen?`<button id="listen" aria-pressed="false">
     <img src="assets/collage/phones.webp" alt="" width="420" height="420">
-    <span>Audio guide<strong>${recorded?'Play guide':'Read guide aloud'}</strong></span>
+    <strong>Play audio guide</strong>
    </button><small role="status"></small>`:''}
    ${script?`<details><summary>${listen?'Transcript':'Audio guide transcript'}</summary><p>${script}</p></details>`:''}
  </section>`
@@ -46,7 +46,7 @@ export function bindGuide(root,item){
    if(transcript)transcript.open=true
   }
   button.setAttribute('aria-pressed','true')
-  action.textContent='Stop guide'
+  action.textContent='Stop audio guide'
   source.onerror=fail
   if(item.audio){
    source.onended=finish

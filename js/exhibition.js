@@ -1,4 +1,4 @@
-import {guide,bindGuide} from './guides.js?v=26'
+import {guide,bindGuide} from './guides.js?v=27'
 export {bindGuide}
 import {caseStudies} from './content.js?v=34'
 import {caseDetails} from './cases.js?v=25'
@@ -35,21 +35,21 @@ const dimensions={
 }
 function mounted(src,alt,n,title,hero=false){
  const [w,h]=dimensions[src.split('/').pop().split('.')[0]]||[4,3]
- return `<figure class="mounted${hero?' feature':''}">
-  ${hero?'':`<div class="hanging${h>w?' portrait-plate':''}">`}
+ return `<figure class="mounted${hero?' feature':h>w?' portrait-plate':''}">
   <button class="artwork" data-plate="${n}" aria-label="Enlarge ${caption(alt)}">
    <img width="${w}" height="${h}" ${hero?'fetchpriority="high"':'loading="lazy"'} src="${src}" alt="${caption(alt)}">
    <span aria-hidden="true">⤢</span>
   </button>
-  ${hero?'':'</div>'}
   <figcaption>${hero?'':'<b>'+number(n-1)+'</b>'}${title}</figcaption>
  </figure>`
 }
 
 export function exhibition(i,who){
  const item=caseStudies[i],d=caseDetails[item.id],next=(i+1)%caseStudies.length
- const duration=d.facts.find(([key])=>key==='Duration')
- const jump=['Role & scope','Design process','Outcomes'][who]
+ const facts=Object.fromEntries(d.facts)
+ const fields=[['Role',item.role],['Duration',facts.Duration],['Scope',facts.Scope],
+   ...d.facts.filter(([label])=>!['Duration','Scope'].includes(label))]
+ const jump=[null,'Design process','Outcomes'][who]
  let n=0
  function block(b){
   if(b.type==='cards')return b.cards.map(c=>'<h3>'+c.title+'</h3><p>'+c.html+'</p>').join('')
@@ -63,20 +63,28 @@ export function exhibition(i,who){
   <h2>${part.title}</h2>${part.blocks.map(block).join('')}</section>`).join('')
  return `<div class="exhibition" data-show="${i}">
   <div class="show-poster">
-   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p>${d.introMore?'<p>'+d.introMore+'</p>':''}
-    <button class="show-jump" data-section="${who}">${jump} ↓</button></div>
+   <div class="show-intro">
+    <h1>${titles[i]}</h1>
+    <p class="show-credit"><b>${item.role}</b><span>${item.year}</span></p>
+    <p>${d.intro}</p>${d.introMore?'<p>'+d.introMore+'</p>':''}
+    <div class="show-actions">
+     <button class="show-details" aria-haspopup="dialog">Project details <span aria-hidden="true">+</span></button>
+     ${jump?`<button class="show-jump" data-section="${who}">${jump} ↓</button>`:''}
+    </div>
+   </div>
    ${mounted(item.image,item.imageAlt,0,d.heroCaption,true)}
   </div>
-  <details class="wall-card"${who===0?' open':''}>
-   <summary><strong>Project details</strong>
-    <span><small>Veronika’s role</small>${item.role}</span>
-    ${duration?`<span><small>Duration</small>${duration[1]}</span>`:''}
-   </summary>
-   <div class="wall-facts">
-    <p>${d.headline}</p>
-    <dl>${d.facts.filter(fact=>fact!==duration).map(([l,t])=>'<div><dt>'+l+'</dt><dd>'+t+'</dd></div>').join('')}</dl>
+  <dialog class="wall-card" aria-labelledby="label-title" aria-describedby="label-caption">
+   <div class="label-bar">
+    <small>№ ${number(i)} / Project details</small>
+    <button aria-label="Close project details" autofocus>×</button>
    </div>
-  </details>
+   <div class="label-copy">
+    <h2 id="label-title">${titles[i]}</h2>
+    <p id="label-caption">${d.headline}</p>
+    <dl>${fields.map(([l,t])=>'<div><dt>'+l+'</dt><dd>'+t+'</dd></div>').join('')}</dl>
+   </div>
+  </dialog>
   <div class="on-view">
    <aside>
     ${guide(item)}
@@ -122,12 +130,20 @@ export function bindGallery(main){
  })
  const events=new AbortController()
  for(const name of ['scroll','resize'])window.addEventListener(name,markSection,{passive:true,signal:events.signal})
- details.ontoggle=markSection
  markSection()
- jump.onclick=()=>{
+ main.querySelector('.show-details').onclick=()=>{
+  details.showModal()
+  details.scrollTop=0
+ }
+ details.querySelector('button').onclick=()=>details.close()
+ details.onclick=e=>{
+  if(e.target!==details)return
+  const box=details.getBoundingClientRect()
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)details.close()
+ }
+ if(jump)jump.onclick=()=>{
   const walls=[...main.querySelectorAll('.wall')]
-  const target=[details.querySelector('summary'),walls.at(-2),walls.at(-1)][jump.dataset.section]
-  if(jump.dataset.section==='0')details.open=true
+  const target=jump.dataset.section==='1'?walls.at(-2):walls.at(-1)
   target.focus({preventScroll:true})
   target.scrollIntoView({block:'start'})
  }
