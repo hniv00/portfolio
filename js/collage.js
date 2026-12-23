@@ -152,8 +152,8 @@ function render(){
    main.append(aside,detail);main.classList.add('spread')
   }
  }
- // Use one return link after the content, including both columns of a spread.
- if(isCase||page==='pass'||Object.hasOwn(venues,page)){
+ // Exhibitions have their own footer leading back to the museum.
+ if(page==='pass'||Object.hasOwn(venues,page)){
   main.insertAdjacentHTML('beforeend',button('map','← Back to map','map-return'))
  }
  if(page==='talks')releasePage=bindStage(main)
