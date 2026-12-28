@@ -12,7 +12,7 @@ export function passPrint(name,who,venues,interactive=false,visited=[]){
       <path d="M12 35h40M17 40h30M24 45h16"/><path fill="currentColor" d="M21 31a11 11 0 0 1 22 0Z"/>
      </g></svg>
    </div>
-   <div class="pass-fold"><div class="pass-route">
+   <div class="pass-route">
     <div class="route-label">Suggested route</div>
     <ol>${routes[who].map(id=>{
      const [place,topic]=venues[id]
@@ -20,7 +20,7 @@ export function passPrint(name,who,venues,interactive=false,visited=[]){
      return `<li class="${visited.includes(id)?'checked':''}"><button ${interactive?'data-go':'data-stop'}="${id}">
         <b>${label}</b>${visited.includes(id)?'<i class="visually-hidden"> (visited)</i>':''}${interactive?'<span>'+place+' ↗</span>':''}</button></li>`
     }).join('')}</ol>
-   </div></div>
+   </div>
   </div>`
 }
 export function portrait(who){
@@ -115,26 +115,21 @@ export function issuePass(name,who,reduce,venues,reveal,visit,visited){
    if(id)visit(id)
   }
   if(reduce.matches){finish();return}
-  // The crease is the top edge of the route. Its reverse becomes
-  // the red ticket in Menu. Measure at release, even after a resize.
-  const fold=card.querySelector('.pass-fold')
+  // The whole print travels to the menu, even if the viewport changed.
   const rect=icon.getBoundingClientRect()
   const scale=rect.width/card.offsetWidth
-  const x=rect.left+rect.width/2-innerWidth*.5
-  const y=rect.top+rect.height/2-innerHeight*.51+(card.offsetHeight/2-fold.offsetTop+fold.offsetHeight/2)*scale
   const pose=getComputedStyle(card).transform
   entrance?.cancel()
-  card.classList.add('folding')
-  fold.animate([
-   {transform:'perspective(1050px) rotateX(0deg)',easing:'cubic-bezier(.44,.03,.58,1)'},
-   {transform:'perspective(1050px) rotateX(180deg)'}
-  ],{duration:305,fill:'forwards'})
+  const paper=card.getBoundingClientRect()
+  const x=rect.left+rect.width/2-paper.left-paper.width/2
+  const y=rect.top+rect.height/2-paper.top-paper.height/2
+  card.style.pointerEvents='none'
   exit=card.animate([
-   {transform:pose,easing:'ease-out'},
-   {transform:'translate(0,5%) rotate(-6deg) scale(.97)',offset:.28,easing:'ease-in'},
-   {transform:'translate('+x*.12+'px,'+y*.17+'px) rotate(-1deg) scale(.81)',offset:.54,easing:'cubic-bezier(.38,.09,.38,1)'},
-   {transform:'translate('+x+'px,'+y+'px) rotate(-8deg) scale('+scale+')'}
-  ],{duration:590,fill:'both'})
+   {transform:pose},
+   {transform:'translate(0,6%) rotate(-6deg)',offset:.22},
+   {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.68},
+   {transform:'translate('+x+'px,'+y+'px) rotate(7deg) scale('+scale+')'}
+  ],{duration:360,easing:'steps(7)',fill:'both'})
   exit.onfinish=finish
  }
  function pause(){
