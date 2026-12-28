@@ -4,7 +4,7 @@ export function camera(ocean,chart,bounds,wide,state,initial){
  const plus=ocean.querySelector('.plus'),minus=ocean.querySelector('.minus')
  let cx=initial[0],cy=initial[1]-182,z=1,levels=[],width,height
  const controls=ocean.querySelector('.lenses')
- const zoomLabel=ocean.querySelector('.zoom-label')
+ const overview=ocean.querySelector('.overview-control')
  const key=wide?'wideScale':'phoneScale'
  let level=state[key]??0
  const clamp=(v,l,r)=>Math.max(l,Math.min(v,r))
@@ -13,7 +13,7 @@ export function camera(ocean,chart,bounds,wide,state,initial){
   cx=vx>=w?x+w/2:clamp(cx,x+vx/2,x+w-vx/2)
   cy=vy>=h?y+h/2:clamp(cy,y+vy/2,y+h-vy/2)
   chart.style.transform='translate3d('+(width/2-(cx-x)*z)+'px,'+(height/2-(cy-y)*z)+'px,0) scale('+z+')'
-  zoomLabel.textContent='Zoom '+Math.round(z/levels[0]*100)+'%'
+  overview.hidden=level===0
   chart.classList.toggle('overview',z<.5)
   chart.style.setProperty('--reading',Math.max(1,Math.min(1.46,.65/z)))
   chart.style.setProperty('--avatar',Math.max(128,Math.min(159,96/z))+'px')
@@ -57,6 +57,7 @@ export function camera(ocean,chart,bounds,wide,state,initial){
  }
  const observer=new ResizeObserver(measure)
  measure();observer.observe(ocean)
+ overview.onclick=()=>zoom(-level)
  plus.onclick=()=>zoom(1);minus.onclick=()=>zoom(-1)
  let lastWheel=0
  ocean.onwheel=e=>{

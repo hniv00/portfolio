@@ -168,14 +168,23 @@ function slot(q,state){
  </button>`
 }
 const complete=state=>stations.every(q=>state.stamps[q.id])
-const letter=`<div class="stamp-letter" role="status"><p>${site.letter}</p></div>`
+const letter=`<div class="stamp-letter">
+ <button class="mail" aria-expanded="false" aria-controls="reply">
+  <span class="mail-flap"></span>
+  <span class="mail-front"><span class="postage">${impression(stations[0],true)}</span>Open your letter</span>
+ </button>
+ <div id="reply" hidden>
+  <p>${site.letter.replace(/Veronika$/,'')}</p>
+  <svg class="signed" viewBox="0 0 170 46" role="img" aria-label="Veronika"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12 Q14 -6 15 14L18 39Q32 9 44 3 Q36 10 32 19 M33 29Q49 22 42 21 C34 20 29 44 51 24L48 34Q57 17 58 22Q58 27 65 23 C58 38 71 36 73 25Q73 19 68 23Q70 29 82 22L78 33Q94 11 89 27T100 22Q92 39 108 25 M103 14l1 -2 M106 34L121 5Q126 6 111 25Q127 15 113 28Q119 39 131 25 C128 19 119 35 128 33L136 23Q129 38 152 25 M43 43Q114 36 164 37"/></svg>
+  <button data-go="post">Write back to Veronika ↗</button>
+ </div>
+</div>`
 const count=state=>stations.filter(q=>state.stamps[q.id]).length+' / '+stations.length
 
 export function passport(state){
  return `<section class="keepsakes">
   <h2>Island stamps <span>${count(state)}</span></h2>
-  ${complete(state)?letter:''}
-  <p>Tap an object on the map to learn something about Veronika. You can stamp your pass at each stop.</p>
+  ${complete(state)?letter:`<p class="collect-help">Tap an object on the map to learn something about Veronika. You can stamp your pass at each stop.</p>`}
   <p class="find-help">${stations.some(q=>!state.finds[q.id]&&!state.stamps[q.id])?'Tap “Find on map” to see where to go.':'Tap a stamp to read its story again.'}</p>
   <div class="collection">${stations.map(q=>slot(q,state)).join('')}</div>
  </section>`
@@ -185,6 +194,16 @@ export function bindPass(root,state,save){
  const note=document.createElement('div')
  note.className='print-note'
  book.addEventListener('click',e=>{
+  const mail=e.target.closest('.mail')
+  if(mail){
+   const wrap=mail.parentElement,reply=wrap.querySelector('#reply')
+   const open=reply.hidden
+   mail.setAttribute('aria-expanded',String(open))
+   mail.querySelector('.mail-front').lastChild.textContent=open?'Close letter':'Open your letter'
+   reply.hidden=!open
+   wrap.scrollIntoView({block:'nearest'})
+   return
+  }
   const button=e.target.closest('[data-print]')
   if(!button)return
   const q=stations.find(s=>s.id===button.dataset.print)
@@ -199,7 +218,11 @@ export function bindPass(root,state,save){
    button.classList.add('printed')
    button.querySelector('span').textContent='Read story'
    book.querySelector('h2 span').textContent=count(state)
-   if(complete(state)&&!book.querySelector('.stamp-letter'))book.querySelector('h2').insertAdjacentHTML('afterend',letter)
+   if(complete(state)){
+    book.querySelector('.collect-help').outerHTML=letter
+    book.querySelector('.find-help').textContent='Tap a stamp to read its story again.'
+    book.querySelector('.mail').focus()
+   }
   })
   // Keep the story immediately below its own row, also on the narrow pass.
   let end=button
@@ -224,9 +247,10 @@ export function station(root,item,state,save,onPrint){
  host.append(pad)
  function receipt(){
   const link=complete(state)?['letter','You’ve got a letter']: [q.id,'View in your pass']
+  const progress=`<small class="stamp-total">${count(state)} stamps collected</small>`
   pad.innerHTML=impression(q,state.stamps[q.id])+(onMap?
-   `<button data-go="pass" data-locate="${link[0]}"><span>${link[1]} ↗</span></button>`:
-   '<span role="status">Stamp added</span>')
+   `<button data-go="pass" data-locate="${link[0]}"><span>${link[1]} ↗${progress}</span></button>`:
+   `<span role="status">Stamp added${progress}</span>`)
  }
  if(state.stamps[q.id])return receipt()
  pad.style.setProperty('--angle',angle(q)+'deg')

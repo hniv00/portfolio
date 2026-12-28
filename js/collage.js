@@ -1,17 +1,17 @@
-import {stage,bindStage} from './stage.js?v=4'
-import {benchConversation,bindBench,leaveBench} from './bench.js?v=38'
-import {islandOrigin} from './backstage.js?v=6'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=24'
+import {stage,bindStage} from './stage.js?v=5'
+import {benchConversation,bindBench,leaveBench} from './bench.js?v=39'
+import {islandOrigin} from './backstage.js?v=7'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=25'
 import {businessCard} from './card.js?v=32'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=37'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=38'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
-import {passport,bindPass} from './stations.js?v=29'
-import {createWorld} from './explore.js?v=32'
+import {passport,bindPass} from './stations.js?v=30'
+import {createWorld} from './explore.js?v=33'
 import {buildingsIn,placesImage} from './islands.js?v=23'
 import {shoeCheck,shoeroom,names} from './feet.js?v=12'
-import {runLanding,runDeck} from './landing.js?v=24'
-import {site,studio,caseStudies as cases} from './content.js?v=34'
+import {runLanding,runDeck} from './landing.js?v=25'
+import {studio,caseStudies as cases} from './content.js?v=34'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
 const panorama=matchMedia('(min-width: 820px) and (min-aspect-ratio: 9/5)')
@@ -43,7 +43,7 @@ let state={stamps:{},who:1,visited:[],torn:[],spot:'museum',finds:{},bike:false,
 try{Object.assign(state,JSON.parse(localStorage.getItem(store)))}catch{}
 const save=()=>{try{localStorage.setItem(store,JSON.stringify(state))}catch{}}
 const collect=(arr,k)=>{if(!arr.includes(k))arr.push(k);save()}
-let findOnMap,locatePrint,movie,page,timeout,skipClick=false,clearWeather,releasePage
+let ticketPosition,findOnMap,locatePrint,movie,page,timeout,skipClick=false,clearWeather,releasePage
 const button=(id,label,c='action')=>'<button class="'+c+'" data-go="'+id+'">'+label+'</button>'
 const label=t=>'<small>'+t+'</small>'
 const title=(t,sub)=>'<h1>'+t+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')
@@ -56,14 +56,14 @@ function ferry(){
  '<div class="guests" role="group" aria-labelledby="pick">'+names.map((n,i)=>'<button data-go="pick'+i+'" class="guest"><span><strong>'+n+'</strong><em>'+guests[i]+'</em></span></button>').join('')+'</div></section>'
 }
 function landing(){
- return '<canvas class="arrival-film" width="1200" height="1720" aria-label="'+names[state.who]+' rides the ferry and jumps onto the museum pier"></canvas><div class="transport"><input id="frames" type="range" min="0" max="52" aria-label="Arrival frame" value="0"><div class="options"><button class="text" id="pauseMovie">Pause</button>'+button('map','Skip to map','text')+'</div></div>'
+ return '<canvas class="arrival-film" width="1200" height="1720" aria-label="'+names[state.who]+' rides the ferry and jumps onto the museum pier"></canvas><div class="transport"><div class="options"><button class="text" id="pauseMovie">Pause</button>'+button('map','Skip to map','text')+'</div></div>'
 }
 function pass(){
  return `<div class="passport-page">
   <div class="pass-front">
    <h1>Your festival pass</h1>
    <div class="booklet">
-    ${passPrint(names[state.who],state.who,venues,true)}
+    ${passPrint(names[state.who],state.who,venues,true,state.visited)}
     <div class="pass-links">${button('ferry','Change character','swap')}${button('landing','Replay arrival','swap')}</div>
    </div>
    <div class="choices">
@@ -99,7 +99,12 @@ function bench(){
  return '<div class="bench-layout">'+benchConversation()+'</div>'
 }
 function post(){
-return heading('post','Contact')+'<p class="lead">'+site.invitation+'</p>'+businessCard({who:state.who})
+ const invitations=[
+  'Looking for a senior product designer who also builds? Tell me about the role and the team I’d be joining.',
+  'Want to compare notes on a design problem, or invite me to speak at your next event? I’d love to hear from you.',
+  'What are you working on? Tell me what you’ve tried so far and where you could use a hand.'
+ ]
+ return heading('post','Contact')+'<p class="lead">'+invitations[state.who]+'</p>'+businessCard({who:state.who})
 }
 const views={ferry,landing,map:mapView,pass,museum,studio:studioView,bench,post,
  talks:()=>stage(state.who),
@@ -124,7 +129,7 @@ function go(id){
 }
 function render(){
  closeMenu();clearPass?.();clearPass=null
- const fromBench=page==='bench'
+ const fromBench=page==='bench', previous=page
  const landed=arriving;arriving=false
  movie?.stop();movie=null
 
@@ -168,7 +173,7 @@ function render(){
   findOnMap=null
   if(fromBench)leaveBench(main)
   const reveal=()=>markStops(main,state.who,landed&&!reduce.matches)
-  if(landed)clearPass=issuePass(names[state.who],state.who,reduce.matches,venues,reveal)
+  if(landed)clearPass=issuePass(names[state.who],state.who,reduce.matches,venues,reveal,id=>movie.visit(id),state.visited)
   else reveal()
  }
  if(page==='pass'){
@@ -184,15 +189,23 @@ function render(){
  }
  if(page!=='map')buildingsIn(main)
  if(page==='bench')movie=bindBench(main,reduce)
- if(page==='museum')movie=shoeCheck(main,state.who,reduce.matches)
+ if(page==='museum'){
+  movie=shoeCheck(main,state.who,reduce.matches)
+  if(/^case[0-3]$/.test(previous)){
+   const id=previous.at(-1),ticket=main.querySelector('[data-ticket="'+id+'"]')
+   ticket.focus({preventScroll:true})
+   if(ticketPosition?.id===id && ticketPosition.width===innerWidth)
+    window.scrollBy({top:ticket.getBoundingClientRect().top-ticketPosition.top,behavior:'instant'})
+   else ticket.scrollIntoView({block:'center',behavior:'instant'})
+  }
+ }
  if(page==='ferry')movie=runDeck($('.viewfinder'),reduce)
  clearWeather=weatherLayer(main)
  if(page==='landing'){
   dock()
   placesImage()
-  const canvas=$('.arrival-film'),strip=$('#frames')
-  movie=runLanding(canvas,state.who,()=>{if(canvas.isConnected){arriving=true;go('map')}},f=>{strip.value=f;strip.style.setProperty('--progress',f/52*100+'%')})
-  strip.oninput=()=>{movie.seek(+strip.value);$('#pauseMovie').textContent='Play'}
+  const canvas=$('.arrival-film')
+  movie=runLanding(canvas,state.who,()=>{if(canvas.isConnected){arriving=true;go('map')}})
   return
  }
  if(!reduce.matches&&page!=='map'&&page!=='pass')main.animate([{opacity:.68,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:215,easing:'steps(5,end)'})
@@ -203,6 +216,7 @@ document.addEventListener('click',e=>{
 
  if(b.dataset.seek){findOnMap=b.dataset.seek;return go('map')}
  if(b.dataset.ticket){
+ ticketPosition={id:b.dataset.ticket,top:b.getBoundingClientRect().top,width:innerWidth}
  if(skipClick){skipClick=false;return}
  clearTimeout(timeout);const i=+b.dataset.ticket
  if(reduce.matches)return go('case'+i)
@@ -215,7 +229,10 @@ document.addEventListener('click',e=>{
   state.who=+id.at(-1)
   arriving=reduce.matches
   if(arriving)dock()
-  return go(arriving?'map':'landing')
+  if(arriving)return go('map')
+  clearTimeout(timeout)
+  timeout=setTimeout(()=>go('landing'),matchMedia('(hover:none)').matches?320:100)
+  return
  }
  if(id)return go(id)
 })

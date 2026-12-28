@@ -1,9 +1,9 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=29'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=30'
 import {geography,buildingsIn} from './islands.js?v=23'
 import {drawObject,printIcons,objects} from './print.js?v=13'
-import {camera} from './camera.js?v=11'
+import {camera} from './camera.js?v=12'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=24'
+import {drawPassenger,crewReady} from './landing.js?v=25'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide,panorama=false){
@@ -98,7 +98,7 @@ function worldHTML({state,venues}){
  const doorsHTML=Object.entries(buildings).map(([id,rect])=>{
   const label=labels[id]
   const topic=venues[id][1].replace(' & workshops','<span class="long-topic"> &amp; workshops</span>')
-  return '<button class="door '+id+'-door" data-place="'+id+'" style="'+box(rect)+'" aria-label="'+venues[id].join(" · ")+'"></button><span class="caption '+(state.visited.includes(id)?'seen':'')+'" data-place="'+id+'" aria-hidden="true" style="'+box(label)+'"><span>'+venues[id][0]+'<small>'+topic+' ↗</small></span></span>'
+  return '<button class="door '+id+'-door" data-place="'+id+'" style="'+box(rect)+'" aria-label="'+venues[id].join(" · ")+(state.visited.includes(id)?", visited":"")+'"></button><span class="caption '+(state.visited.includes(id)?'seen':'')+'" data-place="'+id+'" aria-hidden="true" style="'+box(label)+'"><span>'+venues[id][0]+'<small>'+topic+' ↗</small></span></span>'
  }).join('')
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
@@ -107,24 +107,28 @@ function worldHTML({state,venues}){
  }).join('')
  return '<div class="ocean" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
  geography(coasts,offsets,bounds,wide,panorama)+doorsHTML+objects+
- '<div class="destination-mark" hidden></div><span class="pin" aria-hidden="true">You</span><canvas class="rider" width="300" height="390"></canvas></div>'+
- '<div class="lenses" role="group" aria-label="Map controls"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><span class="zoom-label">Zoom</span><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
+ '<div class="destination-mark" hidden></div><canvas class="rider" width="300" height="390"></canvas></div>'+
+ '<div class="lenses" role="group" aria-label="Map controls"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><button class="overview-control" aria-label="Show all islands">All islands</button><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
  '<button class="locate" aria-label="Find your character" title="Find your character"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="7"/><path d="M12 1V5 M12 19V23 M1 12H5 M19 12H23"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button></div>'+
  '<div class="bubble" role="status" hidden></div></div>'
 }
-function drawRider(ctx,who,mode,facing,step,hop){
+function drawRider(ctx,who,mode,facing,step,progress){
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,300,390)
  ctx.translate(150,371);ctx.scale(facing,1)
  const boat=mode==='boat',bike=mode==='bike',swing=Math.sin(step)
  const wobble=boat?3*swing:0
  ctx.fillStyle=boat?'#00218477':'#14111055'
  ctx.beginPath();ctx.ellipse(0,0,boat?120:bike?89:46,9,0,0,Math.PI*2);ctx.fill()
- ctx.translate(0,wobble-hop)
+ const hop=Math.sin(Math.PI*progress)
+ ctx.translate(0,wobble)
+ if(!boat)ctx.translate(0,-56*hop)
  if(boat){
   ctx.strokeStyle='#fff9ed';ctx.lineWidth=5
   ctx.beginPath();ctx.moveTo(-143,-8);ctx.lineTo(-80,-8);ctx.moveTo(-112,3);ctx.lineTo(116,2);ctx.stroke()
   ctx.save();ctx.beginPath();ctx.rect(-150,-320,300,261);ctx.clip()
-  drawPassenger(ctx,who,-12,-1,5,0);ctx.restore()
+  drawPassenger(ctx,who,-12-15*hop,-1-hop*54,5-8*hop,hop*.14);ctx.restore()
+  const settle=Math.sin(3*Math.PI*progress)*(1-progress)
+  ctx.translate(0,16*settle);ctx.rotate(.06*settle)
   drawObject(ctx,'boat',-134,-112,274,114)
   ctx.strokeStyle='#302a23'
   ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(54,-104);ctx.lineTo(-56+swing*24,-2);ctx.stroke()
@@ -200,7 +204,7 @@ function greet(icon,q,flavour){
 
 function startWorld({main,state,save,go,reduce,findOnMap}){
  const $=s=>main.querySelector(s),chart=$('.chart'),ocean=$('.ocean'),rider=$('.rider'),ctx=rider.getContext('2d')
- const pin=$('.pin'),bubble=$('.bubble'),mark=$('.destination-mark')
+ const bubble=$('.bubble'),mark=$('.destination-mark')
  const rent=$('[data-find="bikes"]')
  function rentalSign(){
   const label=state.bike?'Return bike':'Rent a bike'
@@ -228,6 +232,12 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  const cam=camera(ocean,chart,bounds,wide,state,pos)
  const lenses=$('.lenses')
  let drag,frame,last=0,exposure=0,noticeTimer,hopTime=0,stopped=false,loaded=false
+ function learned(){
+  lenses.classList.add('learned')
+  if(!state.mapLearned){state.mapLearned=true;save()}
+ }
+ if(state.mapLearned)learned()
+ ocean.addEventListener('click',learned,{once:true})
  lenses.addEventListener('click',hide)
  bubble.addEventListener('wheel',e=>e.stopPropagation(),{passive:true})
  ocean.addEventListener('wheel',hide,{passive:true})
@@ -236,41 +246,17 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  function paint(now=performance.now(),moving=false){
   const next=onLand(pos)?state.bike?'bike':'foot':'boat'
   if(mode!==next){
-   if(mode==='boat'&&next!=='boat'&&!reduce.matches&&moving)hopTime=now
+   if(mode&&(mode==='boat'||next==='boat')&&!reduce.matches&&moving)hopTime=now
    mode=next
    chart.dataset.mode=mode
   }
   const jump=hopTime?clamp((now-hopTime)/360,0,1):1
   if(jump===1)hopTime=0
   rider.style.cssText=position(pos)
-  pin.style.cssText=position(pos)
   chart.classList.toggle('moving',moving)
-  if(!moving)placePin()
-  if(loaded)drawRider(ctx,state.who,mode,face,moving?travel/16:0,80*Math.sin(Math.PI*jump))
+  if(loaded)drawRider(ctx,state.who,mode,face,moving?travel/16:0,jump)
   if(moving&&!drag)cam.track(pos)
  }
- // Put the small pointer beside the passenger if a venue is directly above.
- function placePin(){
-  if(chart.classList.contains('moving'))return
-  const head=rider.getBoundingClientRect(),size=head.width
-  const x=head.left+size/2,y=head.bottom-size*.85
-  const panel=ocean.getBoundingClientRect()
-  const keep=[...chart.querySelectorAll('.caption,.find,.rental-sign')].map(e=>e.getBoundingClientRect())
-  const scale=chart.getBoundingClientRect().width/width
-  const spots=[[0,-.27],[.44,-.06],[-.44,-.06],[.44,.36],[-.44,.36],[0,-.55],[-.65,.27],[.65,.27],[0,.98]]
-  let best=Infinity,chosen
-  for(const [a,b] of spots){
-   const cx=x+a*size,cy=y+b*size
-   const score=keep.filter(r=>cx+32*scale>r.left&&cx-32*scale<r.right&&cy+18*scale>r.top&&cy-18*scale<r.bottom).length+
-    (cx<panel.left+20||cx>panel.right-20||cy<panel.top+12||cy>panel.bottom-12?2:0)
-   if(score<best){best=score;chosen=[cx,cy,a,b]}
-   if(!score)break
-  }
-  const [px,py,a,b]=chosen
-  pin.style.transform='translate(-50%,-50%) translate('+(px-x)/scale+'px,'+(py-head.bottom+size*.063)/scale+'px)'
-  pin.dataset.dir=a>0?'left':a<0?'right':b>0?'up':'down'
- }
- chart.addEventListener('project',placePin)
  const nearest=()=>points.filter(q=>dist(pos,q.pos)<43||dist(pos,q.stand)<7).sort((a,b)=>dist(pos,a.pos)-dist(pos,b.pos))[0]
  let anchorIcon
  function hide(){
@@ -360,6 +346,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   const len=Math.hypot(...vel)
   let d=dt*(mode==='boat'?490:state.bike?560:300)
   if(task)d=Math.max(d*1.6,dt*taskSpeed)
+  if(hopTime)d*=.24+.76*clamp((t-hopTime)/360,0,1)
   let old=pos
   if(len){
    const x=legal([pos[0]+vel[0]*d/len,pos[1]])[0],y=clamp(pos[1]+vel[1]*d/len,top+66,top+height-27)
@@ -490,7 +477,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   })
   icon.focus({preventScroll:true})
  }
- return {stop(){stopped=true;fitStory.disconnect();cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
+ return {visit(id){move(doors[id],id)},stop(){stopped=true;fitStory.disconnect();cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
 }
 
 return {wide,panorama,doors,worldHTML,startWorld,waypoints,points,clear,legal,dry,island,onLand}

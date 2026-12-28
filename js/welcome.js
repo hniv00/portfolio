@@ -1,5 +1,5 @@
 // The same pass is handed over at the pier and tucked away in Menu.
-export function passPrint(name,who,venues,interactive=false){
+export function passPrint(name,who,venues,interactive=false,visited=[]){
  const notes=['Hiring for my team.','Curious about the process.','Looking for a designer.']
  return `<div class="pass-print">
    <div class="pass-id">
@@ -16,9 +16,8 @@ export function passPrint(name,who,venues,interactive=false){
     <ol>${routes[who].map(id=>{
      const [place,topic]=venues[id]
      const label=routes[who].includes('talks')?topic.replace(/ (\S+)$/,'<br>$1'):topic
-     return interactive
-      ? `<li><button data-go="${id}"><b>${label}</b><span>${place} ↗</span></button></li>`
-      : `<li><b>${label}</b></li>`
+     return `<li class="${visited.includes(id)?'checked':''}"><button ${interactive?'data-go':'data-stop'}="${id}">
+        <b>${label}</b>${interactive?'<span>'+place+' ↗</span>':''}</button></li>`
     }).join('')}</ol>
    </div>
   </div>`
@@ -64,7 +63,7 @@ export function quickMenu(onChange){
 const routes=[
  ['studio','museum','post'],
  ['museum','bench','talks'],
- ['bench','museum','post']
+ ['museum','bench','post']
 ]
 export function markStops(main,who,animate){
  routes[who].forEach((id,i)=>{
@@ -84,37 +83,77 @@ export function markStops(main,who,animate){
  })
 }
 
-export function issuePass(name,who,reduced,venues,reveal){
+export function issuePass(name,who,reduced,venues,reveal,visit,visited){
  const card=document.createElement('div')
  card.className='handover'
- card.setAttribute('role','status')
- card.innerHTML=passPrint(name,who,venues)
+ card.setAttribute('role','group');card.setAttribute('aria-label','Suggested stops')
+ card.innerHTML=passPrint(name,who,venues,false,visited)
  document.body.append(card)
  portrait(who)
  const icon=document.querySelector('#quick svg'),rect=icon.getBoundingClientRect()
  const paper=card.firstElementChild.getBoundingClientRect()
  const x=rect.left+rect.width/2-paper.left-paper.width/2
  const y=rect.top+rect.height/2-paper.top-paper.height/2
- const motion=reduced?null:card.animate([
-  {transform:'translate(-8%,75%) rotate(-12deg) scale(.77)',opacity:1,offset:0},
-  {transform:'translate(0,-5%) rotate(2deg)',opacity:1,offset:.08},
-  {transform:'rotate(-3deg)',offset:.12},
-  {transform:'rotate(-3deg)',offset:.81},
-  {transform:'translate(0,6%) rotate(-6deg)',offset:.85},
-  {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.93},
-  {transform:'translate('+x+'px,'+y+'px) rotate(7deg) scale(.067)',offset:1}
- ],{duration:4900,easing:'steps(54,end)',fill:'both'})
- const events=new AbortController()
- const clear=()=>{
-  if(!card.isConnected)return
-  clearTimeout(timer);motion?.cancel();card.remove();events.abort()
-  reveal()
+ const idle='rotate(-3deg)'
+ const entrance=reduced?null:card.animate([
+  {transform:'translate(-8%,75%) rotate(-12deg) scale(.77)',opacity:0},
+  {transform:'translate(0,-5%) rotate(2deg)',offset:.72},
+  {transform:idle}
+ ],{duration:570,easing:'steps(8)',fill:'both'})
+ let timer,exit,remaining=reduced?4300:3970,started
+ const events=new AbortController(),options={signal:events.signal}
+ function clear(){
+  clearTimeout(timer);events.abort();entrance?.cancel();exit?.cancel();card.remove()
  }
- const timer=setTimeout(()=>{
-  clear()
-  if(!reduced)icon.animate([{transform:'rotate(10deg) scale(1.38)'},{transform:'rotate(-9deg) scale(1.2)'},{transform:'none'}],{duration:320,easing:'steps(5)'})
- },reduced?4300:4900)
- for(const type of ['pointerdown','keydown','wheel','resize'])window.addEventListener(type,clear,{signal:events.signal,passive:true})
+ function tuck(id){
+  if(exit||!card.isConnected)return
+  clearTimeout(timer);events.abort()
+  const finish=()=>{
+   if(!card.isConnected)return
+   clear();reveal()
+   if(!reduced)icon.animate([{transform:'rotate(10deg) scale(1.38)'},{transform:'none'}],{duration:280})
+   if(id)visit(id)
+  }
+  if(reduced){finish();return}
+  exit=card.animate([
+   {transform:idle},
+   {transform:'translate(0,6%) rotate(-6deg)',offset:.22},
+   {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.68},
+   {transform:'translate('+x+'px,'+y+'px) rotate(7deg) scale(.067)'}
+  ],{duration:360,easing:'steps(7)',fill:'both'})
+  exit.onfinish=finish
+ }
+ function pause(){
+  if(!timer)return
+  clearTimeout(timer);timer=null
+  remaining=Math.max(850,remaining-(performance.now()-started))
+ }
+ function resume(){
+  if(!card.isConnected||exit||timer||document.hidden||card.contains(document.activeElement)||card.matches(':hover'))return
+  started=performance.now();timer=setTimeout(()=>tuck(),remaining)
+ }
+ card.addEventListener('pointerenter',pause,options)
+ card.addEventListener('pointerleave',resume,options)
+ card.addEventListener('focusin',pause,options)
+ card.addEventListener('focusout',()=>queueMicrotask(resume),options)
+ card.addEventListener('click',e=>{
+  const button=e.target.closest('[data-stop]')
+  if(button)tuck(button.dataset.stop)
+ },options)
+ document.addEventListener('visibilitychange',()=>document.hidden?pause():resume(),options)
+ window.addEventListener('pointerdown',e=>{if(!card.contains(e.target))tuck()},options)
+ window.addEventListener('keydown',e=>{
+  if(e.key==='Escape')tuck()
+  if(e.key==='Tab'){
+   const stops=card.querySelectorAll('button')
+   if(!card.contains(document.activeElement)){
+    e.preventDefault();stops[e.shiftKey?stops.length-1:0].focus()
+   }else if(document.activeElement===stops[e.shiftKey?0:stops.length-1]){
+    e.preventDefault();tuck();document.querySelector('#quick').focus()
+   }
+  }
+ },options)
+ resume()
  return clear
 }
 

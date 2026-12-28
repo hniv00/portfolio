@@ -250,18 +250,11 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
 }
 .landing .transport{padding:0 5cqw calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;flex:1}
 .transport .options{flex:0 0 44px;padding:0}
-#frames{display:block;width:100%;margin:0;height:44px;background:transparent;appearance:none;-webkit-appearance:none;cursor:ew-resize}
-#frames::-webkit-slider-runnable-track{height:11px;background:linear-gradient(to right,#fff6e8 var(--progress,0%),#ffffff55 0);mask:repeating-linear-gradient(90deg,black 0 2px,transparent 2px calc(100% / 53))}
-#frames::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:9px;height:26px;margin-top:-7px;background:var(--red)}
-#frames::-moz-range-track{height:8px;background:#fff8}
-#frames::-moz-range-progress{height:8px;background:var(--paper)}
-#frames::-moz-range-thumb{width:9px;height:22px;border:none;border-radius:0;background:var(--red)}
 @media(max-height:760px){main.landing{min-height:calc(100svh - 77px)}}
 @media(min-aspect-ratio:1/2) and (max-width:600px){.landing .arrival-film{max-height:calc(100svh - 188px)}}
 
 .deckMotion{width:100%;position:absolute;inset:0 auto auto 0;pointer-events:none;mask-image:linear-gradient(black 96%,transparent)}
 @media(prefers-reduced-motion:no-preference){.deckMotion{animation:sway 4.5s steps(6,end) infinite alternate;transform-origin:50% 80%;scale:1.025}}
-#frames::-webkit-slider-runnable-track{mask:none;background:linear-gradient(to right,#fff6e8 var(--progress,0%),#ffffff55 0) 0 center/100% 2px no-repeat,repeating-linear-gradient(90deg,white 0 1px,transparent 1px calc(100% / 53))}
 /* The sea runs all the way behind the masthead. The camera has no footer. */
 #app:has(.map){width:100%;max-width:none;display:flex;flex-direction:column;height:100dvh;min-height:0;background:#0328c2;color:var(--paper);overflow:hidden}
 #app:has(.map) header{background:transparent;flex:none}
@@ -560,7 +553,6 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .lenses .locate svg{width:16px}
 #app .lenses .minus{order:1}
 .lenses .instructions{margin-right:auto;max-width:118px}
-.lenses .zoom-label{order:1;text-align:center;max-width:44px;font-size:var(--fs-xs)}
 #app:has(.map) header .lenses button:hover:enabled{color:var(--blue)}
 #app .chart .caption{font-size:32px;line-height:1.1;gap:9px;scale:var(--reading);text-align:left;letter-spacing:0;color:var(--ink);background:var(--paper);clip-path:polygon(2% 2%,98% 0,100% 96%,0 100%);pointer-events:auto}
 #app .chart .caption[data-place=bench]{font-size:27px;scale:min(1.13,var(--reading))}
@@ -568,8 +560,6 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .chart .caption small{font:650 var(--fs-m)/1.3 Work,sans-serif;letter-spacing:-.035em;text-transform:none;display:block;color:#062bab}
 #app .door:hover+.caption,#app .chart .caption:hover,#app .door:focus-visible+.caption{color:var(--blue);text-decoration:underline}
 .chart .rider{width:var(--avatar);filter:drop-shadow(1px 1px 0 #fff6de) drop-shadow(-1px -1px 0 #fff6de) drop-shadow(0 3px 1px #0f0b1855)}
-.pin{position:absolute;z-index:6;pointer-events:none;background:var(--red) var(--vermilion);color:#110f0d;white-space:nowrap;line-height:1;padding:5px 12px 12px;font-size:var(--fs-base);font-weight:800;letter-spacing:-.035em;clip-path:polygon(0 0,100% 0,100% 77%,60% 77%,50% 100%,40% 77%,0 77%);transform:translate(-50%,calc(-100% - var(--avatar)*.925))}
-.moving .pin{opacity:0}
 #app .bubble:not([hidden]){right:auto;width:min(340px,100% - 24px)}
 .pass-note{font-size:clamp(16px,4.35cqw,20px);line-height:1.3}
 .pass .marks button{border-radius:0;width:32%;min-height:82px;aspect-ratio:auto;font-size:clamp(12px,3.36cqw,19px);padding:6px 0}
@@ -612,8 +602,6 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
  #app:has(.map) header .mast,#app:has(.map) header nav{width:auto;max-width:none;gap:2vw}
  #app:has(.map) header .mast{min-height:65px}
  #app:has(.map) header .lenses{font-size:var(--fs-s);gap:8px}
- .lenses .instructions,.lenses .zoom-label{max-width:none}
- .lenses .zoom-label{font-size:var(--fs-s);min-width:92px}
  #app:has(.map) header .lenses .locate{width:105px;font-size:var(--fs-s)}
  .boarding{height:max(640px,100svh - 76px)}
 }
@@ -636,11 +624,6 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .guest em{color:inherit}
 .bill h1{font-size:min(15.1vw,8.36svh);line-height:.98;letter-spacing:-.02em}
 .bill b{font-weight:650}
-.pin[data-dir=left],.pin[data-dir=right],.pin[data-dir=up]{padding:5px 11px;clip-path:polygon(0 50%,15% 26%,15% 0,100% 0,100% 100%,15% 100%,15% 74%)}
-.pin[data-dir=right]{clip-path:polygon(0 0,85% 0,85% 26%,100% 50%,85% 74%,85% 100%,0 100%)}
-.pin[data-dir=up]{clip-path:none}
-.chart.overview .pin{font-size:var(--fs-m)}
-#app .chart:has(+.bubble:not([hidden])) .pin{visibility:hidden}
 #app .bubble:not([hidden]){animation-duration:.16s}
 @media(min-width:820px) and (min-aspect-ratio:1/1){
  .bill h1{top:3%;font-size:min(12vw,max(95px,13.7svh));line-height:.98}
@@ -854,7 +837,6 @@ main.landing{position:relative}
 }
 #app .ocean{background:var(--blue) var(--ocean)}
 
-#app .ocean:has(.bubble:not([hidden])) .pin{visibility:hidden}
 #app .pass .keepsakes .print-note[hidden]{display:none}
 #app .pass .keepsakes .collection{grid-template-columns:repeat(3,minmax(0,1fr))}
 #app .pass .keepsakes .collection strong{font-size:var(--fs-s)}
@@ -1055,18 +1037,15 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 #app .ocean .lenses .locate{order:1;font-size:var(--fs-s);width:auto;gap:4px;padding:0 9px;border-left:1px solid #211b1850;border-right:1px solid #211b1850;letter-spacing:-.035em}
 #app .ocean .lenses .locate svg{width:1.2em}
 #app .ocean .lenses .minus{order:2}
-#app .ocean .lenses .zoom-label{order:3;max-width:41px;min-width:0;font-size:var(--fs-xs);font-weight:550;line-height:1.1}
 #app .ocean .lenses .plus{order:4}
 @media(max-width:370px){
  #app .ocean .lenses{gap:0;padding:2px 3px 2px 9px;width:calc(100% - 22px)}
  #app .ocean .lenses .locate{padding-inline:6px}
  #app .ocean .lenses .locate svg{display:none}
- #app .ocean .lenses .zoom-label{font-size:var(--fs-xs);max-width:32px}
 }
 @media(min-width:680px){
  #app .ocean .lenses{width:max-content;padding:6px 10px 6px 20px;gap:8px;bottom:25px}
  #app .ocean .lenses .locate{padding-inline:16px;margin-left:12px}
- #app .ocean .lenses .zoom-label{max-width:none;font-size:var(--fs-s);min-width:78px}
 }
 @media(max-height:500px){
  #app .ocean:has(.bubble:not([hidden])) .lenses{visibility:hidden}
@@ -1104,7 +1083,6 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 .chart.overview .long-topic{display:none}
 .chart.overview .find>canvas{scale:1.08}
 .chart.overview .caption[data-place=post] .route-tab{width:30px;margin-right:6px}
-.chart.overview .pin{font-size:26px}
 .chart.overview .rental-sign{font-size:23px}
 .seen .route-tab{background:var(--blue) var(--sea-ink);color:var(--paper)}
 .pass-route li+li:after{content:'';position:absolute;top:1.65cqw;left:-1.7cqw;width:1.9cqw;height:1.9cqw;border:solid;border-width:.6cqw .6cqw 0 0;rotate:45deg}
@@ -1162,7 +1140,6 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
  box-shadow:2px 3px 0 #16161a30;outline:2px solid #fff9ed}
 .locator-slip:before{content:'';position:absolute;top:100%;left:calc(50% - 12px);border:12px solid transparent;border-top-color:#fff9ed}
 .locator-slip:after{content:'';position:absolute;top:97%;left:calc(50% - 9px);border:9px solid transparent;border-top-color:var(--blue)}
-.chart:has(.hinted) .pin{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
  .locator-slip{animation:place-slip .38s steps(7) both}
 }
@@ -1496,7 +1473,6 @@ html:has(main.bench){scrollbar-gutter:stable}
  position:static;width:auto;height:auto;min-height:44px;color:var(--blue);text-align:left;
  font:550 var(--fs-base)/1.3 Work,sans-serif;letter-spacing:-.035em;text-decoration:underline
 }
-#app .pass .stamp-letter{display:block;background:#fff9eb;border:1.5px solid var(--ink);box-shadow:3px 4px var(--ink);padding:20px 22px;margin:4px 4px 24px 0;max-width:520px;rotate:-.6deg}
 #app .pass .keepsakes .stamp-letter p{margin:0;max-width:none;font:400 var(--fs-base)/1.5 Work,sans-serif;letter-spacing:-.02em}
 @media(min-width:820px){
  #app .ocean .bubble:not([hidden]):has(.island-story .lookout){width:min(590px,100% - 24px);max-width:none}
@@ -1673,4 +1649,43 @@ main.spread{row-gap:0}
  .listening #listen:is(:hover,:focus-visible,[aria-pressed=true]) img{rotate:1deg}
  .wall-card[open]{animation:label-in .23s ease-out}
  @keyframes label-in{from{transform:translateY(12px) rotate(-1.5deg);opacity:.5}}
+}
+
+/* Visitor route and folded map controls */
+.handover .pass-route button{cursor:pointer;min-height:44px}
+.handover .pass-route b{text-decoration:underline;text-underline-offset:.18em}
+.pass-route li.checked:before,.seen .route-tab,.caption.seen:not(:has(.route-tab))>span:before{
+ clip-path:polygon(0 46%,13% 35%,37% 59%,89% 0,100% 11%,38% 94%)}
+.pass-route li.checked:before{background:#fffaf0;box-shadow:0 0 0 2px var(--blue)}
+.caption.seen:not(:has(.route-tab))>span:before{content:'';display:inline-block;background:var(--blue) var(--sea-ink);width:.8em;height:.8em;margin-right:.16em}
+#app .ocean .lenses{width:max-content;max-width:calc(100% - 12px);gap:1px;padding:2px 4px}
+#app .ocean .lenses .instructions{padding-inline:7px}
+#app .ocean .lenses.learned .instructions,#app .ocean .lenses button[hidden]{display:none}
+#app .ocean .lenses .overview-control{order:5;width:auto;font-size:var(--fs-s);padding-inline:8px;border-left:1px solid #211b1850}
+#app .ocean .lenses .locate{border-left:0}
+#app .ocean .lenses:has(.overview-control:not([hidden])) .instructions{display:none}
+#app .stamp-total{display:inline-block;width:100%;color:var(--ink);font:500 13px/1.3 Work,sans-serif;letter-spacing:-.02em;text-transform:none;margin-top:6px}
+#app .pass .stamp-letter{display:block;container-type:inline-size;max-width:500px;position:relative;margin:20px auto 28px;perspective:900px;scroll-margin-top:100px}
+.mail{width:100%;display:block;position:relative;aspect-ratio:2.55;isolation:isolate;background:#ddc8ab var(--stone);box-shadow:1px 3px 1px #3214,0 6px 12px #3212;rotate:-1deg}
+.mail-front,.mail-flap{position:absolute;inset:0;background:#b8a88f var(--stone);background-blend-mode:screen}
+.mail-front{display:grid;place-items:end center;padding-bottom:5%;font:400 clamp(24px,6vw,36px)/1.1 Anton,sans-serif;letter-spacing:-.02em;clip-path:polygon(0 2%,50% 62%,100% 2%,100% 100%,0 100%)}
+.mail-flap{background-color:#927b69;clip-path:polygon(0 0,100% 0,50% 59%);transform-origin:top;z-index:1}
+.postage{position:absolute;right:4%;bottom:5%;width:17%;rotate:6deg;background:#fff9ed;padding:1%;border:2px dashed #d0bfa6}
+.postage svg.stamp-ink{display:block;width:100%;height:auto}
+.mail[aria-expanded=true]{aspect-ratio:auto;rotate:0deg}
+.mail[aria-expanded=true] .mail-front{clip-path:none;position:relative;display:block;padding:13px;font:550 16px Work,sans-serif;color:var(--blue)}
+.mail[aria-expanded=true] .postage{display:none}
+.mail[aria-expanded=true] .mail-flap{transform:rotateX(180deg);visibility:hidden}
+#reply{padding:7%;background:#fffaf0;box-shadow:1px 2px #3213,0 7px 12px #3212;rotate:-.65deg}
+#reply .signed{display:block;color:var(--blue);width:145px;margin:-12px 0 16px}
+#reply button{color:var(--blue);text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .mail-flap{transition:transform .35s,visibility .35s}
+ .mail[aria-expanded=true]{animation:fold-envelope .58s both}
+ .mail[aria-expanded=true] .mail-front{animation:show-close .55s both}
+ @keyframes fold-envelope{0%,55%{height:39.2cqw}100%{height:46px}}
+ @keyframes show-close{0%,55%{opacity:0}100%{opacity:1}}
+ .mail:hover:not([aria-expanded=true]) .mail-flap{transform:perspective(700px) rotateX(-20deg)}
+ #reply:not([hidden]){animation:unfold-mail .55s .32s backwards}
+ @keyframes unfold-mail{from{transform:translateY(25px);clip-path:inset(0 0 100%)}to{transform:none;clip-path:inset(0)}}
 }

@@ -107,8 +107,16 @@ function printVisitor(c,n,lean,step,pose=null){
  c.translate(cx+(pose?.shift||0),b.hip+(pose?.dip||0));c.rotate(lean);c.translate(-cx,-b.hip)
  const upper=new Path2D(b.hem)
  upper.rect(a.x,-1,a.w,b.hip-15)
- c.clip(upper)
- c.drawImage(crew(),a.x,0,a.w,606,a.x,0,a.w,606)
+ if(!pose?.head)c.clip(upper)
+ const print=()=>c.drawImage(crew(),a.x,0,a.w,606,a.x,0,a.w,606)
+ if(!pose?.head)print()
+ else{
+  // Pivot at the collar and keep the neck tucked behind it.
+  const [x,y]=n===0?[562,158]:[1624,181]
+  c.save();c.clip(upper);c.beginPath();c.rect(a.x,y-3,a.w,606);c.clip();print();c.restore()
+  c.translate(x,y);c.rotate(pose.head);c.translate(-x,-y)
+  c.beginPath();c.rect(a.x,-1,a.w,y+6);c.clip();print()
+ }
  c.restore()
 }
 export function drawPassenger(c,n,x,y,lean,step){
@@ -116,7 +124,7 @@ export function drawPassenger(c,n,x,y,lean,step){
  printVisitor(c,n,rad(lean),step)
  c.restore()
 }
-export function runLanding(canvas,n,onEnd,display){
+export function runLanding(canvas,n,onEnd){
  const c=canvas.getContext('2d')
  const fill=(d,color)=>{c.fillStyle=color;c.fill(new Path2D(d))}
  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
@@ -178,7 +186,6 @@ export function runLanding(canvas,n,onEnd,display){
  }
  // Twelve exposures per second. Hold poses instead of tweening the print.
  function expose(f){
-  display(f)
   const pixelScale=canvas.height/860
   span=canvas.width/pixelScale
   left=-.52*(span-600);edge=left+span
@@ -207,7 +214,6 @@ export function runLanding(canvas,n,onEnd,display){
   if(f>38||span>970)c.fillText(f>38?'Landed.':'Land in sight.',left+span*.04,span>970?193:137,span*.4)
   c.fillStyle=paper;c.font='bold 22px Work, sans-serif'
   c.fillText(f<36?'Mind the gap.':['Could have flown.','Perfectly intentional.','Antlers accounted for.'][n],left+span*.045,812)
-  c.font='18px monospace';c.fillText(String(f+1).padStart(2,'0')+' / 53',edge-span*.045-80,812)
  }
  let timer,stopped=false,frame=0,paused=false,ready=false
  function resize(){
@@ -234,7 +240,6 @@ export function runLanding(canvas,n,onEnd,display){
   else advance()
  },()=>{if(!stopped)onEnd()})
  return {
-  seek(f){paused=true;clearTimeout(timer);frame=f+1;if(ready&&!stopped)expose(f)},
   pause(){paused=!paused;if(!paused&&frame>52)frame=0;resume();return paused},
   stop(){stopped=true;clearTimeout(timer);watch.disconnect();document.removeEventListener('visibilitychange',resume)}
  }
@@ -373,9 +378,9 @@ export function runDeck(canvas,reduce){
   const tap=beat(49,4,7)+beat(49,43,6)
   const sway=beat(91,40,52),look=beat(78,57,22)
   const poses=[
-   {lean:.083+gust+.035*tap+.052*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
-   {lean:-.06+gust*.76+.052*sway+.083*hover(1),shift:-10+17*sway,dip:5*sway},
-   {lean:.017+gust*.62-.052*look-.039*hover(2),shift:10-7*look,dip:-3*look}
+   {lean:.083+gust+.035*tap+.014*hover(0),head:.16*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
+   {lean:-.06+gust*.76+.052*sway+.125*hover(1),shift:-10+17*sway,dip:5*sway},
+   {lean:.017+gust*.62-.052*look-.025*hover(2),head:-.16*hover(2),shift:10-7*look,dip:-3*look}
   ]
   // The deck rises towards the bow. Anchor each shadow at the same
   // height as its shoes, before applying the common pitch and roll.

@@ -14,8 +14,8 @@ const programme = [
     copy:'Internal workshops for colleagues and open sessions for the design community. Topics range from in-car experiences to moral codex of a builder and agent readiness.',
     photo:'prague', alt:'Veronika presenting at an open evening in Prague.',
     reverse:'team',reverseAlt:'An internal Agent Experience workshop with colleagues in the room and online.',
-    label:'Internal workshop',
-    story:'Veronika plans each workshop around what people ask for, what’s changing in the industry and what she and her colleagues are working on.'
+    label:'Another workshop',
+    story:'An internal workshop on Agent Experience, with colleagues in Prague and online.'
   },
   {
     place:'UXcamp Europe · Berlin', date:'23 May 2026',
@@ -24,8 +24,7 @@ const programme = [
     photo:'berlin',alt:'Veronika opening the session with “Let’s write the principles together”.',
     reverse:'board',reverseAlt:'Veronika writing the group’s ideas about Agent Experience on a chalkboard.',
     label:'On the board',
-    note:'Designing for Agents',
-    story:'The group discussed accessibility, passwords, payments and how much of a visual interface an agent needs.'
+    story:'How much of a website does an AI agent need to see? And who enters the password or confirms a payment?'
   },
   {
     place:'Prague University of Economics and Business (VŠE)', date:'2025',
@@ -52,8 +51,7 @@ function eventPrint(event){
       <span class="turn-label">${event.label} ↻</span>
     </button>
     <div id="story-${event.photo}" class="print-story" hidden>
-      ${event.note?'<p><strong>'+event.note+'</strong></p>':''}
-      ${[event.story,event.more].filter(Boolean).map(s=>'<p>'+s+'</p>').join('')}
+      <p>${event.story}</p>
     </div>
   </div>`
 }

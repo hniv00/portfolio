@@ -158,12 +158,15 @@ export function bindBench(root,reduce){
   const deck=root.querySelector('.bench-deck')
   const stack=deck.querySelector('.bench-stack')
   let current=0, start
+  const memory='vh-bench-question'
   function select(index,dir=1){
     current=(index+questions.length)%questions.length
+    try{localStorage.setItem(memory,String(current))}catch{}
     deck.querySelector('.place-in-deck').textContent=number(current)+' / '+number(questions.length-1)
     const old=stack.firstElementChild
     stack.innerHTML=card(current)
     root.querySelector('.bench-ferry').style.left=(14+current*36.4/(questions.length-1))+'%'
+    if(!dir)return
     if(!reduce.matches){
       // Deal the top card off the pile, keeping the next card legible underneath.
       const next=stack.firstElementChild
@@ -189,6 +192,10 @@ export function bindBench(root,reduce){
       deck.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
     }
   }
+  try{
+    const saved=Number(localStorage.getItem(memory))
+    if(Number.isInteger(saved)&&saved>0&&saved<questions.length)select(saved,0)
+  }catch{}
   deck.querySelectorAll('[data-step]').forEach(button=>{
     const dir=+button.dataset.step
     button.onclick=()=>select(current+dir,dir)

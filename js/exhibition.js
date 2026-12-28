@@ -49,7 +49,7 @@ export function exhibition(i,who){
  const facts=Object.fromEntries(d.facts)
  const fields=[['Role',item.role],['Duration',facts.Duration],['Scope',facts.Scope],
    ...d.facts.filter(([label])=>!['Duration','Scope'].includes(label))]
- const jump=[null,'Design process','Outcomes'][who]
+ const jump=['Outcomes & impact','Design process','Outcomes & impact'][who]
  let n=0
  function block(b){
   if(b.type==='cards')return b.cards.map(c=>'<h3>'+c.title+'</h3><p>'+c.html+'</p>').join('')
@@ -59,8 +59,9 @@ export function exhibition(i,who){
   const heading=b.title?'<h3>'+b.title+'</h3>':''
   return '<div class="piece">'+heading+b.paras.map(p=>'<p>'+p+'</p>').join('')+art+'</div>'
  }
+ const sectionTitle=t=>t==='Some of what Veronika worked on'?'Design process':t
  const walls=d.parts.map((part,k)=>`<section class="wall" tabindex="-1">
-  <h2>${part.title}</h2>${part.blocks.map(block).join('')}</section>`).join('')
+  <h2>${sectionTitle(part.title)}</h2>${part.blocks.map(block).join('')}</section>`).join('')
  return `<div class="exhibition" data-show="${i}">
   <div class="show-poster">
    <div class="show-intro">
@@ -91,7 +92,7 @@ export function exhibition(i,who){
     <nav class="exhibit-list" aria-label="In this case study">
      <div class="exhibit-stub"><small>№ ${number(i)} / ${item.year}</small><strong>${titles[i]}</strong></div>
      ${[...d.parts.map(part=>part.title), 'What she learned'].map((title,k)=>
-       `<button data-wall="${k}"><span>${number(k)}</span>${title==='Some of what Veronika worked on'?'Design process':title}</button>`
+       `<button data-wall="${k}"><span>${number(k)}</span>${sectionTitle(title)}</button>`
      ).join('')}
     </nav>
    </aside>
