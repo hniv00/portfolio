@@ -71,7 +71,7 @@ const routes=[
 export function markStops(main,who,animate){
  routes[who].forEach((id,i)=>{
   const caption=main.querySelector(`.caption[data-place="${id}"]`)
-  if(!caption)return
+  if(!caption||caption.classList.contains('seen'))return
   const tab=document.createElement('span')
   tab.className='route-tab'
   tab.setAttribute('aria-hidden','true')

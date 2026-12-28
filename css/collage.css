@@ -1084,7 +1084,8 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 .chart.overview .find>canvas{scale:1.08}
 .chart.overview .caption[data-place=post] .route-tab{width:30px;margin-right:6px}
 .chart.overview .rental-sign{font-size:23px}
-.seen .route-tab{background:var(--blue) var(--sea-ink);color:var(--paper)}
+.chart .caption.seen small{color:#554b44}
+.chart .door:is(:hover,:focus-visible)+.caption small,.chart .caption:hover small{color:var(--blue)}
 .pass-route li+li:after{content:'';position:absolute;top:1.65cqw;left:-1.7cqw;width:1.9cqw;height:1.9cqw;border:solid;border-width:.6cqw .6cqw 0 0;rotate:45deg}
 .pass-route button{font:inherit;letter-spacing:inherit;width:100%;display:block;padding:8.6cqw 0 0;margin-top:-8.6cqw;position:relative;text-wrap:balance}
 .pass-route button span{display:block;font:420 clamp(12px,3.15cqw,16px)/1.16 Work,sans-serif;letter-spacing:-.02em;margin-top:1.6cqw}
@@ -1654,10 +1655,9 @@ main.spread{row-gap:0}
 /* Visitor route and folded map controls */
 .handover .pass-route button{cursor:pointer;min-height:44px}
 .handover .pass-route b{text-decoration:underline;text-underline-offset:.18em}
-.pass-route li.checked:before,.seen .route-tab,.caption.seen:not(:has(.route-tab))>span:before{
+.pass-route li.checked:before{
  clip-path:polygon(0 46%,13% 35%,37% 59%,89% 0,100% 11%,38% 94%)}
 .pass-route li.checked:before{background:#fffaf0;box-shadow:0 0 0 2px var(--blue)}
-.caption.seen:not(:has(.route-tab))>span:before{content:'';display:inline-block;background:var(--blue) var(--sea-ink);width:.8em;height:.8em;margin-right:.16em}
 #app .ocean .lenses{width:max-content;max-width:calc(100% - 12px);gap:1px;padding:2px 4px}
 #app .ocean .lenses .instructions{padding-inline:7px}
 #app .ocean .lenses.learned .instructions,#app .ocean .lenses button[hidden]{display:none}
