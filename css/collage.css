@@ -1068,7 +1068,7 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 .pass-route ol:before{content:'';position:absolute;left:16.66%;right:16.66%;top:2.9cqw;border-top:.38cqw dashed}
 .pass-route li{position:relative;text-align:center;margin:0;padding:0 1cqw;font:600 clamp(13px,4cqw,21px)/1.07 Work,sans-serif;letter-spacing:-.045em;text-wrap:balance}
 .pass-route b{font:inherit;display:block;margin:auto}
-/* Matching ticket numbers on the pass and chart. */
+/* Matching stars on the pass and chart. */
 .pass-route li:before,.route-tab{
  display:grid;place-items:center;flex:none;color:var(--ink);background:var(--red) var(--vermilion);
  clip-path:polygon(47% 0,61% 33%,100% 35%,71% 59%,82% 98%,50% 77%,17% 97%,26% 59%,0 36%,36% 33%);
@@ -1655,9 +1655,7 @@ main.spread{row-gap:0}
 /* Visitor route and folded map controls */
 .handover .pass-route button{cursor:pointer;min-height:44px}
 .handover .pass-route b{text-decoration:underline;text-underline-offset:.18em}
-.pass-route li.checked:before{
- clip-path:polygon(0 46%,13% 35%,37% 59%,89% 0,100% 11%,38% 94%)}
-.pass-route li.checked:before{background:#fffaf0;box-shadow:0 0 0 2px var(--blue)}
+.pass-route li.checked:before{background:radial-gradient(circle,var(--blue) 0 19%,#fff8e9 21%)}
 #app .ocean .lenses{width:max-content;max-width:calc(100% - 12px);gap:1px;padding:2px 4px}
 #app .ocean .lenses .instructions{padding-inline:7px}
 #app .ocean .lenses.learned .instructions,#app .ocean .lenses button[hidden]{display:none}

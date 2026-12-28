@@ -63,21 +63,24 @@
 .stage-tokyo [aria-expanded=false] .turn-label{left:4%;right:auto;font-size:clamp(15px,4cqw,17px)}
 @container (max-width:740px){.stage-tokyo .turntable{margin-top:8%}}
 
-/* An airmail invitation from the stage to the post office. */
-.invite-wrap{padding:1% 1% 4%;perspective:1100px}
+/* A torn invitation, taped along its top edge. */
+.invite-wrap{padding:clamp(20px,3vw,44px) 1% 4%;perspective:1100px}
 .stage-invite{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1em;
- text-align:left;padding:clamp(26px,4vw,60px) 5%;isolation:isolate;rotate:-1.3deg;
- background:repeating-linear-gradient(123deg,var(--red) 0 16px,#fffaf0 16px 27px,var(--blue) 27px 43px,#fffaf0 43px 54px);
- box-shadow:1px 3px 0 #39291b3a,0 8px 18px #3016011c}
-.stage-invite:before{content:'';position:absolute;inset:8px;z-index:-1;background:#b4a094 var(--stone);background-blend-mode:screen;filter:brightness(1.075)}
+ text-align:left;padding:clamp(36px,4vw,60px) 5%;isolation:isolate;rotate:-1.3deg;transform-origin:50% 0;
+ filter:drop-shadow(1px 3px 0 #39291b30) drop-shadow(0 7px 9px #30160118)}
+.stage-invite:before,.stage-invite:after{content:'';position:absolute;pointer-events:none}
+.stage-invite:before{inset:0;z-index:-1;background:#b4a094 var(--stone);background-blend-mode:screen;filter:brightness(1.075);
+ clip-path:polygon(.3% 1%,8% .3%,12% .8%,19% .4%,24% 1%,47% .2%,53% .7%,68% .2%,77% .8%,93% .1%,99.8% .6%,99.5% 21%,100% 44%,99.6% 60%,99.9% 82%,99.6% 99.3%,95% 99%,88% 99.7%,80% 99.1%,73% 99.8%,69% 99%,61% 99.5%,54% 98.9%,48% 100%,42% 99.4%,37% 99.7%,31% 99%,22% 99.8%,16% 98.9%,10% 99.6%,.3% 99%,0 73%,.4% 56%,.1% 33%)}
+.stage-invite:after{top:0;left:50%;width:clamp(94px,16%,159px);height:clamp(25px,3vw,37px);transform:translate(-50%,-46%) rotate(4deg);
+ background:var(--red) var(--vermilion);opacity:.86;
+ clip-path:polygon(0 2%,100% 0,98% 17%,100% 30%,98.3% 45%,99% 52%,97.8% 69%,99.3% 78%,98% 100%,1% 97%,2.3% 86%,.3% 71%,2% 55%,.5% 39%,2% 25%)}
 .stage-invite span{font:400 clamp(33px,4vw,60px)/1.12 Anton,sans-serif;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
-.stage-invite strong{color:var(--blue);font:600 clamp(19px,2.1vw,30px)/1.25 Work,sans-serif;letter-spacing:-.04em;text-decoration:underline;text-underline-offset:.2em}
+.stage-invite strong{color:var(--blue);font:600 clamp(max(19px,1rem),2.1vw,max(30px,1rem))/1.25 Work,sans-serif;letter-spacing:-.04em;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:780px){
- .stage-invite{display:grid;padding:30px 8%}
- .stage-invite:before{inset:6px}
+ .stage-invite{display:grid;padding:36px 8% 30px}
 }
 @media(prefers-reduced-motion:no-preference){
- .stage-invite{transition:transform .28s,box-shadow .28s}
- .stage-invite:is(:focus-visible,:hover){transform:rotate(1deg) rotateX(5deg) translateY(-4px);box-shadow:1px 4px 0 #39291b39,0 16px 20px #3016012a}
- .stage-invite:active{transform:translateY(3px);box-shadow:0 2px 2px #3212}
+ .stage-invite{transition:transform .28s,filter .28s}
+ .stage-invite:is(:focus-visible,:hover){transform:rotate(1deg) rotateX(-5deg);filter:drop-shadow(1px 4px 0 #39291b26) drop-shadow(0 13px 10px #30160124)}
+ .stage-invite:active{transform:rotateX(0deg);filter:drop-shadow(0 2px 2px #3212)}
 }
