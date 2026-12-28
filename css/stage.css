@@ -6,6 +6,7 @@
 .stage-hall{position:absolute;width:52%;right:5%;top:10%;aspect-ratio:1.5;overflow:hidden;transform:rotate(2deg);background:#f9edda;clip-path:polygon(0 1%,12% .5%,22% 1%,25% .6%,54% 1%,56% 0,83% 1%,100% .3%,100% 100%,90% 99.3%,76% 100%,51% 99%,29% 99.6%,23% 99%,0 100%)}
 .stage-hall>img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.13);mix-blend-mode:multiply}
 .stage-guest{position:absolute;left:27%;bottom:-5%;width:28%;aspect-ratio:1;background:url(../assets/stage/audience-guests.png) 50% bottom/300% auto no-repeat;filter:drop-shadow(-2px 0 var(--paper)) drop-shadow(1px -2px var(--paper))}
+.stage-guest{background-image:image-set(url(../assets/stage/audience-guests.avif) type("image/avif"),url(../assets/stage/audience-guests.png) type("image/png"))}
 .stage-guest[data-seat="0"]{background-position:left bottom}
 .stage-guest[data-seat="2"]{background-position:right bottom}
 .stage-programme{width:90%;max-width:1220px;margin:0 auto}

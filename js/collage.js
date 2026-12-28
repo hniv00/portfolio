@@ -1,16 +1,16 @@
 import {stage,bindStage} from './stage.js?v=5'
-import {benchConversation,bindBench,leaveBench} from './bench.js?v=39'
+import {benchConversation,bindBench,leaveBench} from './bench.js?v=40'
 import {islandOrigin} from './backstage.js?v=7'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=26'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=27'
 import {businessCard} from './card.js?v=32'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=39'
+import {titles} from './titles.js?v=1'
 import {paper} from './paper.js?v=2'
-import {tide,weatherLayer,bulletin} from './tide.js?v=14'
-import {passport,bindPass} from './stations.js?v=30'
-import {createWorld} from './explore.js?v=34'
-import {buildingsIn,placesImage} from './islands.js?v=23'
-import {shoeCheck,shoeroom,names} from './feet.js?v=12'
-import {runLanding,runDeck} from './landing.js?v=25'
+import {tide,weatherLayer,bulletin} from './tide.js?v=15'
+import {passport,bindPass} from './stations.js?v=31'
+import {createWorld} from './explore.js?v=35'
+import {buildingsIn,placesImage} from './islands.js?v=24'
+import {shoeCheck,shoeroom,names} from './feet.js?v=13'
+import {runLanding,runDeck} from './landing.js?v=26'
 import {studio,caseStudies as cases} from './content.js?v=34'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
@@ -127,7 +127,20 @@ function go(id){
  if(page==='landing'&&id!=='landing'){location.replace('#'+id);return}
  if(id===page)render();else location.hash=id
 }
-function render(){
+let navigation=0
+async function render(){
+ const request=++navigation
+ const route=location.hash.slice(1)
+ let gallery
+ if(/^case[0-3]$/.test(route)){
+  try{
+   gallery=await import('./exhibition.js?v=40')
+  }catch{
+   if(request!==navigation)return
+   gallery=null
+  }
+  if(request!==navigation)return
+ }
  closeMenu();clearPass?.();clearPass=null
  const fromBench=page==='bench', previous=page
  const landed=arriving;arriving=false
@@ -136,7 +149,16 @@ function render(){
  clearTimeout(timeout)
  releasePage?.();releasePage=null
  clearWeather?.()
- let id=location.hash.slice(1)
+ if(!gallery&&/^case[0-3]$/.test(route)){
+  page=route
+  main.className='offline'
+  main.setAttribute('aria-label','Project unavailable')
+  main.innerHTML='<h1>Project unavailable</h1><p>Check your connection and try again.</p><button class="retry">Try again</button>'
+  main.querySelector('.retry').onclick=()=>location.reload()
+  main.focus()
+  return
+ }
+ let id=route
  if(id==='visitors'||id==='backstage')id='museum'
  if(id==='work')id='museum'
  const isCase=/^case[0-3]$/.test(id)
@@ -148,7 +170,7 @@ function render(){
  const section=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands Festival · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[1]))
  document.title=page==='ferry'?'Veronika Hniličková · Senior Product Designer · Design Islands':section+' · Veronika Hniličková'
  main.setAttribute('aria-label',section)
- const content=isCase?exhibition(+id.at(-1),state.who):views[page]()
+ const content=isCase?gallery.exhibition(+id.at(-1),state.who):views[page]()
  main.innerHTML=content.replace(/assets\/(?:collage|projects)\/[\w.-]+/g,p=>window.festivalFiles?.[p]||p)
  if(['studio','post','info'].includes(page)){
   const aside=document.createElement('div'),detail=document.createElement('div')
@@ -166,7 +188,7 @@ function render(){
  }
  if(page==='talks')releasePage=bindStage(main)
  if(isCase){
-  const releaseGallery=bindGallery(main),stopAudio=bindGuide(main,cases[+id.at(-1)])
+  const releaseGallery=gallery.bindGallery(main),stopAudio=gallery.bindGuide(main,cases[+id.at(-1)])
   releasePage=()=>{releaseGallery();stopAudio()}
  }
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
@@ -197,7 +219,7 @@ function render(){
  if(page!=='map')buildingsIn(main)
  if(page==='bench')movie=bindBench(main,reduce)
  if(page==='museum'){
-  movie=shoeCheck(main,state.who,reduce.matches)
+  movie=shoeCheck(main,state.who,reduce)
   if(/^case[0-3]$/.test(previous)){
    const id=previous.at(-1),ticket=main.querySelector('[data-ticket="'+id+'"]')
    ticket.focus({preventScroll:true})
@@ -210,6 +232,7 @@ function render(){
  clearWeather=weatherLayer(main)
  if(page==='landing'){
   dock()
+  if(reduce.matches){go('map');return}
   placesImage()
   const canvas=$('.arrival-film')
   movie=runLanding(canvas,state.who,()=>{if(canvas.isConnected){arriving=true;go('map')}})
@@ -275,6 +298,11 @@ function resizeWorld(){
 }
 wide.addEventListener('change',resizeWorld)
 panorama.addEventListener('change',resizeWorld)
+reduce.addEventListener('change',()=>{
+ if(!reduce.matches)return
+ if(page==='landing')go('map')
+
+})
 tide()
 addEventListener('hashchange',render)
 render()

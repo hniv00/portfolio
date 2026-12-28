@@ -11,17 +11,30 @@
 {"@context":"https://schema.org","@type":"Person","name":"Veronika Hniličková","jobTitle":"Senior Product Designer","worksFor":{"@type":"Organization","name":"Ciklum"},"sameAs":["https://www.linkedin.com/in/veronika-hnilickova/"]}
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/collage/sun.svg">
-<link rel="stylesheet" href="css/collage.css?v=42">
-<link rel="stylesheet" href="css/stage.css?v=5">
+<link rel="modulepreload" href="js/collage.js?v=59">
+<link rel="preload" href="assets/collage/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/collage.css?v=43">
+<link rel="stylesheet" href="css/stage.css?v=6">
 </head><body>
 
-<img hidden id="ferry-print" alt="" src="assets/collage/ferry.webp">
+<picture hidden><source type="image/avif" data-srcset="assets/collage/ferry.avif"><img hidden id="ferry-print" alt="" data-src="assets/collage/ferry.webp"></picture>
 <img hidden id="jetty-print" alt="" data-src="assets/collage/jetty.webp">
 <img hidden id="telescope" alt="" data-src="assets/collage/telescope.webp">
 <img hidden id="objects" alt="" data-src="assets/collage/objects.webp">
-<img hidden id="footwear" alt="" src="assets/collage/footwear.webp">
-<img hidden id="cast" alt="" src="assets/collage/cast.webp">
+<picture hidden><source type="image/avif" data-srcset="assets/collage/footwear.avif"><img hidden id="footwear" alt="" data-src="assets/collage/footwear.webp"></picture>
+<picture hidden><source type="image/avif" data-srcset="assets/collage/cast.avif"><img hidden id="cast" alt="" data-src="assets/collage/cast.webp"></picture>
 <img hidden id="places" alt="" data-src="assets/collage/places.webp">
+<script>
+ // Start downloading the cover while the module graph loads, only on the ferry.
+ if (!location.hash || location.hash === '#ferry' || location.hash === '#landing') {
+  for (const id of ['ferry-print','cast','footwear']) {
+   const plate = document.getElementById(id)
+   const source = plate.previousElementSibling
+   source.srcset = source.dataset.srcset
+   plate.src = plate.dataset.src
+  }
+ }
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <clipPath id="binocular-glass" clipPathUnits="objectBoundingBox">
@@ -55,4 +68,4 @@
   <a href="mailto:hnilickova.vh@gmail.com">hnilickova.vh@gmail.com</a><br><a href="https://www.linkedin.com/in/veronika-hnilickova/">LinkedIn ↗</a>
  </article>
 </main>
-</div><script type="module" src="js/collage.js?v=58"></script></body></html>
+</div><script type="module" src="js/collage.js?v=59"></script></body></html>

@@ -1,9 +1,9 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=30'
-import {geography,buildingsIn} from './islands.js?v=23'
-import {drawObject,printIcons,objects} from './print.js?v=13'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=31'
+import {geography,buildingsIn} from './islands.js?v=24'
+import {drawObject,printIcons,objects} from './print.js?v=14'
 import {camera} from './camera.js?v=12'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=25'
+import {drawPassenger,crewReady} from './landing.js?v=26'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide,panorama=false){
@@ -103,9 +103,9 @@ function worldHTML({state,venues}){
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
   const sign=q.id==='lighthouse'?'<span class="beacon-light" aria-hidden="true"></span>':q.action==='bike'?'<span class="rental-sign" aria-hidden="true"></span>':''
-  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
+  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+(state.stamps[q.id]?', stamp collected':'')+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
  }).join('')
- return '<div class="ocean" role="group" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
+ return '<h1 class="visually-hidden">Island map</h1><div class="ocean" role="group" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
  geography(coasts,offsets,bounds,wide,panorama)+doorsHTML+objects+
  '<div class="destination-mark" hidden></div><canvas class="rider" width="300" height="390"></canvas></div>'+
  '<div class="lenses" role="group" aria-label="Map controls"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><button class="overview-control" aria-label="Show all islands">All islands</button><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
@@ -287,7 +287,10 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   bubble.innerHTML='<button aria-label="Dismiss">×</button>'
   if(q.motif){
    tellStory(bubble,q,flavour=>{if(!reduce.matches&&anchorIcon===icon)greet(icon,q,flavour)})
-   station(bubble,q,state,save,()=>icon.classList.add('collected'))
+   station(bubble,q,state,save,()=>{
+    icon.classList.add('collected')
+    icon.setAttribute('aria-label',q.name+', stamp collected')
+   })
   }else{
    const status=document.createElement('p')
    status.textContent=text
@@ -295,6 +298,11 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   }
   bubble.setAttribute('role',q.motif?'dialog':'status')
   bubble.setAttribute('aria-label',q.name)
+  const article=bubble.querySelector('.island-story')
+  if(article){
+   article.tabIndex=0
+   article.setAttribute('aria-label',q.lines[0])
+  }
   bubble.hidden=false
   bubble.scrollTop=0
   anchorIcon=icon

@@ -1,5 +1,5 @@
-import {loadPlate} from './print.js?v=13'
-import {cast,wardrobe} from './feet.js?v=12'
+import {loadPlate} from './print.js?v=14'
+import {cast,wardrobe} from './feet.js?v=13'
 import {stock,redInk,mountains} from './paper.js?v=2'
 import {sky} from './sky.js?v=14'
 
@@ -38,7 +38,7 @@ function seaMarks(c,f,x,y,w,h){
  c.restore()
 }
 
-const crew=()=>document.getElementById('cast')
+const crew=()=>loadPlate('cast')
 export const crewReady=()=>Promise.all([crew().decode(),wardrobe().decode()])
 const paper='#f8eddb',black='#161619',red='#ff3816',blue='#092fbd'
 const clamp=x=>Math.min(1,Math.max(0,x))
@@ -215,7 +215,7 @@ export function runLanding(canvas,n,onEnd){
   c.fillStyle=paper;c.font='bold 22px Work, sans-serif'
   c.fillText(f<36?'Mind the gap.':['Could have flown.','Perfectly intentional.','Antlers accounted for.'][n],left+span*.045,812)
  }
- let timer,stopped=false,frame=0,paused=false,ready=false
+ let timer,stopped=false,frame=0,paused=false,ready=false,nextFrame=0
  function resize(){
   const span=Math.max(600,860*canvas.clientWidth/Math.max(1,canvas.clientHeight))
   const scale=Math.min(2,3300/span)
@@ -228,10 +228,13 @@ export function runLanding(canvas,n,onEnd){
   if(stopped||document.hidden||!ready)return
   if(paused){if(frame===0)expose(0);return}
   if(frame>52){onEnd();return}
+  const now=performance.now()
   expose(frame++)
-  timer=setTimeout(advance,1000/12)
+  // Keep the 12 printed poses per second without accumulating painting time.
+  nextFrame=Math.max(now,nextFrame)+1000/12
+  timer=setTimeout(advance,Math.max(0,nextFrame-performance.now()))
  }
- function resume(){clearTimeout(timer);advance()}
+ function resume(){clearTimeout(timer);nextFrame=0;advance()}
  document.addEventListener('visibilitychange',resume)
  Promise.all([crewReady(),vessel.decode(),pier.decode()]).then(()=>{
   ready=true
@@ -314,10 +317,12 @@ export function runDeck(canvas,reduce){
  const vessel=loadPlate('ferry-print')
  let base,stature,water,ship,centres,phase
  function size(){
-  if(!ready||stopped)return
-  w=root.clientWidth;h=root.clientHeight
+  if(!ready||stopped||!root.clientWidth||!root.clientHeight)return
+  const stacked=getComputedStyle(canvas).position==='relative'
+  w=canvas.clientWidth;h=canvas.clientHeight
   wide=matchMedia('(min-width:820px) and (min-aspect-ratio:1/1)').matches
-  scale=Math.min(2.5,Math.max(1.55,window.devicePixelRatio||1))
+  // Bound the two full-size backing stores on Retina and ultrawide displays.
+  scale=Math.min(2.5,Math.max(1.55,window.devicePixelRatio||1),Math.sqrt(4200000/(w*h)))
   canvas.width=scene.width=Math.round(w*scale)
   canvas.height=scene.height=Math.round(h*scale)
   s.scale(scale,scale)
@@ -326,15 +331,15 @@ export function runDeck(canvas,reduce){
   const r=wide?Math.min(w*.214,h*.375):Math.min(w*.355,h*.159)
   phase=sky.phase
   const intro=root.querySelector('.bill p')
-  const rise=wide?h*.273:Math.max(water-r*.61,intro.offsetTop+intro.offsetHeight+r+9)
+  const rise=stacked?water-r*.63:wide?h*.273:Math.max(water-r*.61,intro.offsetTop+intro.offsetHeight+r+9)
   discPrint(s,w*(wide?.818:.886),phase==='dusk'?Math.max(rise,water-r*.17):rise,phase==='night'?r*.5:r)
   mountains(s,w+1,water,wide?Math.min(w*.411,h*.72):w*.65)
   s.clearRect(0,water,w+1,h)
   // The cutouts share their centres with their clickable captions.
   const row=targets[0].parentElement
-  centres=targets.map(b=>row.offsetLeft+b.offsetLeft+b.offsetWidth/2)
+  centres=targets.map((b,i)=>stacked?w*(.225+i*.275):row.offsetLeft+b.offsetLeft+b.offsetWidth/2)
   // Keep the stripe clear of the captions when the ship rolls.
-  const room=row.offsetTop+targets[0].querySelector('span').offsetTop-22
+  const room=stacked?h-18:row.offsetTop+targets[0].querySelector('span').offsetTop-22
   const unit=wide
    ? Math.min(w*.765/728, (room-h*.324)/414)
    : Math.min(w/454,(room-h*.419)/401)
@@ -404,18 +409,18 @@ export function runDeck(canvas,reduce){
   b.onpointerenter=b.onfocus=()=>{focus=i}
   b.onpointerleave=b.onblur=()=>{focus=-1}
  })
- function loop(){
+ function loop(initial=false){
   clearTimeout(timer)
   if(!ready||stopped||document.hidden)return
   for(let i=0;i<3;i++)emphasis[i]=clamp(emphasis[i]+(i===focus?.34:-.25))
-  paint()
+  if(initial!==true)paint()
   if(!reduce.matches){f++;timer=setTimeout(loop,100)}
  }
  const light=new MutationObserver(()=>{if(ready&&reduce.matches)size()})
  light.observe(document.documentElement,{attributes:true,attributeFilter:['data-phase','data-weather']})
  const observer=new ResizeObserver(size)
- observer.observe(root)
+ observer.observe(canvas)
  document.addEventListener('visibilitychange',loop);reduce.addEventListener('change',loop)
- Promise.all([crewReady(),vessel.decode()]).then(()=>{if(!stopped){ready=true;size();loop()}})
+ Promise.all([crewReady(),vessel.decode()]).then(()=>{if(!stopped){ready=true;size();loop(true)}})
  return {stop(){stopped=true;clearTimeout(timer);observer.disconnect();light.disconnect();document.removeEventListener('visibilitychange',loop);reduce.removeEventListener('change',loop)}}
 }

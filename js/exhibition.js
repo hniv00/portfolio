@@ -3,7 +3,7 @@ export {bindGuide}
 import {caseStudies} from './content.js?v=34'
 import {caseDetails} from './cases.js?v=25'
 
-export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
+import {titles} from './titles.js?v=1'
 const number=n=>String(n+1).padStart(2,'0')
 const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
 const caption=s=>s.replaceAll('"','&quot;')

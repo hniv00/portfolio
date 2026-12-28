@@ -1,5 +1,5 @@
 import {torn} from './paper.js?v=2'
-import {loadPlate} from './print.js?v=13'
+import {loadPlate} from './print.js?v=14'
 // High-resolution plate coordinates. Each crop is drawn at source resolution.
 const plates={
  museum:[22,0,1498,425],studio:[58,438,687,286],talks:[786,435,688,289],

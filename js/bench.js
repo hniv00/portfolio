@@ -110,7 +110,7 @@ export function benchConversation(){
         <h1>Philosophical Bench</h1>
         <p>Have a seat. Veronika brought a thermos of tea to share.</p>
       </div>
-      <img class="bench-ferry" src="${document.getElementById('ferry-print').src}" alt="">
+      <img class="bench-ferry" src="${document.getElementById('ferry-print').currentSrc||document.getElementById('ferry-print').dataset.src}" alt="">
       <canvas width="1590" height="1230" aria-hidden="true"></canvas>
       <button type="button" disabled><span>Pour some tea</span></button>
     </div>

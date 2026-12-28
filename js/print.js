@@ -8,7 +8,11 @@ const trims={
 }
 export function loadPlate(id){
  const img=document.getElementById(id)
- if(!img.hasAttribute('src'))img.src=img.dataset.src
+ if(!img.hasAttribute('src')){
+  const source=img.closest('picture')?.querySelector('source[data-srcset]')
+  if(source)source.srcset=source.dataset.srcset
+  img.src=img.dataset.src
+ }
  return img
 }
 export const objects=()=>loadPlate('objects')

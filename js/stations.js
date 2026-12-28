@@ -1,4 +1,4 @@
-import {objects,drawObject} from './print.js?v=13'
+import {objects,drawObject} from './print.js?v=14'
 import {site,curiosities} from './content.js?v=34'
 import {mountains,stock,redInk,blueInk} from './paper.js?v=2'
 import {stampSVG} from './imprint.js?v=14'
@@ -114,7 +114,8 @@ function lookout(){
   ctx.fillRect(x,y,6+i*7%25,1.3)
  }
  const ferry=document.createElement('img')
- ferry.src=document.getElementById('ferry-print').src
+ const plate=document.getElementById('ferry-print')
+ ferry.src=plate.currentSrc||plate.dataset.src
  ferry.alt=''
  const glass=document.createElement('div')
  glass.append(scene,ferry)
@@ -126,7 +127,7 @@ function lookout(){
 export function tellStory(root,q,onVend){
  const story=document.createElement('article')
  story.className='island-story'
- const title=document.createElement('h3')
+ const title=document.createElement(root.classList.contains('bubble')?'h2':'h3')
  title.textContent=q.lines[0]
  // Keep the map heading beside Dismiss while the story and stamp scroll together.
  if(root.classList.contains('bubble'))root.append(title)
@@ -193,6 +194,15 @@ export function bindPass(root,state,save){
  const book=root.querySelector('.keepsakes')
  const note=document.createElement('div')
  note.className='print-note'
+ note.id='stamp-story'
+ note.tabIndex=-1
+ note.setAttribute('role','region')
+ note.onkeydown=e=>{
+  if(e.key!=='Escape')return
+  const opener=book.querySelector('[aria-controls="stamp-story"]')
+  opener?.focus()
+  opener?.click()
+ }
  book.addEventListener('click',e=>{
   const mail=e.target.closest('.mail')
   if(mail){
@@ -209,8 +219,11 @@ export function bindPass(root,state,save){
   const q=stations.find(s=>s.id===button.dataset.print)
   const was=button.getAttribute('aria-expanded')==='true'
   book.querySelectorAll('[data-print]').forEach(el=>el.setAttribute('aria-expanded',String(!was&&el===button)))
+  book.querySelector('[aria-controls="stamp-story"]')?.removeAttribute('aria-controls')
   note.remove()
   if(was)return
+  button.setAttribute('aria-controls',note.id)
+  note.setAttribute('aria-label',q.lines[0])
   note.replaceChildren()
   tellStory(note,q)
   if(!state.stamps[q.id])station(note,q,state,save,()=>{
@@ -228,6 +241,7 @@ export function bindPass(root,state,save){
   let end=button
   while(end.nextElementSibling&&end.nextElementSibling.offsetTop===button.offsetTop)end=end.nextElementSibling
   end.after(note)
+  if(button.matches(':focus-visible'))note.focus({preventScroll:true})
   note.scrollIntoView({block:'nearest'})
  })
 }

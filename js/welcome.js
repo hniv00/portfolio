@@ -1,3 +1,4 @@
+import {loadPlate} from './print.js?v=14'
 // The same pass is handed over at the pier and tucked away in Menu.
 export function passPrint(name,who,venues,interactive=false,visited=[]){
  const notes=['Hiring for my team.','Curious about the process.','Looking for a designer.']
@@ -17,13 +18,13 @@ export function passPrint(name,who,venues,interactive=false,visited=[]){
      const [place,topic]=venues[id]
      const label=routes[who].includes('talks')?topic.replace(/ (\S+)$/,'<br>$1'):topic
      return `<li class="${visited.includes(id)?'checked':''}"><button ${interactive?'data-go':'data-stop'}="${id}">
-        <b>${label}</b>${interactive?'<span>'+place+' ↗</span>':''}</button></li>`
+        <b>${label}</b>${visited.includes(id)?'<i class="visually-hidden"> (visited)</i>':''}${interactive?'<span>'+place+' ↗</span>':''}</button></li>`
     }).join('')}</ol>
    </div>
   </div>`
 }
 export function portrait(who){
- const canvas=document.querySelector('.idphoto canvas'),image=document.querySelector('#cast')
+ const canvas=document.querySelector('.idphoto canvas'),image=loadPlate('cast')
  const bounds=[[457,34,217],[974,44,236],[1486,0,263]][who]
  image.decode().then(()=>{
   if(!canvas?.isConnected)return
@@ -88,7 +89,7 @@ export function markStops(main,who,animate){
 export function issuePass(name,who,reduced,venues,reveal,visit,visited){
  const card=document.createElement('div')
  card.className='handover'
- card.setAttribute('role','group');card.setAttribute('aria-label','Suggested stops')
+ card.setAttribute('role','region');card.setAttribute('aria-label','Suggested stops')
  card.innerHTML=passPrint(name,who,venues,false,visited)
  document.body.append(card)
  portrait(who)

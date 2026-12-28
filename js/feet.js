@@ -1,3 +1,4 @@
+import {loadPlate} from './print.js?v=14'
 // Shared registration points on the cast contact sheet. Ankle positions and
 // trouser hems differ for each walker. Keep the original printed feet intact.
 export const cast=[
@@ -5,14 +6,14 @@ export const cast=[
  {x:884,w:410,split:1081,hem:478,ankles:[922,1195],shoeWidth:117,depth:34,name:'Tanuki',feet:'Paws'},
  {x:1423,w:408,split:1607,hem:516,ankles:[1465,1750],shoeWidth:129,depth:55,name:'Sika deer',feet:'Cloven hooves'}
 ]
-export const wardrobe=()=>document.getElementById('footwear')
+export const wardrobe=()=>loadPlate('footwear')
 // Unworn profiles from the same print, anchored at the heel and sole.
 const profiles=[[103,855,359,138],[586,844,361,150],[1125,790,316,208]]
 function shoe(c,n,left,floor,width){
  const crop=profiles[n],height=width*crop[3]/crop[2]
  c.drawImage(wardrobe(),...crop,left,floor-height,width,height)
 }
-const photo=()=>document.getElementById('cast')
+const photo=()=>loadPlate('cast')
 export const names=cast.map(a=>a.name)
 export function shoeroom(who,tickets){
  const a=cast[who]
@@ -64,10 +65,11 @@ export function shoeCheck(main,who,reduce){
    [.05,0,.02,3],[.13,0,.03,14],[.04,0,.05,23],[.015,1,.04,13],[0,1,.01,0],
    [.1,1,-.03,-12],[.04,1,-.05,-22],[.015,2,-.04,-14],[.06,2,.02,-4],[0,2,0,0]
   ]
-  phase=reduce?beats.length-1:0
+  phase=reduce.matches?beats.length-1:0
   boots.dataset.count='0'
   function advance(){
    if(stopped)return
+   if(reduce.matches)phase=beats.length-1
    const beat=beats[phase]
    frame(...beat)
    walker.style.translate=(Math.min(phase-3,0)*5)+'% 0'
@@ -84,12 +86,12 @@ export function shoeCheck(main,who,reduce){
  })
  return {
   enter(){
-   if(reduce)return
+   if(reduce.matches)return
    clearTimeout(timer)
    main.classList.add('entering')
    let i=0
    function walk(){
-    if(stopped||!photo().naturalWidth)return
+    if(stopped||reduce.matches||!photo().naturalWidth)return
     frame([0,.17,.34,.23,.09,.02][i],2,.035)
     if(++i<6)timer=setTimeout(walk,83)
    }

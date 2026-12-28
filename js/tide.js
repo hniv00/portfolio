@@ -1,5 +1,5 @@
 import {sky,startSky,precipitation} from './sky.js?v=14'
-import {stock} from './paper.js'
+import {stock} from './paper.js?v=2'
 
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let repaint=()=>{}
