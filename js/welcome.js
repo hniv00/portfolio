@@ -46,12 +46,14 @@ export function quickMenu(onChange){
  trigger.onclick=()=>show(links.hidden)
  document.addEventListener('keydown',e=>{
   if(links.hidden)return
-  if(e.key==='Escape'){show(false);trigger.focus()}
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-   const list=[...links.querySelectorAll('button')]
+  if(e.key==='Escape'){e.stopPropagation();show(false);trigger.focus()}
+  if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+   const list=[...links.querySelectorAll('a')]
    e.preventDefault()
    const i=list.indexOf(document.activeElement)
-   list[e.key==='ArrowDown'?(i+1)%list.length:i<=0?list.length-1:i-1].focus()
+   const last=list.length-1
+   const next={Home:0,End:last,ArrowDown:(i+1)%list.length,ArrowUp:i<=0?last:i-1}
+   list[next[e.key]].focus()
   }
  })
  document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))show(false)})

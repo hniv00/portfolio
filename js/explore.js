@@ -105,12 +105,12 @@ function worldHTML({state,venues}){
   const sign=q.id==='lighthouse'?'<span class="beacon-light" aria-hidden="true"></span>':q.action==='bike'?'<span class="rental-sign" aria-hidden="true"></span>':''
   return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
  }).join('')
- return '<div class="ocean" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
+ return '<div class="ocean" role="group" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
  geography(coasts,offsets,bounds,wide,panorama)+doorsHTML+objects+
  '<div class="destination-mark" hidden></div><canvas class="rider" width="300" height="390"></canvas></div>'+
  '<div class="lenses" role="group" aria-label="Map controls"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><button class="overview-control" aria-label="Show all islands">All islands</button><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
  '<button class="locate" aria-label="Find your character" title="Find your character"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="7"/><path d="M12 1V5 M12 19V23 M1 12H5 M19 12H23"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button></div>'+
- '<div class="bubble" role="status" hidden></div></div>'
+ '<div class="bubble" tabindex="-1" hidden></div></div>'
 }
 function drawRider(ctx,who,mode,facing,step,progress){
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,300,390)
@@ -293,6 +293,8 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
    status.textContent=text
    bubble.append(status)
   }
+  bubble.setAttribute('role',q.motif?'dialog':'status')
+  bubble.setAttribute('aria-label',q.name)
   bubble.hidden=false
   bubble.scrollTop=0
   anchorIcon=icon
@@ -300,7 +302,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   alignBubble()
   bubble.querySelector('[aria-label=Dismiss]').onclick=dismiss
   if(!q.motif)noticeTimer=setTimeout(hide,6500)
-  if(icon.matches(':focus-visible'))(bubble.querySelector('.vend,.stamp-desk button')||bubble.querySelector('button')).focus({preventScroll:true})
+  if(q.motif&&icon.matches(':focus-visible'))bubble.focus({preventScroll:true})
  }
  // Make room for the story on the closer side, keeping the stop in view.
  function makeRoom(){
@@ -435,8 +437,16 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  fitStory.observe(bubble)
  listen('resize',alignBubble)
  listen('keydown',e=>{
+  if(!document.querySelector('#shortcuts').hidden||document.querySelector('.handover'))return
   if(e.key==='Escape'&&!bubble.hidden){dismiss();return}
-  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.bubble,header,.bench-note')||!document.querySelector('#shortcuts').hidden)return
+  if(e.key==='Tab'&&bubble.contains(e.target)){
+   const last=[...bubble.querySelectorAll('button:enabled,a[href]')].filter(el=>el.getClientRects().length).at(-1)
+   if(e.shiftKey?e.target===bubble||e.target===bubble.firstElementChild:e.target===last){
+    e.preventDefault();dismiss()
+   }
+   return
+  }
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.bubble,header,.bench-note'))return
   const k=e.key.toLowerCase()
   if(k==='+'||k==='-'||k==='='){hide();cam.zoom(k==='-'?-1:1);return}
   if(Object.hasOwn(control,k)){

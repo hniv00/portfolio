@@ -84,6 +84,8 @@ export function exhibition(i,who){
     <h2 id="label-title">${titles[i]}</h2>
     <p id="label-caption">${d.headline}</p>
     <dl>${fields.map(([l,t])=>'<div><dt>'+l+'</dt><dd>'+t+'</dd></div>').join('')}</dl>
+    <button class="copy-project"><span role="status">Copy project link</span></button>
+    <input class="project-url" hidden readonly aria-label="Project link">
    </div>
   </dialog>
   <div class="on-view">
@@ -132,7 +134,25 @@ export function bindGallery(main){
  const events=new AbortController()
  for(const name of ['scroll','resize'])window.addEventListener(name,markSection,{passive:true,signal:events.signal})
  markSection()
+ const copy=details.querySelector('.copy-project'),urlField=details.querySelector('.project-url')
+ copy.onclick=async()=>{
+  const project=new URL(location.href)
+  project.search=''
+  const url=project.href
+  try{
+   await navigator.clipboard.writeText(url)
+   copy.firstElementChild.textContent='Link copied'
+  }catch{
+   if(!details.open)return
+   urlField.value=url
+   urlField.hidden=false
+   urlField.focus()
+   urlField.select()
+  }
+ }
  main.querySelector('.show-details').onclick=()=>{
+  copy.firstElementChild.textContent='Copy project link'
+  urlField.hidden=true
   details.showModal()
   details.scrollTop=0
  }

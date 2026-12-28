@@ -1006,13 +1006,13 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 #app #bar #shortcuts[hidden]{display:none}
 #app #bar #shortcuts{position:absolute;top:calc(100% - 3px);right:4.5%;width:min(91%,390px);max-width:100%;margin:0;max-height:calc(100dvh - var(--bar) - 16px);overflow:auto;overscroll-behavior:contain;display:grid;gap:0;align-items:stretch;justify-content:stretch;grid-template-columns:100%;background:#fffaef;color:var(--ink);padding:6px 18px 10px;box-shadow:4px 5px var(--ink);border:1.5px solid var(--ink);animation:unfold .19s steps(4) both;transform-origin:top right}
 @keyframes unfold{from{transform:translateY(-8px) rotate(2deg);opacity:.2}to{transform:none;opacity:1}}
-#app #bar #shortcuts button{display:flex;justify-content:space-between;align-items:center;color:inherit;width:100%;min-height:clamp(46px,6.6vh,60px);font-size:var(--fs-m);text-align:left;text-decoration:none;letter-spacing:-.035em;line-height:1.1;font-weight:650;gap:6px}
-#app #shortcuts button+button{border-top:1px solid #29201c40}
-#app #shortcuts button span{font-size:var(--fs-s);letter-spacing:-.02em;font-weight:400}
-#app #bar #shortcuts button:is(:hover,:focus-visible,[aria-current=page]){color:var(--blue)}
+#app #bar #shortcuts a{display:flex;justify-content:space-between;align-items:center;color:inherit;width:100%;min-height:clamp(46px,6.6vh,60px);font-size:var(--fs-m);text-align:left;text-decoration:none;letter-spacing:-.035em;line-height:1.1;font-weight:650;gap:6px}
+#app #shortcuts a+a{border-top:1px solid #29201c40}
+#app #shortcuts a span{font-size:var(--fs-s);letter-spacing:-.02em;font-weight:400}
+#app #bar #shortcuts a:is(:hover,:focus-visible,[aria-current=page]){color:var(--blue)}
 #app #bar #shortcuts [data-go=map]{border-top:2px solid var(--ink)}
-#app #bar #shortcuts button:is([data-go=map],[data-go=pass]):after{content:'↗';font-weight:400;font-size:.88em}
-#app #bar #shortcuts button[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px}
+#app #bar #shortcuts a:is([data-go=map],[data-go=pass]):after{content:'↗';font-weight:400;font-size:.88em}
+#app #bar #shortcuts a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px}
 @media(min-width:820px){
  :root{--bar:76px}
  #app #bar{padding:0 4%}
@@ -1688,4 +1688,22 @@ main.spread{row-gap:0}
  .mail:hover:not([aria-expanded=true]) .mail-flap{transform:perspective(700px) rotateX(-20deg)}
  #reply:not([hidden]){animation:unfold-mail .55s .32s backwards}
  @keyframes unfold-mail{from{transform:translateY(25px);clip-path:inset(0 0 100%)}to{transform:none;clip-path:inset(0)}}
+}
+
+#app:has(.plain-intro) #bar{display:none}
+#app .plain-intro{max-width:38rem;margin:10vh auto;padding:24px;font:400 1.15rem/1.5 Work,sans-serif;overflow-wrap:anywhere}
+#app .plain-intro h1{font:400 clamp(40px,8vw,72px)/1.1 Anton,sans-serif}
+.plain-intro a{display:inline-block;padding-block:10px}
+@media(scripting:enabled){
+ #app .plain-intro{animation:wait-for-app 0s .6s backwards}
+ @keyframes wait-for-app{from{visibility:hidden}}
+}
+.plain-intro a,.wall-card .copy-project{color:var(--blue);text-decoration:underline}
+.wall-card .copy-project{margin-top:12px;font-size:var(--fs-base)}
+.wall-card .project-url:not([hidden]){display:block;width:100%;padding:8px;font:inherit}
+#app #bar #shortcuts a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#app #bar #shortcuts a{scroll-margin-block:6px}
+#app .map .bubble:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){
+ #app #bar #shortcuts{animation:none}
 }

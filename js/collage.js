@@ -1,13 +1,13 @@
 import {stage,bindStage} from './stage.js?v=5'
 import {benchConversation,bindBench,leaveBench} from './bench.js?v=39'
 import {islandOrigin} from './backstage.js?v=7'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=25'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=26'
 import {businessCard} from './card.js?v=32'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=38'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=39'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
 import {passport,bindPass} from './stations.js?v=30'
-import {createWorld} from './explore.js?v=33'
+import {createWorld} from './explore.js?v=34'
 import {buildingsIn,placesImage} from './islands.js?v=23'
 import {shoeCheck,shoeroom,names} from './feet.js?v=12'
 import {runLanding,runDeck} from './landing.js?v=25'
@@ -144,7 +144,10 @@ function render(){
  const stop=isCase?'museum':page
  if(Object.hasOwn(venues,stop)){state.spot=stop;state.location=world.doors[stop];state.wasWide=wide.matches;state.wasPanorama=panorama.matches;collect(state.visited,stop)}
  if(isCase)collect(state.torn,Number(id.at(-1)))
- main.className=page;document.title=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands Festival · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[0]))+' · Veronika Hniličková'
+ main.className=page
+ const section=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands Festival · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[1]))
+ document.title=page==='ferry'?'Veronika Hniličková · Senior Product Designer · Design Islands':section+' · Veronika Hniličková'
+ main.setAttribute('aria-label',section)
  const content=isCase?exhibition(+id.at(-1),state.who):views[page]()
  main.innerHTML=content.replace(/assets\/(?:collage|projects)\/[\w.-]+/g,p=>window.festivalFiles?.[p]||p)
  if(['studio','post','info'].includes(page)){
@@ -167,7 +170,8 @@ function render(){
   releasePage=()=>{releaseGallery();stopAudio()}
  }
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
- main.focus({preventScroll:true});window.scrollTo(0,0)
+ if(previous||location.hash)main.focus({preventScroll:true})
+ window.scrollTo(0,0)
  if(page==='map'){
   movie=world.startWorld({main,state,save,go,reduce,findOnMap})
   findOnMap=null
@@ -178,7 +182,10 @@ function render(){
  }
  if(page==='pass'){
   portrait(state.who);bindPass(main,state,save)
-  if(locatePrint==='letter')main.querySelector('.stamp-letter')?.scrollIntoView({block:'center'})
+  if(locatePrint==='letter'){
+   main.querySelector('.mail')?.focus({preventScroll:true})
+   main.querySelector('.stamp-letter')?.scrollIntoView({block:'center'})
+  }
   const item=locatePrint&&main.querySelector('[data-print="'+locatePrint+'"]')
   locatePrint=null
   if(item){
@@ -211,6 +218,12 @@ function render(){
  if(!reduce.matches&&page!=='map'&&page!=='pass')main.animate([{opacity:.68,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:215,easing:'steps(5,end)'})
 }
 document.addEventListener('click',e=>{
+ const link=e.target.closest('#shortcuts a')
+ if(link){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+  e.preventDefault()
+  return go(link.dataset.go)
+ }
  const b=e.target.closest('button');if(!b)return
  if(b.id==='pauseMovie'){b.textContent=movie.pause()?'Play':'Pause';return}
 
