@@ -1,16 +1,16 @@
-import {stage,bindStage} from './stage.js?v=5'
-import {benchConversation,bindBench,leaveBench} from './bench.js?v=40'
+import {stage,bindStage} from './stage.js?v=6'
+import {benchConversation,bindBench,leaveBench} from './bench.js?v=41'
 import {islandOrigin} from './backstage.js?v=7'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=28'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=29'
 import {businessCard} from './card.js?v=32'
 import {titles} from './titles.js?v=1'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=15'
 import {passport,bindPass} from './stations.js?v=31'
-import {createWorld} from './explore.js?v=35'
+import {createWorld} from './explore.js?v=36'
 import {buildingsIn,placesImage} from './islands.js?v=24'
-import {shoeCheck,shoeroom,names} from './feet.js?v=13'
-import {runLanding,runDeck} from './landing.js?v=26'
+import {shoeCheck,shoeroom,names} from './feet.js?v=14'
+import {runLanding,runDeck} from './landing.js?v=27'
 import {studio,caseStudies as cases} from './content.js?v=34'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
@@ -43,7 +43,7 @@ let state={stamps:{},who:1,visited:[],torn:[],spot:'museum',finds:{},bike:false,
 try{Object.assign(state,JSON.parse(localStorage.getItem(store)))}catch{}
 const save=()=>{try{localStorage.setItem(store,JSON.stringify(state))}catch{}}
 const collect=(arr,k)=>{if(!arr.includes(k))arr.push(k);save()}
-let ticketPosition,findOnMap,locatePrint,movie,page,timeout,skipClick=false,clearWeather,releasePage
+let ticketPosition,findOnMap,locatePrint,movie,page,timeout,clearWeather,releasePage
 const button=(id,label,c='action')=>'<button class="'+c+'" data-go="'+id+'">'+label+'</button>'
 const label=t=>'<small>'+t+'</small>'
 const title=(t,sub)=>'<h1>'+t+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')
@@ -134,7 +134,7 @@ async function render(){
  let gallery
  if(/^case[0-3]$/.test(route)){
   try{
-   gallery=await import('./exhibition.js?v=40')
+   gallery=await import('./exhibition.js?v=41')
   }catch{
    if(request!==navigation)return
    gallery=null
@@ -187,7 +187,19 @@ async function render(){
   main.insertAdjacentHTML('beforeend',button('map','← Back to map','map-return'))
  }
  if(page==='talks')releasePage=bindStage(main)
+ if(page==='post'&&!reduce.matches){
+  const exchange=main.querySelector('.exchange')
+  const delivery=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return
+   delivery.disconnect()
+   exchange.classList.add('delivered')
+  },{rootMargin:'0px 0px -48px'})
+  exchange.classList.add('awaiting')
+  delivery.observe(exchange)
+  releasePage=()=>delivery.disconnect()
+ }
  if(isCase){
+  if(previous==='museum')main.classList.add('from-ticket')
   const releaseGallery=gallery.bindGallery(main),stopAudio=gallery.bindGuide(main,cases[+id.at(-1)])
   releasePage=()=>{releaseGallery();stopAudio()}
  }
@@ -199,7 +211,7 @@ async function render(){
   findOnMap=null
   if(fromBench)leaveBench(main)
   const reveal=()=>markStops(main,state.who,landed&&!reduce.matches)
-  if(landed)clearPass=issuePass(names[state.who],state.who,reduce.matches,venues,reveal,id=>movie.visit(id),state.visited)
+  if(landed)clearPass=issuePass(names[state.who],state.who,reduce,venues,reveal,id=>movie.visit(id),state.visited)
   else reveal()
  }
  if(page==='pass'){
@@ -219,13 +231,16 @@ async function render(){
  if(page!=='map')buildingsIn(main)
  if(page==='bench')movie=bindBench(main,reduce)
  if(page==='museum'){
-  movie=shoeCheck(main,state.who,reduce)
-  if(/^case[0-3]$/.test(previous)){
+  const returning=/^case[0-3]$/.test(previous)
+  movie=shoeCheck(main,state.who,reduce,returning)
+  if(returning){
+   main.classList.add('returning')
    const id=previous.at(-1),ticket=main.querySelector('[data-ticket="'+id+'"]')
    ticket.focus({preventScroll:true})
    if(ticketPosition?.id===id && ticketPosition.width===innerWidth)
     window.scrollBy({top:ticket.getBoundingClientRect().top-ticketPosition.top,behavior:'instant'})
    else ticket.scrollIntoView({block:'center',behavior:'instant'})
+   ticket.classList.add('returned')
   }
  }
  if(page==='ferry')movie=runDeck($('.viewfinder'),reduce)
@@ -238,7 +253,6 @@ async function render(){
   movie=runLanding(canvas,state.who,()=>{if(canvas.isConnected){arriving=true;go('map')}})
   return
  }
- if(!reduce.matches&&page!=='map'&&page!=='pass')main.animate([{opacity:.68,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:215,easing:'steps(5,end)'})
 }
 document.addEventListener('click',e=>{
  const link=e.target.closest('#shortcuts a')
@@ -252,12 +266,14 @@ document.addEventListener('click',e=>{
 
  if(b.dataset.seek){findOnMap=b.dataset.seek;return go('map')}
  if(b.dataset.ticket){
- ticketPosition={id:b.dataset.ticket,top:b.getBoundingClientRect().top,width:innerWidth}
- if(skipClick){skipClick=false;return}
- clearTimeout(timeout);const i=+b.dataset.ticket
- if(reduce.matches)return go('case'+i)
- movie.enter()
- b.classList.add('rip');timeout=setTimeout(()=>go('case'+i),585);return
+  if(main.classList.contains('entering'))return
+  ticketPosition={id:b.dataset.ticket,top:b.getBoundingClientRect().top,width:innerWidth}
+  clearTimeout(timeout);const i=+b.dataset.ticket
+  if(reduce.matches)return go('case'+i)
+  movie.enter()
+  const stub=b.querySelector('b')
+  stub.style.setProperty('--pull',getComputedStyle(stub).transform)
+  b.classList.add('rip');timeout=setTimeout(()=>go('case'+i),585);return
  }
  if(b.dataset.locate)locatePrint=b.dataset.locate
  const id=b.dataset.go
@@ -276,19 +292,17 @@ document.addEventListener('click',e=>{
 main.addEventListener('pointerdown', e=>{
  const stub=e.target.closest('.ticket:not(.used) b')
  if(!stub||reduce.matches||!e.isPrimary||e.button!==0)return
- const ticket=stub.parentNode,origin=e.clientX
+ const ticket=stub.parentNode,origin=e.clientX,height=stub.offsetHeight
  let dx=0
  stub.setPointerCapture(e.pointerId)
  stub.onpointermove=ev=>{
   dx=Math.max(0,Math.min(86,ev.clientX-origin))
-  stub.style.transform='translateX('+dx*.52+'px) rotate('+dx*.3+'deg)'
+  stub.style.transform='rotate('+Math.min(.215,Math.atan(dx*.72/height))+'rad)'
  }
  stub.onlostpointercapture=()=>{stub.onpointermove=null;stub.style.transform=''}
  stub.onpointerup=()=>{
   if(dx<28)return
   ticket.click()
-  skipClick=true
-  setTimeout(()=>skipClick=false,120)
  }
 })
 function resizeWorld(){

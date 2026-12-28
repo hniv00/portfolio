@@ -20,8 +20,8 @@
 .print-turn{width:100%;display:block;position:relative;perspective:1200px;touch-action:manipulation}
 .print-turn:active{opacity:1}
 .print-paper,.print-face{display:block;position:relative;aspect-ratio:1.45;transform:rotate(1.4deg);box-shadow:2px 3px 0 var(--ink)}
-.print-paper{transform-style:preserve-3d;box-shadow:none}
-.stage-event:nth-child(even) :is(.print-paper,figure){transform:rotate(-1.3deg)}
+.print-paper{transform:rotateY(0deg) rotate(1.4deg);transform-style:preserve-3d;box-shadow:none}
+.stage-event:nth-child(even) :is(.print-paper,figure){transform:rotateY(0deg) rotate(-1.3deg)}
 .print-face{overflow:hidden;padding:7px;background:#fffaf0;border:1.5px solid}
 .print-paper .print-face{position:absolute;inset:0;transform:rotateY(0deg);backface-visibility:hidden;aspect-ratio:auto}
 .print-face>img{display:block;width:100%;height:100%;object-fit:cover}
@@ -44,23 +44,34 @@
  .stage-event:nth-child(even) .stage-text{order:0}
  #app .stage-text h2{font-size:clamp(34px,9vw,54px)}
 }
+.stage-guest{transform-origin:50% 93%;--lean:3deg;--step:21%}
+.stage-guest[data-seat="0"]{--lean:-5deg;--step:-18%}
+.stage-guest[data-seat="2"]{--lean:2deg;--step:14%}
 @media(prefers-reduced-motion:no-preference){
- .stage-disc{animation:light-on .46s steps(5) both}
- .stage-guest{animation:take-seat 1.14s .18s steps(9) both}
- .print-paper{transition:transform .5s steps(12)}
- .print-turn[aria-expanded=true] .print-paper{animation:turn-print .5s steps(12)}
- @keyframes turn-print{
-  from{transform:rotateY(0) rotate(1deg)}
-  48%{transform:translateY(-3%) rotateY(86deg) rotate(4deg) scale(1.035)}
-  86%{transform:rotateY(183deg) rotate(-1.6deg)}
-  to{transform:rotateY(180deg) rotate(-1deg)}
+ .stage-disc{animation:light-on .54s steps(9) both}
+ .stage-guest{animation:take-seat 1.15s .12s both}
+ /* Both faces stay on one sheet, including a change of mind mid-turn. */
+ .print-paper{transition:transform .61s cubic-bezier(.39,.04,.22,1)}
+ .turntable .print-story{animation-delay:.21s}
+ .turn-label{transition:transform .25s ease-out}
+ .print-turn:active .turn-label{transform:translateY(2px) rotate(0)}
+ .print-shadow{
+  position:absolute;inset:5% 3% 0;background:#31180430;filter:blur(9px);
+  opacity:.22;transform:translateY(4px)
  }
 }
-@keyframes light-on{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes take-seat{0%{transform:translate(24%,105%)}55%{transform:translate(3%,-13%) rotate(3deg)}72%{transform:translateY(-15%)}92%{transform:translateY(2%)}100%{transform:none}}
+@keyframes light-on{from{transform:translate(4%,21%) rotate(9deg)}}
+@keyframes take-seat{
+ 0%{transform:translate(var(--step),105%) rotate(var(--lean));animation-timing-function:ease-out}
+ 47%{transform:translate(2%,-12%) rotate(var(--lean))}
+ 60%{transform:translate(0,-11%) rotate(-1deg);animation-timing-function:ease-in}
+ 78%{transform:translateY(3%) rotate(-1deg);animation-timing-function:ease-out}
+ 89%{transform:translateY(-1%)}
+ 100%{transform:none}
+}
 .print-speaker{position:absolute;inset:0;pointer-events:none;backface-visibility:hidden;filter:drop-shadow(-3px 0 #fffaf0) drop-shadow(2px -2px #fffaf0) drop-shadow(2px 2px var(--ink))}
 .print-speaker img{position:absolute;max-width:none;width:132%;height:auto;left:4%;bottom:2.6%;filter:grayscale(1) contrast(1.13) sepia(.17);clip-path:polygon(43.49% 100%,43.7% 86%,44.4% 78%,44.8% 71%,47% 63%,47.8% 59%,49% 54%,47% 56.6%,45.3% 57.3%,44% 55.6%,44.2% 52%,45% 47%,44.9% 45%,46.2% 38.4%,47.8% 36%,49.3% 26%,49.3% 23%,50.5% 20%,52.6% 18.1%,55.2% 18.2%,57.6% 19.8%,59.6% 23%,60% 27%,60% 32%,60.5% 35%,62% 36%,63.6% 40%,64% 42.6%,68.5% 40.3%,69% 42.2%,68.4% 43%,69% 44.8%,65% 49%,65.2% 55%,64.6% 58%,63.4% 59.5%,62% 58%,60.6% 52%,60% 55%,60.4% 59%,60% 63%,61.3% 83%,60.9% 100%,54% 100%,53.2% 84%,52% 100%)}
-.stage-tokyo [aria-expanded=false] .turn-label{left:4%;right:auto;font-size:clamp(15px,4cqw,17px)}
+.stage-tokyo .turn-label{left:4%;right:auto;font-size:clamp(15px,4cqw,17px)}
 @container (max-width:740px){.stage-tokyo .turntable{margin-top:8%}}
 
 /* A torn invitation, taped along its top edge. */
@@ -80,6 +91,11 @@
  .stage-invite{display:grid;padding:36px 8% 30px}
 }
 @media(prefers-reduced-motion:no-preference){
+ .stage-invite.taped:after{animation:stick-tape .24s .32s backwards}
+ @keyframes stick-tape{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0)}
+ }
  .stage-invite{transition:transform .28s,filter .28s}
  .stage-invite:is(:focus-visible,:hover){transform:rotate(1deg) rotateX(-5deg);filter:drop-shadow(1px 4px 0 #39291b26) drop-shadow(0 13px 10px #30160124)}
  .stage-invite:active{transform:rotateX(0deg);filter:drop-shadow(0 2px 2px #3212)}

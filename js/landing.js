@@ -1,5 +1,5 @@
 import {loadPlate} from './print.js?v=14'
-import {cast,wardrobe} from './feet.js?v=13'
+import {cast,wardrobe} from './feet.js?v=14'
 import {stock,redInk,mountains} from './paper.js?v=2'
 import {sky} from './sky.js?v=14'
 
@@ -379,13 +379,16 @@ export function runDeck(canvas,reduce){
    const frame=(f+offset)%period
    return frame<duration?Math.sin(Math.PI*frame/duration)**2:0
   }
-  const hover=i=>!reduce.matches?emphasis[i]:0
+  const hover=i=>{
+   const t=emphasis[i]
+   return reduce.matches?0:t*t*(3-2*t)
+  }
   const tap=beat(49,4,7)+beat(49,43,6)
   const sway=beat(91,40,52),look=beat(78,57,22)
   const poses=[
-   {lean:.083+gust+.035*tap+.014*hover(0),head:.16*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
-   {lean:-.06+gust*.76+.052*sway+.125*hover(1),shift:-10+17*sway,dip:5*sway},
-   {lean:.017+gust*.62-.052*look-.025*hover(2),head:-.16*hover(2),shift:10-7*look,dip:-3*look}
+   {lean:.083+gust+.035*tap+.014*hover(0),head:.19*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
+   {lean:-.06+gust*.76+.052*sway+.125*hover(1),shift:-10+17*sway+9*hover(1),dip:5*sway+11*hover(1)},
+   {lean:.017+gust*.62-.052*look-.025*hover(2),head:-.16*hover(2),shift:10-7*look,dip:-3*look-6*hover(2)}
   ]
   // The deck rises towards the bow. Anchor each shadow at the same
   // height as its shoes, before applying the common pitch and roll.
@@ -407,7 +410,7 @@ export function runDeck(canvas,reduce){
  }
  targets.forEach((b,i)=>{
   b.onpointerenter=b.onfocus=()=>{focus=i}
-  b.onpointerleave=b.onblur=()=>{focus=-1}
+  b.onpointerleave=b.onblur=()=>{if(focus===i)focus=-1}
  })
  function loop(initial=false){
   clearTimeout(timer)

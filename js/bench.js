@@ -157,38 +157,47 @@ export function leaveBench(main){
 export function bindBench(root,reduce){
   const deck=root.querySelector('.bench-deck')
   const stack=deck.querySelector('.bench-stack')
-  let current=0, start
+  let current=0, start, resize
   const memory='vh-bench-question'
   function select(index,dir=1){
     current=(index+questions.length)%questions.length
     try{localStorage.setItem(memory,String(current))}catch{}
     deck.querySelector('.place-in-deck').textContent=number(current)+' / '+number(questions.length-1)
     const old=stack.firstElementChild
+    const height=stack.offsetHeight
+    resize?.cancel()
     stack.innerHTML=card(current)
     root.querySelector('.bench-ferry').style.left=(14+current*36.4/(questions.length-1))+'%'
     if(!dir)return
     if(!reduce.matches){
       // Deal the top card off the pile, keeping the next card legible underneath.
       const next=stack.firstElementChild
+      // At the bottom of a phone screen the browser would otherwise jump
+      // straight to the new scroll limit while the old card is still in hand.
+      const shorter=next.offsetHeight<height
+      if(shorter)resize=stack.animate([{minHeight:height+'px'},{minHeight:next.offsetHeight+'px'}],
+        {duration:320,delay:170,fill:'backwards',easing:'ease-in-out'})
       old.inert=true
       old.classList.add('dealt')
       old.setAttribute('aria-hidden','true')
       stack.append(old)
+      // Thumb the corner out first. The card underneath moves much less.
       const release=old.animate([
-        {transform:old.style.transform||'none'},
-        {transform:`translate(${-dir*12}%, -5%) rotate(${-dir*5}deg)`,boxShadow:'8px 14px 18px #24180026',offset:.44},
-        {transform:`translate(${-dir*31}%, 1%) rotate(${-dir*11}deg)`,opacity:0}
-      ],{duration:270,easing:'steps(8)'})
+        {transform:old.style.transform||'none',opacity:1,easing:'ease-in'},
+        {transform:`translate(${-dir*20}%, -4%) rotate(${-dir*6}deg)`,opacity:1,offset:.46},
+        {transform:`translate(${-dir*76}%, 2%) rotate(${-dir*15}deg)`,opacity:0}
+      ],{duration:340,fill:'forwards'})
       release.onfinish=()=>old.remove()
       next.animate([
         {transform:'rotate(1.7deg) translateY(3px)'},
-        {transform:'rotate(-.45deg) translateY(-2px)',offset:.76},
+        {transform:`translate(${dir*2.7}%, -1%) rotate(${dir*2.8}deg)`,offset:.45},
+        {transform:'rotate(-.45deg) translateY(-2px)',offset:.8},
         {transform:'none'}
-      ],{duration:390,easing:'steps(10)'})
+      ],{duration:465,easing:'ease-in-out'})
     }
     const bar=document.querySelector('#bar').getBoundingClientRect()
     const bounds=deck.getBoundingClientRect()
-    if(bounds.top<bar.bottom || (bounds.bottom>innerHeight && bounds.top>bar.bottom+12)){
+    if(bounds.top<bar.bottom || (bounds.bottom>innerHeight+1 && bounds.top>bar.bottom+12)){
       deck.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
     }
   }
@@ -209,16 +218,20 @@ export function bindBench(root,reduce){
   }
   stack.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||e.target.closest('button')||e.pointerType==='mouse')return
+    stack.firstElementChild.getAnimations().forEach(a=>a.cancel())
     start=[e.clientX,e.clientY]
     stack.setPointerCapture(e.pointerId)
   }
   stack.onpointermove=e=>{
     if(!start||!e.isPrimary||reduce.matches)return
     const delta=Math.max(-90,Math.min(90,e.clientX-start[0]))
-    if(Math.abs(delta)>Math.abs(e.clientY-start[1]))stack.firstElementChild.style.transform='translateX('+delta*.48+'px) rotate('+delta*.048+'deg)'
+    if(Math.abs(delta)>Math.abs(e.clientY-start[1]))stack.firstElementChild.style.transform='translateX('+delta*.75+'px) rotate('+delta*.061+'deg)'
   }
   stack.onpointercancel=()=>{
-    stack.firstElementChild.style.transform=''
+    const sheet=stack.firstElementChild,pose=sheet.style.transform
+    sheet.style.transform=''
+    if(pose&&!reduce.matches)sheet.animate([{transform:pose},{transform:'none'}],
+     {duration:255,easing:'cubic-bezier(.15,.83,.3,1.15)'})
     start=null
   }
   stack.onpointerup=e=>{

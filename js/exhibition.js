@@ -168,20 +168,52 @@ export function bindGallery(main){
   target.focus({preventScroll:true})
   target.scrollIntoView({block:'start'})
  }
- const viewer=main.querySelector('.viewer'),frame=viewer.querySelector('.frame'),image=frame.querySelector('img')
+ const viewer=main.querySelector('.viewer'),frame=viewer.querySelector('.frame')
+ let image=frame.querySelector('img')
  const prints=Array.from(main.querySelectorAll('.artwork img'))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let current=0
- function show(i){
+ let current=0,flight,revision=0
+ async function show(i,origin){
+  const request=++revision
+  flight?.cancel()
+  const direction=i>current?1:-1
   current=(i+prints.length)%prints.length
   const source=prints[current]
-  image.src=source.src;image.alt=source.alt
+  // Keep the previous photograph in place until its replacement is decoded.
+  const next=new Image()
+  next.decoding='sync'
+  next.src=source.src
+  next.alt=source.alt
+  if(!origin){
+   await next.decode().catch(()=>{})
+   if(request!==revision||!viewer.open||!viewer.isConnected)return
+  }
+  image.replaceWith(next)
+  image=next
   frame.classList.remove('enlarged');frame.scrollTo(0,0)
   viewer.querySelector('p').textContent=number(current)+' / '+number(prints.length-1)+'  ·  '+source.alt
-  if(!reduced.matches)image.animate([{opacity:.55,translate:'5px 0'},{opacity:1,translate:'0 0'}],{duration:160,easing:'steps(4)'})
+  if(reduced.matches)return
+  if(origin){
+   // Match the visible print, accounting for letterboxing in the viewer.
+   const end=frame.getBoundingClientRect()
+   const scale=Math.max(origin.width/end.width,origin.height/end.height)
+   const dx=origin.left+origin.width/2-end.left-end.width/2
+   const dy=origin.top+origin.height/2-end.top-end.height/2
+   flight=frame.animate([
+    {transform:`translate(${dx}px,${dy}px) scale(${scale})`},
+    {transform:'none'}
+   ],{duration:375,easing:'cubic-bezier(.2,.72,.24,1)'})
+  }else{
+   flight=image.animate([{opacity:.4,translate:direction*5+'% 0'},{opacity:1,translate:'0 0'}],
+    {duration:225,easing:'ease-out'})
+  }
  }
  for(const button of main.querySelectorAll('[data-plate]')){
-  button.onclick=()=>{viewer.showModal();show(+button.dataset.plate)}
+  button.onclick=()=>{
+   const origin=button.querySelector('img').getBoundingClientRect()
+   viewer.showModal()
+   show(+button.dataset.plate,origin)
+  }
  }
  viewer.querySelector('[data-close]').onclick=()=>viewer.close()
  viewer.querySelector('[data-next]').onclick=()=>show(current+1)

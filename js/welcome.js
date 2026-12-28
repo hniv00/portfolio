@@ -12,7 +12,7 @@ export function passPrint(name,who,venues,interactive=false,visited=[]){
       <path d="M12 35h40M17 40h30M24 45h16"/><path fill="currentColor" d="M21 31a11 11 0 0 1 22 0Z"/>
      </g></svg>
    </div>
-   <div class="pass-route">
+   <div class="pass-fold"><div class="pass-route">
     <div class="route-label">Suggested route</div>
     <ol>${routes[who].map(id=>{
      const [place,topic]=venues[id]
@@ -20,7 +20,7 @@ export function passPrint(name,who,venues,interactive=false,visited=[]){
      return `<li class="${visited.includes(id)?'checked':''}"><button ${interactive?'data-go':'data-stop'}="${id}">
         <b>${label}</b>${visited.includes(id)?'<i class="visually-hidden"> (visited)</i>':''}${interactive?'<span>'+place+' ↗</span>':''}</button></li>`
     }).join('')}</ol>
-   </div>
+   </div></div>
   </div>`
 }
 export function portrait(who){
@@ -86,24 +86,21 @@ export function markStops(main,who,animate){
  })
 }
 
-export function issuePass(name,who,reduced,venues,reveal,visit,visited){
+export function issuePass(name,who,reduce,venues,reveal,visit,visited){
  const card=document.createElement('div')
  card.className='handover'
  card.setAttribute('role','region');card.setAttribute('aria-label','Suggested stops')
  card.innerHTML=passPrint(name,who,venues,false,visited)
  document.body.append(card)
  portrait(who)
- const icon=document.querySelector('#quick svg'),rect=icon.getBoundingClientRect()
- const paper=card.firstElementChild.getBoundingClientRect()
- const x=rect.left+rect.width/2-paper.left-paper.width/2
- const y=rect.top+rect.height/2-paper.top-paper.height/2
+ const icon=document.querySelector('#quick svg')
  const idle='rotate(-3deg)'
- const entrance=reduced?null:card.animate([
-  {transform:'translate(-8%,75%) rotate(-12deg) scale(.77)',opacity:0},
-  {transform:'translate(0,-5%) rotate(2deg)',offset:.72},
+ const entrance=reduce.matches?null:card.animate([
+  {transform:'translate(-6%,42%) rotate(-12deg) scale(.93)',opacity:0,easing:'ease-out'},
+  {transform:'translate(1%,-2%) rotate(-1deg)',opacity:1,offset:.67,easing:'ease-in-out'},
   {transform:idle}
- ],{duration:570,easing:'steps(8)',fill:'both'})
- let timer,exit,remaining=reduced?4300:3970,started
+ ],{duration:480,fill:'both'})
+ let timer,exit,remaining=reduce.matches?4300:3970,started
  const events=new AbortController(),options={signal:events.signal}
  function clear(){
   clearTimeout(timer);events.abort();entrance?.cancel();exit?.cancel();card.remove()
@@ -114,16 +111,30 @@ export function issuePass(name,who,reduced,venues,reveal,visit,visited){
   const finish=()=>{
    if(!card.isConnected)return
    clear();reveal()
-   if(!reduced)icon.animate([{transform:'rotate(10deg) scale(1.38)'},{transform:'none'}],{duration:280})
+   if(!reduce.matches)icon.animate([{transform:'rotate(-4deg)'},{transform:'rotate(8deg) translateY(-2px)',offset:.32},{transform:'none'}],{duration:245,easing:'ease-out'})
    if(id)visit(id)
   }
-  if(reduced){finish();return}
+  if(reduce.matches){finish();return}
+  // The crease is the top edge of the route. Its reverse becomes
+  // the red ticket in Menu. Measure at release, even after a resize.
+  const fold=card.querySelector('.pass-fold')
+  const rect=icon.getBoundingClientRect()
+  const scale=rect.width/card.offsetWidth
+  const x=rect.left+rect.width/2-innerWidth*.5
+  const y=rect.top+rect.height/2-innerHeight*.51+(card.offsetHeight/2-fold.offsetTop+fold.offsetHeight/2)*scale
+  const pose=getComputedStyle(card).transform
+  entrance?.cancel()
+  card.classList.add('folding')
+  fold.animate([
+   {transform:'perspective(1050px) rotateX(0deg)',easing:'cubic-bezier(.44,.03,.58,1)'},
+   {transform:'perspective(1050px) rotateX(180deg)'}
+  ],{duration:305,fill:'forwards'})
   exit=card.animate([
-   {transform:idle},
-   {transform:'translate(0,6%) rotate(-6deg)',offset:.22},
-   {transform:'translate('+x*.32+'px,'+y*.65+'px) rotate(4deg) scale(.51)',offset:.68},
-   {transform:'translate('+x+'px,'+y+'px) rotate(7deg) scale(.067)'}
-  ],{duration:360,easing:'steps(7)',fill:'both'})
+   {transform:pose,easing:'ease-out'},
+   {transform:'translate(0,5%) rotate(-6deg) scale(.97)',offset:.28,easing:'ease-in'},
+   {transform:'translate('+x*.12+'px,'+y*.17+'px) rotate(-1deg) scale(.81)',offset:.54,easing:'cubic-bezier(.38,.09,.38,1)'},
+   {transform:'translate('+x+'px,'+y+'px) rotate(-8deg) scale('+scale+')'}
+  ],{duration:590,fill:'both'})
   exit.onfinish=finish
  }
  function pause(){

@@ -1,9 +1,9 @@
 import {station,islandStops,tellStory,drinkCan} from './stations.js?v=31'
 import {geography,buildingsIn} from './islands.js?v=24'
 import {drawObject,printIcons,objects} from './print.js?v=14'
-import {camera} from './camera.js?v=12'
+import {camera} from './camera.js?v=13'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=26'
+import {drawPassenger,crewReady} from './landing.js?v=27'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide,panorama=false){
@@ -116,10 +116,10 @@ function drawRider(ctx,who,mode,facing,step,progress){
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,300,390)
  ctx.translate(150,371);ctx.scale(facing,1)
  const boat=mode==='boat',bike=mode==='bike',swing=Math.sin(step)
- const wobble=boat?3*swing:0
+ const wobble=boat?4*swing:0
  ctx.fillStyle=boat?'#00218477':'#14111055'
  ctx.beginPath();ctx.ellipse(0,0,boat?120:bike?89:46,9,0,0,Math.PI*2);ctx.fill()
- const hop=Math.sin(Math.PI*progress)
+ const hop=4*progress*(1-progress)
  ctx.translate(0,wobble)
  if(!boat)ctx.translate(0,-56*hop)
  if(boat){
@@ -128,7 +128,7 @@ function drawRider(ctx,who,mode,facing,step,progress){
   ctx.save();ctx.beginPath();ctx.rect(-150,-320,300,261);ctx.clip()
   drawPassenger(ctx,who,-12-15*hop,-1-hop*54,5-8*hop,hop*.14);ctx.restore()
   const settle=Math.sin(3*Math.PI*progress)*(1-progress)
-  ctx.translate(0,16*settle);ctx.rotate(.06*settle)
+  ctx.translate(0,16*settle);ctx.rotate(.06*settle+.022*swing)
   drawObject(ctx,'boat',-134,-112,274,114)
   ctx.strokeStyle='#302a23'
   ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(54,-104);ctx.lineTo(-56+swing*24,-2);ctx.stroke()
@@ -229,7 +229,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   return state.location.map((v,k)=>v-old.doors[id][k]+doors[id][k])
  }
  let pos=legal(state.wasWide===wide&&!!state.wasPanorama===panorama?state.location:relocate()),face=1,travel=0,mode='',queue=[],task=null
- const cam=camera(ocean,chart,bounds,wide,state,pos)
+ const cam=camera(ocean,chart,bounds,wide,state,pos,reduce)
  const lenses=$('.lenses')
  let drag,frame,last=0,exposure=0,noticeTimer,hopTime=0,stopped=false,loaded=false
  function learned(){
@@ -243,6 +243,11 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  ocean.addEventListener('wheel',hide,{passive:true})
  const keys=new Set(),control={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0],arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]}
  function persist(){state.wasWide=wide;state.wasPanorama=panorama;state.location=pos.slice();save()}
+ // Move the cutout continuously. Change its printed pose on held beats.
+ rider.style.left=rider.style.top='0px'
+ function placeRider(){
+  rider.style.translate=(pos[0]-left)+'px '+(pos[1]-top)+'px'
+ }
  function paint(now=performance.now(),moving=false){
   const next=onLand(pos)?state.bike?'bike':'foot':'boat'
   if(mode!==next){
@@ -252,9 +257,9 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   }
   const jump=hopTime?clamp((now-hopTime)/360,0,1):1
   if(jump===1)hopTime=0
-  rider.style.cssText=position(pos)
+  placeRider()
   chart.classList.toggle('moving',moving)
-  if(loaded)drawRider(ctx,state.who,mode,face,moving?travel/16:0,jump)
+  if(loaded)drawRider(ctx,state.who,mode,face,moving?travel:0,jump)
   if(moving&&!drag)cam.track(pos)
  }
  const nearest=()=>points.filter(q=>dist(pos,q.pos)<43||dist(pos,q.stand)<7).sort((a,b)=>dist(pos,a.pos)-dist(pos,b.pos))[0]
@@ -357,6 +362,10 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   let d=dt*(mode==='boat'?490:state.bike?560:300)
   if(task)d=Math.max(d*1.6,dt*taskSpeed)
   if(hopTime)d*=.24+.76*clamp((t-hopTime)/360,0,1)
+  if(queue.length&&!len&&!drag&&!reduce.matches){
+   const remaining=dist(pos,queue.at(-1))
+   d*=.32+.68*Math.min(1,(t-departure)/115,remaining/Math.max(28,taskSpeed*.11))
+  }
   let old=pos
   if(len){
    const x=legal([pos[0]+vel[0]*d/len,pos[1]])[0],y=clamp(pos[1]+vel[1]*d/len,top+66,top+height-27)
@@ -368,17 +377,22 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
    else pos=pos.map((v,i)=>v+(aim[i]-v)*d/distance)
   }
   if(Math.abs(pos[0]-old[0])>.05)face=pos[0]<old[0]?-1:1
-  travel+=dist(pos,old)
+  // Cap the gait on long express crossings so the legs never run backwards.
+  travel+=Math.min(dist(pos,old)/18,dt*(mode==='boat'?9:20))
   const moving=!!(queue.length||len)
-  if(t-exposure>=65||!moving){paint(t,moving);exposure=t}
+  const crossing=onLand(pos)===(mode==='boat')
+  if(t-exposure>=62||!moving||hopTime||crossing){
+   paint(t,moving);exposure=t
+  }else placeRider()
   if(moving||hopTime)frame=requestAnimationFrame(tick)
   else if(!drag)done()
  }
  function run(){
   if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}
  }
- let taskSpeed=0
+ let taskSpeed=0,departure=0
  function move(to,goal=null){
+  if(!frame)departure=performance.now()
   hide();task=goal
   const end=legal(to)
   queue=waypoints(pos,end)

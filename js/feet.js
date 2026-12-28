@@ -26,7 +26,7 @@ export function shoeroom(who,tickets){
  '<section class="ticket-tray" aria-label="Museum tickets"><div class="tray-head"><h2>Exhibitions on view</h2><span>Tap a ticket to enter.</span></div><div class="fan">'+tickets+'</div></section>'
 }
 
-export function shoeCheck(main,who,reduce){
+export function shoeCheck(main,who,reduce,returning){
  const walker=main.querySelector('.walker'),canvas=walker.querySelector('canvas')
  const c=canvas.getContext('2d'),boots=main.querySelector('.left-boots')
  const a=cast[who]
@@ -81,8 +81,12 @@ export function shoeCheck(main,who,reduce){
  Promise.all([photo().decode(),wardrobe().decode()]).then(()=>{
   if(stopped)return
   boots.querySelectorAll('canvas').forEach(el=>shoe(el.getContext('2d'),who,8,183,254))
-  boots.onclick=play
-  play()
+  boots.onclick=()=>{boots.classList.remove('at-rest');play()}
+  if(returning){
+   boots.classList.add('at-rest')
+   frame(0,2)
+   boots.dataset.count='2'
+  }else play()
  })
  return {
   enter(){

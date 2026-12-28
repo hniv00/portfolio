@@ -43,6 +43,7 @@ function eventPrint(event){
   if(!event.reverse)return `<figure class="print-face">${front}</figure>`
   return `<div class="turntable">
     <button class="print-turn" aria-expanded="false" aria-controls="story-${event.photo}">
+      <span class="print-shadow" aria-hidden="true"></span>
       <span class="print-paper">
         <span class="print-face">${front}</span>
         ${event.photo==="tokyo"?'<span class="print-speaker" aria-hidden="true"><img src="assets/stage/speaker.webp" alt=""></span>':""}
@@ -83,20 +84,48 @@ export function bindStage(main){
   const observer=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting)return
     observer.disconnect()
-    if(!reduced.matches)invite.animate([
-      {transform:'translate(4%,35%) rotate(5deg)'},
-      {transform:'translateY(-3%) rotate(-2.2deg)',offset:.75},
+    if(reduced.matches)return
+    invite.classList.add('taped')
+    invite.animate([
+      {transform:'translate(-3%,14%) rotate(-4deg)'},
+      {transform:'translateY(-1%) rotate(.7deg)',offset:.7},
       {transform:'none'}
-    ],{duration:540,easing:'cubic-bezier(.15,.83,.31,1)'})
+    ],{duration:440,easing:'ease-out'})
   })
   observer.observe(invite)
+  // A lazy image on the hidden face might not be requested until the turn.
+  const prepare=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue
+      entry.target.querySelector('.print-reverse img').loading='eager'
+      prepare.unobserve(entry.target)
+    }
+  },{rootMargin:'280px 0px'})
   for(const button of main.querySelectorAll('.print-turn')){
+    prepare.observe(button)
     const label=button.querySelector('.turn-label')
     const original=label.textContent
+    const sheet=button.querySelector('.print-paper'),shadow=button.querySelector('.print-shadow')
+    let lift,shade
     button.onclick=()=>{
       const open=button.getAttribute('aria-expanded')!=='true'
       button.setAttribute('aria-expanded',String(open))
       label.textContent=open?'Turn back ↻':original
+      if(!reduced.matches){
+        lift?.cancel();shade?.cancel()
+        const timing={duration:610,easing:'ease-in-out'}
+        lift=sheet.animate([
+          {translate:'0 0',scale:1},
+          {translate:'0 -5%',scale:1.04,offset:.42},
+          {translate:'0 .55%',scale:1,offset:.88},
+          {translate:'0 0',scale:1}
+        ],timing)
+        shade=shadow.animate([
+          {transform:'translateY(4px)',opacity:.22},
+          {transform:'translateY(8%) scaleX(.24)',opacity:.72,offset:.42},
+          {transform:'translateY(4px)',opacity:.22}
+        ],timing)
+      }
       const [front,back]=button.querySelectorAll('.print-face')
       front.setAttribute('aria-hidden',String(open))
       back.setAttribute('aria-hidden',String(!open))
@@ -104,5 +133,5 @@ export function bindStage(main){
       holder.querySelector('.print-story').hidden=!open
     }
   }
-  return ()=>observer.disconnect()
+  return ()=>{observer.disconnect();prepare.disconnect()}
 }

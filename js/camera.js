@@ -1,5 +1,5 @@
 // Camera coordinates are in the same paper units as the scenery.
-export function camera(ocean,chart,bounds,wide,state,initial){
+export function camera(ocean,chart,bounds,wide,state,initial,reduce){
  const [x,y,w,h]=bounds
  const plus=ocean.querySelector('.plus'),minus=ocean.querySelector('.minus')
  let cx=initial[0],cy=initial[1]-182,z=1,levels=[],width,height
@@ -22,7 +22,9 @@ export function camera(ocean,chart,bounds,wide,state,initial){
   chart.style.setProperty('--hit',Math.max(28,42/z)+'px')
   chart.dispatchEvent(new Event('project'))
  }
+ let zoomFrame
  function measure(){
+  cancelAnimationFrame(zoomFrame)
   width=ocean.clientWidth
   // Use the visible water above the controls for both projection and picking.
   height=Math.max(1,controls.offsetTop-8)
@@ -32,7 +34,10 @@ export function camera(ocean,chart,bounds,wide,state,initial){
   levels=wide?[fit,fit*1.32,fit*1.72,fit*2.12,fit*2.65]:[fit,(fit+close)/2,close,close*1.35,close*1.78]
   z=levels[level];project()
  }
- function centre(p){cx=p[0];cy=p[1]-Math.min(105,height/z*.15);project()}
+ function centre(p){
+  cancelAnimationFrame(zoomFrame)
+  z=levels[level];cx=p[0];cy=p[1]-Math.min(105,height/z*.15);project()
+ }
  // A passport lookup is temporary. Keep the preferred zoom for the next visit.
  function locate(p){
   level=Math.max(level,wide?1:2)
@@ -41,14 +46,25 @@ export function camera(ocean,chart,bounds,wide,state,initial){
  }
  function track(p){
   const dx=width/z*.34,dy=height/z*.32
+  if(width/z>=w&&height/z>=h)return
   cx=clamp(cx,p[0]-dx,p[0]+dx);cy=clamp(cy,p[1]-dy,p[1]+dy-60)
   project()
  }
  function zoom(step,point){
-  const old=z
-  level=clamp(level+step,0,levels.length-1);z=levels[level];state[key]=level
-  if(point){cx+=(point[0]-cx)*(1-old/z);cy+=(point[1]-cy)*(1-old/z)}
-  project()
+  cancelAnimationFrame(zoomFrame)
+  level=clamp(level+step,0,levels.length-1)
+  state[key]=level
+  const from=z,to=levels[level],start=performance.now()
+  // Interpolate the actual scale so taps halfway through still hit the paper.
+  function focus(now){
+   const old=z
+   const t=reduce.matches?1:clamp((now-start)/265,0,1)
+   z=t===1?to:from+(to-from)*(1-(1-t)**3)
+   if(point){cx+=(point[0]-cx)*(1-old/z);cy+=(point[1]-cy)*(1-old/z)}
+   project()
+   if(t<1)zoomFrame=requestAnimationFrame(focus)
+  }
+  focus(start)
  }
  function pan(dx,dy){cx+=dx/z;cy+=dy/z;project()}
  function point(e){
@@ -66,5 +82,5 @@ export function camera(ocean,chart,bounds,wide,state,initial){
    if(Date.now()-lastWheel>155){zoom(Math.sign(-e.deltaY),point(e));lastWheel=Date.now()}
   }else pan(e.deltaX,e.deltaY)
  }
- return {point,pan,zoom,centre,locate,track,stop:()=>observer.disconnect()}
+ return {point,pan,zoom,centre,locate,track,stop(){cancelAnimationFrame(zoomFrame);observer.disconnect()}}
 }

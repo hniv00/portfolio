@@ -95,8 +95,7 @@ small,.tag,figcaption{font:400 var(--fs-xs)/1.3 'Syne Mono',monospace;text-trans
 .ticket i{font:800 3.6cqw/1 Anton,Work,sans-serif;letter-spacing:-.03em}
 .ticket i:after{content:'';position:absolute;bottom:9%;left:33%;width:38%;height:19%;background:repeating-linear-gradient(90deg,black 0 1px,transparent 1px 3px,black 3px 6px,transparent 6px 7px,black 7px 9px,transparent 9px 13px)}
 .ticket b{width:21%;display:grid;place-items:center;font-size:4.7cqw;transform-origin:bottom left;clip-path:polygon(0 0,100% 0,100% 42%,92% 50%,100% 58%,100% 100%,0 100%,2% 76%,0 57%,3% 25%)}
-.ticket:hover b{transform:rotate(3deg)}
-.ticket.rip b{animation:rip .43s both}
+
 .ticket.used b{background:transparent;color:var(--blue)}
 .ticket.used span{background:transparent;color:var(--blue);border:1.5px dashed}
 .venue,.kiosk{background:var(--blue);position:relative;margin:0 -5cqw 6cqw;padding:4cqw 0}
@@ -108,7 +107,6 @@ small,.tag,figcaption{font:400 var(--fs-xs)/1.3 'Syne Mono',monospace;text-trans
 @keyframes passage{from{left:16%}to{left:100%}}
 @keyframes stamp{from{opacity:0;scale:1.3}}
 @keyframes issue{from{transform:translateY(60px) rotate(7deg);opacity:0}}
-@keyframes rip{40%{transform:rotate(9deg) translateX(4px)}100%{transform:translate(70px,28px) rotate(25deg);opacity:0}}
 @keyframes land{from{opacity:0;transform:translate(25%,-8%)}}
 
 .paper{margin:32px 4px;transform:rotate(-1.25deg)}
@@ -244,7 +242,6 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
  .passing{animation:passage 12s steps(112,end) infinite}
  .sun{animation:sunrise .82s steps(10,end)}
  .passport,.passport .portrait{animation-timing-function:steps(8,end)}
- .ticket.rip b{animation-timing-function:steps(5,end)}
  #boat .cut{animation-timing-function:steps(4,end)}
  @keyframes sway{0%{transform:rotate(-.6deg) translateY(-2px)}55%{transform:rotate(.4deg) translateY(3px)}100%{transform:rotate(-.3deg) translateY(-3px)}}
 }
@@ -419,12 +416,55 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
 .ticket-tray{position:relative;z-index:3;padding:1.5vw 4vw max(6vw,env(safe-area-inset-bottom));background:linear-gradient(#e9ddcc,#f8eddd 65%);container-type:inline-size}
 .tray-head{display:flex;justify-content:space-between;align-items:center;margin:1.5% 0 4%}
 .fan{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,5cqw,30px)}
-main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filter:drop-shadow(1px 3px 1px #27180945);min-width:0;animation:deal .45s steps(6) var(--delay) backwards;transition:translate .18s steps(3)}
+main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filter:drop-shadow(1px 3px 1px #27180945);min-width:0;animation:deal .42s var(--delay) backwards;transition:translate .18s ease-out}
 .fan .ticket:nth-child(1){--tilt:-4deg;--delay:.12s}
 .fan .ticket:nth-child(2){--tilt:2deg;--delay:.18s}
 .fan .ticket:nth-child(3){--tilt:-1.5deg;--delay:.24s}
 .fan .ticket:nth-child(4){--tilt:3deg;--delay:.3s}
-@keyframes deal{from{translate:2vw 55%;rotate:8deg;opacity:0}}
+@keyframes deal{
+ from{translate:5% 29%;rotate:5deg;opacity:0}
+ 66%{translate:-.6% -1%;rotate:-.7deg;opacity:1}
+ to{translate:0 0;rotate:0deg}
+}
+main.museum.returning .fan .ticket,.returning .disc,
+.left-boots.at-rest:before,.left-boots.at-rest canvas{animation:none}
+.fan .ticket.rip{z-index:3}
+.fan .ticket:active{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .fan .ticket:not(.used):is(:hover,:focus-visible) b{transform:rotate(2deg)}
+ .fan .ticket:not(.used).rip b{animation:detach .48s both}
+ .fan .ticket:not(.used).rip span{animation:resist .38s both;transform-origin:12% 85%}
+ main.museum .fan .ticket.used.rip{animation:lift-ticket .4s both}
+ main.museum.returning .fan .ticket.returned:not(.rip){animation:replace-ticket .34s both}
+ .from-ticket .exhibit-stub{animation:replace-ticket .36s .06s backwards}
+ .from-ticket .feature .artwork{transform-origin:50% 2%;animation:hang-frame .72s both}
+}
+@keyframes detach{
+ from{transform:var(--pull,rotate(0deg));animation-timing-function:ease-in}
+ 36%{transform:rotate(14deg);animation-timing-function:cubic-bezier(.12,.52,.52,1)}
+ 67%{transform:translate(78%,-12%) rotate(26deg);opacity:1}
+ to{transform:translate(153%,22%) rotate(49deg);opacity:0}
+}
+@keyframes resist{
+ 43%{transform:translateX(1.15%) rotate(1.1deg)}
+ 67%{transform:translateX(-.6%) rotate(-.72deg)}
+}
+@keyframes lift-ticket{
+ 36%{translate:0 2px;rotate:-.5deg}
+ to{translate:0 -8%;rotate:2deg}
+}
+@keyframes replace-ticket{
+ from{translate:6% -15%;rotate:5deg;opacity:.5}
+ 69%{translate:-.4% .8%;rotate:-.65deg;opacity:1}
+ to{translate:0 0;rotate:0deg}
+}
+@keyframes hang-frame{
+ from{rotate:-2.3deg}
+ 34%{rotate:1deg}
+ 64%{rotate:-.4deg}
+ 84%{rotate:.12deg}
+ to{rotate:0deg}
+}
 .fan .ticket:is(:hover,:focus-visible){translate:0 -4px;z-index:2}
 .fan .ticket span,.fan .ticket b{background:#ff441c}
 .fan .ticket span{display:grid;min-width:0;padding:6% 4% 5% 6%;gap:1.45cqw;clip-path:polygon(0 1%,25% 0,46% 1%,100% 0,100% 99%,65% 99%,28% 100%,0 98%,1% 49%)}
@@ -432,12 +472,11 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .fan .ticket strong{font:500 6.1cqw/1 Anton,'Arial Narrow',Work,sans-serif;letter-spacing:-.03em;margin:0;white-space:nowrap}
 .fan .ticket i{font-size:clamp(10px,2.9cqw,20px)}
 .fan .ticket i:after{left:43%;width:31%;height:13%;bottom:10%}
-.fan .ticket b{font:650 clamp(11px,3.4cqw,20px)/1 Work,sans-serif;writing-mode:vertical-rl;transform-origin:18% 92%;clip-path:polygon(0 1%,98% 0,97% 47%,87% 50%,99% 54%,100% 99%,0 99%)}
+.fan .ticket b{font:650 clamp(11px,3.4cqw,20px)/1 Work,sans-serif;writing-mode:vertical-rl;transform-origin:0 99%;clip-path:polygon(0 1%,98% 0,97% 47%,87% 50%,99% 54%,100% 99%,0 99%)}
 .fan .ticket b:after{content:'';position:absolute;inset:1% auto 1% 0;width:3px;background:radial-gradient(circle,#191311 1.1px,transparent 1.5px) 0 0/3px 6px}
 .fan .ticket.used span,.fan .ticket.used b{border:0;background:#fff3dc;color:var(--blue)}
 .fan .ticket.used span{box-shadow:inset 0 0 0 1px #10162b50}
 .fan .ticket.used i:after{background-color:var(--blue)}
-.ticket.rip b{animation:rip .43s steps(7) forwards}
 /* Cast call. Same cutouts and common baseline as the foyer. */
 @media(min-width:820px){
  #app main.museum{min-height:calc(100svh - 76px)}
@@ -914,22 +953,28 @@ main.landing{position:relative}
 .offering.left{left:-2.3%}
 .offering.right{right:-2.3%;scale:-1 1;bottom:.6cqw}
 @media(prefers-reduced-motion:no-preference){
- .post .calling-card{animation:deliver 1.12s steps(16) backwards}
- .offering{animation:accept .76s steps(11) .36s backwards}
- .offering.right{animation-delay:.43s}
+ /* Both hands take the weight at the same instant, then settle together. */
+ .post .exchange.awaiting:not(.delivered):not(:focus-within){opacity:0}
+ .post .exchange.delivered{animation:catch-card .48s .5s}
+ .delivered .calling-card{animation:deliver .5s backwards}
+ .delivered .offering{animation:accept .41s .09s backwards;transform-origin:24% 83%}
+ .delivered .offering.right{animation-duration:.34s;animation-delay:.16s}
  @keyframes deliver{
-  from{transform:translateY(-28%) rotate(9deg) scale(.8);opacity:0}
-  38%{opacity:1;transform:translateY(3%) rotate(2deg)}
-  68%{transform:translateY(5%) rotate(1deg)}
-  86%{transform:translateY(-1%) rotate(-1deg)}
+  from{transform:translate(6%,-27%) rotate(9deg) scale(.91);opacity:0}
+  46%{transform:translate(1%,-11%) rotate(3deg);opacity:1}
   to{transform:none}
  }
  @keyframes accept{
-  from{transform:translate(-12%,36%) rotate(14deg);opacity:0}
-  36%{opacity:1}
-  48%{transform:translate(-2%,9%) rotate(4deg)}
-  78%{transform:translate(1%,-2%) rotate(-2deg)}
+  from{transform:translate(-9%,25%) rotate(16deg);opacity:0}
+  40%{opacity:1}
+  80%{transform:translate(0,-2%) rotate(-1deg)}
   to{transform:none}
+ }
+ @keyframes catch-card{
+  0%{animation-timing-function:ease-out}
+  24%{transform:translateY(3%) rotate(.8deg)}
+  64%{transform:translateY(-.7%) rotate(-.3deg)}
+  100%{transform:none}
  }
 }
 /* Exhibition posters and reading room */
@@ -1004,8 +1049,17 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 #quick:after{content:'';margin:-.2em .08em 0 .11em;width:.43em;height:.43em;border-right:2px solid;border-bottom:2px solid;rotate:45deg}
 #quick[aria-expanded=true]:after{rotate:225deg;margin-top:.18em}
 #app #bar #shortcuts[hidden]{display:none}
-#app #bar #shortcuts{position:absolute;top:calc(100% - 3px);right:4.5%;width:min(91%,390px);max-width:100%;margin:0;max-height:calc(100dvh - var(--bar) - 16px);overflow:auto;overscroll-behavior:contain;display:grid;gap:0;align-items:stretch;justify-content:stretch;grid-template-columns:100%;background:#fffaef;color:var(--ink);padding:6px 18px 10px;box-shadow:4px 5px var(--ink);border:1.5px solid var(--ink);animation:unfold .19s steps(4) both;transform-origin:top right}
-@keyframes unfold{from{transform:translateY(-8px) rotate(2deg);opacity:.2}to{transform:none;opacity:1}}
+#app #bar #shortcuts{position:absolute;top:calc(100% - 3px);right:4.5%;width:min(91%,390px);max-width:100%;margin:0;max-height:calc(100dvh - var(--bar) - 16px);overflow:auto;overscroll-behavior:contain;display:grid;gap:0;align-items:stretch;justify-content:stretch;grid-template-columns:100%;background:#fffaef;color:var(--ink);padding:6px 18px 10px;box-shadow:4px 5px var(--ink);border:1.5px solid var(--ink);animation:unfold .265s both;transform-origin:top right}
+@keyframes unfold{
+ from{transform:perspective(950px) rotateX(-19deg) rotate(2.2deg) translateY(-9px);opacity:.25}
+ 68%{transform:perspective(950px) rotateX(1deg) rotate(-.55deg);opacity:1}
+ to{transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #quick:after{transition:rotate .22s ease,margin .22s ease}
+ #quick svg{transition:rotate .21s ease}
+ #quick[aria-expanded=true] svg{rotate:12deg}
+}
 #app #bar #shortcuts a{display:flex;justify-content:space-between;align-items:center;color:inherit;width:100%;min-height:clamp(46px,6.6vh,60px);font-size:var(--fs-m);text-align:left;text-decoration:none;letter-spacing:-.035em;line-height:1.1;font-weight:650;gap:6px}
 #app #shortcuts a+a{border-top:1px solid #29201c40}
 #app #shortcuts a span{font-size:var(--fs-s);letter-spacing:-.02em;font-weight:400}
@@ -1053,7 +1107,7 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 }
 
 /* Hand the visitor a single print. The animation never takes focus. */
-.handover{z-index:25;position:fixed;top:51%;left:50%;width:min(90vw,456px,108svh);translate:-50% -50%;container-type:inline-size;display:grid;justify-items:center;transform-origin:50% 42%}
+.handover{z-index:25;position:fixed;top:51%;left:50%;width:min(90vw,456px,108svh);translate:-50% -50%;container-type:inline-size;display:grid;justify-items:center;transform-origin:center}
 .pass-print{position:relative;width:100%;background:#fff8e9;color:var(--ink);isolation:isolate;overflow:hidden}
 .handover .pass-print{box-shadow:3px 5px 0 var(--ink),0 12px 45px #16090744;border:1.5px solid}
 .pass-id{position:relative;display:flex;align-items:center;justify-content:space-between;padding:4.7cqw 6cqw;border-left:1.8cqw solid var(--red)}
@@ -1091,7 +1145,21 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 .pass-route button span{display:block;font:420 clamp(12px,3.15cqw,16px)/1.16 Work,sans-serif;letter-spacing:-.02em;margin-top:1.6cqw}
 .pass-route button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.14em}
 .pass-route button:focus-visible{outline-offset:3px;outline-color:currentColor}
-.handover .seal{animation:markPass .25s steps(4) .52s backwards}
+.handover .seal{animation:markPass .19s steps(4) .43s backwards}
+.handover.folding{pointer-events:none}
+.folding .pass-print{background:none;overflow:visible;box-shadow:none;border-color:transparent}
+.folding .pass-id{background:#fff8e9;box-shadow:1px 3px 0 var(--ink)}
+.folding .pass-fold{position:relative;transform-origin:top;transform-style:preserve-3d}
+.folding .pass-route{backface-visibility:hidden;box-shadow:inset 0 -3px var(--ink),inset 0 0 0 1px var(--ink)}
+.folding .pass-fold:after{
+ content:'';position:absolute;inset:0;transform:rotateX(180deg);backface-visibility:hidden;
+ background:var(--red) var(--vermilion);box-shadow:0 3px 6px #391c1438;
+ clip-path:polygon(0 1%,26% 0,58% 1%,100% 0,100% 38%,98% 43%,97% 50%,98% 57%,100% 62%,100% 100%,0 100%,0 62%,2% 57%,3% 50%,2% 43%,0 38%)
+}
+.folding .pass-fold:before{
+ content:'';position:absolute;inset:0 25% 0 0;transform:rotateX(180deg) translateZ(1px);backface-visibility:hidden;
+ border-right:1.2cqw dashed var(--ink);background:linear-gradient(var(--ink) 0 25%,transparent 25% 75%,var(--ink) 75%) 37% 50% / 31% 29% no-repeat
+}
 @keyframes markPass{from{scale:2;opacity:0}to{scale:1;opacity:1}}
 #app .pass-front h1{margin:0 0 16px}
 #app .pass-front>p,.pass-pages p,.info p{font-size:var(--fs-base);line-height:1.5;max-width:50ch}
@@ -1648,8 +1716,14 @@ main.spread{row-gap:0}
  .artwork:is(:hover,:focus-visible) span{translate:2px -2px}
  .listening #listen img{transition:rotate .23s}
  .listening #listen:is(:hover,:focus-visible,[aria-pressed=true]) img{rotate:1deg}
- .wall-card[open]{animation:label-in .23s ease-out}
- @keyframes label-in{from{transform:translateY(12px) rotate(-1.5deg);opacity:.5}}
+ .wall-card[open]{animation:label-in .27s cubic-bezier(.19,.81,.3,1.15)}
+ .studio .venue:before,.post .venue:before{animation:posterRise .68s steps(10) backwards}
+ .viewer[open]{animation:darkroom .24s ease-out backwards}
+ .viewer[open]::backdrop{background:transparent}
+ @keyframes darkroom{from{background-color:transparent}to{background-color:#15151b}}
+ .viewer[open] :is(.viewer-head,.viewer-foot){animation:viewer-legend .23s .13s backwards}
+ @keyframes viewer-legend{from{opacity:0}to{opacity:1}}
+ @keyframes label-in{from{transform:translateY(24px) rotate(-2.3deg);opacity:.5}}
 }
 
 /* Visitor route and folded map controls */
