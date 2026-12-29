@@ -63,10 +63,6 @@ function pass(){
   <div class="pass-front">
    <h1>Festival pass</h1>
    ${passPrint(names[state.who],state.who,venues,true,state.visited)}
-   <details class="pass-options">
-    <summary>Pass options</summary>
-    <div class="pass-links">${button('ferry','Change character','swap')}${button('landing','Replay arrival','swap')}</div>
-   </details>
   </div>
   ${passport(state)}
  </div>`
