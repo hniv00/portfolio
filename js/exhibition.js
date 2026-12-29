@@ -1,6 +1,6 @@
 import {guide,bindGuide} from './guides.js?v=27'
 export {bindGuide}
-import {caseStudies} from './content.js?v=35'
+import {caseStudies} from './content.js?v=36'
 import {caseDetails} from './cases.js?v=25'
 
 import {titles} from './titles.js?v=1'

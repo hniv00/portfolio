@@ -15,10 +15,10 @@ export function passPrint(name,who,venues,interactive=false,visited=[]){
    <div class="pass-route">
     <div class="route-label">Suggested route</div>
     <ol>${routes[who].map(id=>{
-     const [place,topic]=venues[id]
-     const label=routes[who].includes('talks')?topic.replace(/ (\S+)$/,'<br>$1'):topic
+     const topic=venues[id][1]
+     const label=!interactive&&routes[who].includes('talks')?topic.replace(/ (\S+)$/,'<br>$1'):topic
      return `<li class="${visited.includes(id)?'checked':''}"><button ${interactive?'data-go':'data-stop'}="${id}">
-        <b>${label}</b>${visited.includes(id)?'<i class="visually-hidden"> (visited)</i>':''}${interactive?'<span>'+place+' ↗</span>':''}</button></li>`
+        <b>${label}</b>${visited.includes(id)?'<i class="visually-hidden"> (visited)</i>':''}</button></li>`
     }).join('')}</ol>
    </div>
   </div>`

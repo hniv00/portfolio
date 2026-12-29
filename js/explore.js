@@ -1,4 +1,4 @@
-import {station,islandStops,tellStory,drinkCan} from './stations.js?v=32'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=33'
 import {geography,buildingsIn} from './islands.js?v=24'
 import {drawObject,printIcons,objects} from './print.js?v=14'
 import {camera} from './camera.js?v=13'
@@ -103,7 +103,7 @@ function worldHTML({state,venues}){
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
   const sign=q.id==='lighthouse'?'<span class="beacon-light" aria-hidden="true"></span>':q.action==='bike'?'<span class="rental-sign" aria-hidden="true"></span>':''
-  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+(state.stamps[q.id]?', stamp collected':'')+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
+  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" aria-label="'+q.name+(state.stamps[q.id]?', stamp collected':'')+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
  }).join('')
  return '<h1 class="visually-hidden">Island map</h1><div class="ocean" role="group" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
  geography(coasts,offsets,bounds,wide,panorama)+doorsHTML+objects+
@@ -208,7 +208,6 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  const rent=$('[data-find="bikes"]')
  function rentalSign(){
   const label=state.bike?'Return bike':'Rent a bike'
-  rent.title=label
   rent.setAttribute('aria-label',label)
   rent.querySelector('.rental-sign').textContent=label
  }
@@ -264,9 +263,44 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  }
  const nearest=()=>points.filter(q=>dist(pos,q.pos)<43||dist(pos,q.stand)<7).sort((a,b)=>dist(pos,a.pos)-dist(pos,b.pos))[0]
  let anchorIcon
+ let labelled=null
+ function clearLabel(){
+  if(!labelled)return
+  labelled.querySelector('.locator-slip')?.remove()
+  labelled.classList.remove('hinted')
+  labelled=null
+ }
+ function showLabel(icon){
+  if(icon===labelled||!bubble.hidden||drag)return
+  clearLabel()
+  const slip=document.createElement('span')
+  slip.className='locator-slip'
+  slip.setAttribute('aria-hidden','true')
+  slip.textContent=icon===rent?rent.getAttribute('aria-label'):points.find(q=>q.id===icon.dataset.find).name
+  icon.append(slip)
+  icon.classList.add('hinted')
+  labelled=icon
+  // The cutouts are in chart coordinates. Keep their labels inside the viewport.
+  const frame=ocean.getBoundingClientRect(),box=icon.getBoundingClientRect()
+  const scale=chart.getBoundingClientRect().width/width
+  const size=slip.getBoundingClientRect()
+  const centre=(box.left+box.right)/2
+  const edge=size.width/2+12
+  const dx=clamp(centre,frame.left+edge,frame.right-edge)-centre
+  slip.style.marginLeft=dx/scale+'px'
+  slip.classList.toggle('below',box.top-frame.top<size.height+20)
+ }
+ for(const icon of chart.querySelectorAll('[data-find]')){
+  icon.onpointerenter=e=>{
+   if(e.pointerType!=='touch'&&!e.buttons)showLabel(icon)
+  }
+  icon.onpointerleave=e=>{
+   if(e.pointerType!=='touch'&&icon===labelled&&!icon.matches(':focus-visible'))clearLabel()
+  }
+  icon.onblur=()=>{if(icon===labelled)clearLabel()}
+ }
  function hide(){
-  $(".locator-slip")?.remove()
-  $(".hinted")?.classList.remove("hinted")
+  clearLabel()
   clearTimeout(noticeTimer)
   anchorIcon?.querySelectorAll('.scrap').forEach(el=>el.remove())
   anchorIcon=null;bubble.hidden=true
@@ -411,9 +445,10 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   return false
  }
  const fingers=new Map()
- let span=0
+ let span=0,tapped=null
  const spread=()=>dist(...fingers.values())
  ocean.onpointerdown=e=>{
+  tapped=null
   if(e.button!==0||e.target.closest('.bubble,.lenses'))return
   fingers.set(e.pointerId,[e.clientX,e.clientY]);ocean.setPointerCapture(e.pointerId)
   if(fingers.size>1){hide();drag=null;span=spread();return}
@@ -442,15 +477,23 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   if(drag?.id!==e.pointerId)return
   const {active,el,carrying}=drag;drag=null
   if(active){if(carrying)move(cam.point(e));return}
-  if(!target(el))move(cam.point(e))
+  tapped=el
  }
  ocean.onpointercancel=e=>{fingers.delete(e.pointerId);drag=null}
- chart.onfocusin=e=>{
+ chart.addEventListener('focusin',e=>{
   if(!e.target.matches(':focus-visible'))return
   const p=e.target.dataset.place?doors[e.target.dataset.place]:points.find(q=>q.id===e.target.dataset.find)?.pos
   if(p)cam.centre(p)
+  if(e.target.dataset.find)showLabel(e.target)
+ })
+ // Capture sends clicks to the ocean. Keep the original target and wait for
+ // click so a story opened instantly cannot receive the tap that opened it.
+ ocean.onclick=e=>{
+  const el=tapped
+  tapped=null
+  if(e.detail===0){target(e.target);return}
+  if(el&&!target(el))move(cam.point(e))
  }
- chart.onclick=e=>{if(e.detail===0)target(e.target)}
  lenses.querySelector('.locate').onclick=()=>{hide();cam.centre(pos)}
  const events=new AbortController(),listen=(key,fn)=>window.addEventListener(key,fn,{signal:events.signal})
  const fitStory=new ResizeObserver(()=>{
@@ -460,6 +503,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  listen('resize',alignBubble)
  listen('keydown',e=>{
   if(!document.querySelector('#shortcuts').hidden||document.querySelector('.handover'))return
+  if(e.key==='Escape'&&labelled){clearLabel();return}
   if(e.key==='Escape'&&!bubble.hidden){dismiss();return}
   if(e.key==='Tab'&&bubble.contains(e.target)){
    const last=[...bubble.querySelectorAll('button:enabled,a[href]')].filter(el=>el.getClientRects().length).at(-1)
@@ -488,26 +532,15 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  if(hint){
   const icon=$('[data-find="'+hint.id+'"]')
   cam.locate(hint.pos)
-  // A name slip sits on the cutout until the visitor moves or selects it.
-  // Leave the actual button (and its enlarged touch target) in place.
-  const slip=document.createElement('span')
-  slip.className='locator-slip'
-  slip.setAttribute('aria-hidden','true')
-  slip.textContent=hint.name
-  icon.append(slip)
-  icon.classList.add('hinted')
+  icon.focus({preventScroll:true})
+  showLabel(icon)
   prints.then(()=>{
-   if(stopped||!slip.isConnected)return
-   const frame=ocean.getBoundingClientRect(),box=slip.getBoundingClientRect()
-   const scale=chart.getBoundingClientRect().width/width
-   const dx=Math.max(0,frame.left+8-box.left)+Math.min(0,frame.right-8-box.right)
-   slip.style.marginLeft=dx/scale+'px'
+   if(stopped||icon!==labelled)return
    if(!reduce.matches)icon.querySelector('canvas').animate([
     {transform:'none'},{transform:'translateY(-9%) rotate(-5deg) scale(1.12)',offset:.38},
     {transform:'rotate(2deg) scale(1.04)',offset:.73},{transform:'none'}
    ],{duration:490,easing:'steps(10)'})
   })
-  icon.focus({preventScroll:true})
  }
  return {visit(id){move(doors[id],id)},stop(){stopped=true;fitStory.disconnect();cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
 }

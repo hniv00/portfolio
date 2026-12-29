@@ -121,7 +121,7 @@ export const studio = {
   intro: 'Veronika Hniličková is a product designer who started out as a developer. Today she’s a Senior Product Designer and Experience Lead at Ciklum.',
   bio: [
     'She’s at her best before anyone knows what the product should be. She talks to the people who have the problem, works out what’s really going on, sets the direction and stays until it works.',
-    'She spent two years building web apps in React before she moved into design, so “and then the developers build it” was never the end of the story for her. Now she prototypes and builds with AI. This festival is one of the things she’s built.',
+    'She spent two years building web apps in React before she moved into design, so “and then the developers build it” was never the end of the story for her. Today she uses AI to build everything from early prototypes to this portfolio.',
     'Since July 2026, she’s led Ciklum’s Experience team in Czechia and Slovakia and set its strategy. That same summer, she began hosting evenings for Prague’s design community. She speaks about agent experience and accessibility, most recently on the main stage of Design Matters Tokyo.',
     'Next, she wants to own a problem from the first conversation to the shipped product, at a company that’s building what comes next.'
   ],
@@ -286,7 +286,7 @@ export const caseStudies = [
   },
   {
     id: 'mingly',
-    ticket: 'Making online dating accessible to people with disabilities',
+    ticket: 'A new identity and a more accessible dating experience',
     audio: '', // Optional URL for Veronika’s recording.
     audioScript: '', // Optional matching transcript.
     short: 'Mingly', // on the passport stamp
@@ -373,7 +373,7 @@ export const curiosities = [
     fact: 'Veronika teaches design students at VŠE how to work with developers. She’s worked on both sides.',
   },
   {
-    id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island Cat', burst: 'hearts',
+    id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island cat', burst: 'hearts',
     lines: ["After work"],
     motif: 'cat',
     fact: "Once she’s closed her laptop, Veronika likes to go for a run, get out into the woods or spend an evening playing board games.",
@@ -406,7 +406,7 @@ export const curiosities = [
     link: ['post', 'Know a place like that?'],
   },
   {
-    id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside Gate',
+    id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside gate',
     lines: ['What stays with her'],
     motif: 'gate',
     fact: 'Ask Veronika about Copenhagen and she’ll probably tell you about the cycling infrastructure. Ask her about Vietnam and she’ll tell you about the little family businesses.',

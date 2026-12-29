@@ -1,5 +1,5 @@
 import {objects,drawObject} from './print.js?v=14'
-import {site,curiosities} from './content.js?v=35'
+import {site,curiosities} from './content.js?v=36'
 import {mountains,stock,redInk,blueInk} from './paper.js?v=2'
 import {stampSVG} from './imprint.js?v=14'
 
@@ -161,12 +161,15 @@ export function tellStory(root,q,onVend){
 }
 
 
+function slotLabel(q,seen,printed){
+ return q.name+(printed?', stamp collected. Read story':seen?', read story and stamp your pass':', find on map')
+}
 function slot(q,state){
- const seen=state.finds[q.id]||state.stamps[q.id]
  const date=state.stamps[q.id]
- const action=date?'Read story':seen?'Add stamp':'Find on map'
- return `<button ${seen?'data-print="'+q.id+'" aria-expanded="false"':'data-seek="'+q.id+'"'} class="slot${date?' printed':''}">
-  ${impression(q,date)}<strong>${q.name}</strong><span>${action}${seen?'':' ↗'}</span>
+ const seen=state.finds[q.id]||date
+ return `<button ${seen?'data-print="'+q.id+'"':'data-seek="'+q.id+'"'}
+  aria-label="${slotLabel(q,seen,date)}" class="slot${date?' printed':''}">
+  ${impression(q,date)}<strong>${q.name}</strong>
  </button>`
 }
 const complete=state=>stations.every(q=>state.stamps[q.id])
@@ -181,28 +184,33 @@ const letter=`<div class="stamp-letter">
   <button data-go="post">Write back to Veronika ↗</button>
  </div>
 </div>`
-const count=state=>stations.filter(q=>state.stamps[q.id]).length+' / '+stations.length
-
+const count=state=>stations.filter(q=>state.stamps[q.id]).length+' of '+stations.length+' stamps collected'
+function guide(state){
+ if(complete(state))return letter
+ if(!stations.some(q=>state.finds[q.id]||state.stamps[q.id]))return 'Choose a stamp to see where to collect it on the map.'
+ if(stations.every(q=>state.finds[q.id]||state.stamps[q.id]))return 'Choose a stamp to revisit its story.'
+ return 'Choose a stamp to find it on the map or revisit its story.'
+}
 export function passport(state){
- return `<section class="keepsakes">
-  <h2>Island stamps <span>${count(state)}</span></h2>
-  ${complete(state)?letter:`<p class="collect-help">Tap an object on the map to learn something about Veronika. You can stamp your pass at each stop.</p>`}
-  <p class="find-help">${stations.some(q=>!state.finds[q.id]&&!state.stamps[q.id])?'Tap “Find on map” to see where to go.':'Tap a stamp to read its story again.'}</p>
-  <div class="collection">${stations.map(q=>slot(q,state)).join('')}</div>
+ return `<section class="keepsakes" aria-labelledby="stamp-heading">
+  <div class="stamp-index">
+   <h2 id="stamp-heading">Island stamps</h2>
+   <div class="stamp-count" role="status">${count(state)}</div>
+   <div class="collection">${stations.map(q=>slot(q,state)).join('')}</div>
+   <div class="stamp-guide">${guide(state)}</div>
+  </div>
  </section>`
 }
 export function bindPass(root,state,save){
  const book=root.querySelector('.keepsakes')
- const note=document.createElement('div')
- note.className='print-note'
- note.id='stamp-story'
- note.tabIndex=-1
- note.setAttribute('role','region')
- note.onkeydown=e=>{
-  if(e.key!=='Escape')return
-  const opener=book.querySelector('[aria-controls="stamp-story"]')
-  opener?.focus()
-  opener?.click()
+ const index=book.querySelector('.stamp-index')
+ let opener
+ function backToStamps(){
+  book.querySelector('.print-note')?.remove()
+  index.hidden=false
+  book.setAttribute('aria-labelledby','stamp-heading')
+  opener.focus({preventScroll:true})
+  index.scrollIntoView({block:'nearest'})
  }
  book.addEventListener('click',e=>{
   const mail=e.target.closest('.mail')
@@ -217,32 +225,35 @@ export function bindPass(root,state,save){
   }
   const button=e.target.closest('[data-print]')
   if(!button)return
+  opener=button
   const q=stations.find(s=>s.id===button.dataset.print)
-  const was=button.getAttribute('aria-expanded')==='true'
-  book.querySelectorAll('[data-print]').forEach(el=>el.setAttribute('aria-expanded',String(!was&&el===button)))
-  book.querySelector('[aria-controls="stamp-story"]')?.removeAttribute('aria-controls')
-  note.remove()
-  if(was)return
-  button.setAttribute('aria-controls',note.id)
-  note.setAttribute('aria-label',q.lines[0])
-  note.replaceChildren()
+  const note=document.createElement('div')
+  note.className='print-note'
+  note.tabIndex=-1
+  note.setAttribute('role','group')
+  note.setAttribute('aria-labelledby','stamp-place')
+  note.innerHTML=`<button class="all-stamps">← All stamps</button>
+    <h2 id="stamp-place">${q.name}</h2>`
+  note.querySelector('.all-stamps').onclick=backToStamps
+  note.onkeydown=e=>{if(e.key==='Escape')backToStamps()}
+  book.setAttribute('aria-labelledby','stamp-place')
+  index.hidden=true
+  book.append(note)
+  if(state.stamps[q.id])note.insertAdjacentHTML('afterbegin',impression(q,state.stamps[q.id]))
   tellStory(note,q)
   if(!state.stamps[q.id])station(note,q,state,save,()=>{
    button.querySelector('svg').outerHTML=impression(q,state.stamps[q.id])
    button.classList.add('printed')
-   button.querySelector('span').textContent='Read story'
-   book.querySelector('h2 span').textContent=count(state)
+   button.setAttribute('aria-label',slotLabel(q,true,true))
+   book.querySelector('.stamp-count').textContent=count(state)
    if(complete(state)){
-    book.querySelector('.collect-help').outerHTML=letter
-    book.querySelector('.find-help').textContent='Tap a stamp to read its story again.'
+    book.querySelector('.stamp-guide').innerHTML=letter
+    if(!note.isConnected)return
+    backToStamps()
     book.querySelector('.mail').focus()
    }
   })
-  // Keep the story immediately below its own row, also on the narrow pass.
-  let end=button
-  while(end.nextElementSibling&&end.nextElementSibling.offsetTop===button.offsetTop)end=end.nextElementSibling
-  end.after(note)
-  if(button.matches(':focus-visible'))note.focus({preventScroll:true})
+  note.focus({preventScroll:true})
   note.scrollIntoView({block:'nearest'})
  })
 }
@@ -260,11 +271,11 @@ export function station(root,item,state,save,onPrint){
  const onMap=root.classList.contains('bubble')
  const host=onMap?root.querySelector('.island-story'):root
  host.append(pad)
- function receipt(){
+ function receipt(fresh=false){
   const link=complete(state)?['letter','You’ve got a letter']: [q.id,'View in your pass']
-  const progress=`<small class="stamp-total">${count(state)} stamps collected</small>`
+  const progress=`<small class="stamp-total">${count(state)}</small>`
   pad.innerHTML=impression(q,state.stamps[q.id])+(onMap?
-   `<button data-go="pass" data-locate="${link[0]}"><span>${link[1]} ↗${progress}</span></button>`:
+   `<button data-go="pass" data-locate="${link[0]}"${fresh?' data-fresh':''}><span>${link[1]} ↗${progress}</span></button>`:
    `<span role="status">Stamp added${progress}</span>`)
  }
  if(state.stamps[q.id])return receipt()
@@ -301,7 +312,7 @@ export function station(root,item,state,save,onPrint){
   }
   onPrint?.()
   if(!pad.isConnected)return
-  receipt()
-  if(keyboard)(pad.querySelector('button')||root.closest('.collection')?.querySelector('[aria-expanded=true]'))?.focus({preventScroll:true})
+  receipt(true)
+  if(keyboard)(pad.querySelector('button')||root.querySelector('.all-stamps'))?.focus({preventScroll:true})
  }
 }

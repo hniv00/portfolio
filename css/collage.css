@@ -275,7 +275,6 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
 .find::before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max(var(--hit),100%);height:max(var(--hit),100%)}
 .find canvas{display:block;width:100%;filter:drop-shadow(.8px 1.5px .4px #21110155);transition:translate .18s steps(3)}
 .rental-sign{position:absolute;top:104%;left:50%;translate:-50% 0;rotate:-3deg;scale:min(var(--reading),1.25);transform-origin:top center;white-space:nowrap;background:var(--red) var(--vermilion);color:var(--ink);font:500 var(--fs-m)/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:.01em;padding:5px 10px 6px;clip-path:polygon(1% 3%,100% 0,98% 95%,0 100%)}
-.find:is(:focus-visible,:hover) .rental-sign{color:var(--paper);background:var(--blue) var(--sea-ink)}
 .find:hover canvas,.find:focus-visible canvas{translate:0 -4px}
 .rider{width:98px;transform:translate(-50%,-95.13%);pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 #fff5dd) drop-shadow(1px 1px 1px #17131060)}
 .destination-mark{width:23px;aspect-ratio:1;border:3px solid var(--red);outline:1px solid var(--paper);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;animation:mark .75s steps(5) infinite alternate}
@@ -291,10 +290,6 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
 .bubble small{color:var(--blue);font-weight:650;font-size:var(--fs-xs)}
 .bubble canvas{width:19%;object-fit:contain;max-height:70px}
 .bubble button{position:absolute;top:0;right:0;font-size:var(--fs-m);width:36px;height:38px}
-.keepsakes>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.keepsakes figure{margin:0;text-align:center;padding:8px 0;border-top:1px dotted}
-.keepsakes canvas{width:90%;height:min(13cqw,76px);object-fit:contain}
-.keepsakes figcaption{font-size:var(--fs-xs)}
 .feet{position:absolute;left:20.23026%;top:90.86687%;width:28.125%;height:10.3715%}
 .rack{filter:none}
 .rack .boot{width:min(12cqw,64px);height:auto;clip-path:none;animation:land .39s steps(5) calc(.415s + var(--n)*.185s) backwards}
@@ -782,19 +777,16 @@ main.museum.returning .fan .ticket,.returning .disc,
 @media(min-width:820px) and (max-width:1000px){
  #app:has(.ferry) header nav{gap:1.8vw}
 }
-/* A folded pass, on its own sheet. Tickets belong to the museum. */
+/* Festival pass */
 #app:has(main.pass){max-width:none;width:100%}
-#app main.pass{max-width:1330px;margin:auto;padding:clamp(20px,5vw,72px) 5% 72px}
+#app main.pass{max-width:1120px;width:90%;margin:auto;padding:clamp(20px,5vw,72px) 0 42px}
 .pass-layout{max-width:560px;margin:auto}
 .guide h1{font:500 clamp(40px,11.3vw,66px)/1 Anton,'Arial Narrow',sans-serif;margin:0 0 .36em;letter-spacing:-.03em}
 .guide p{max-width:39ch;font-size:var(--fs-base);line-height:1.3;letter-spacing:-.035em;margin:0}
 .guide .action{justify-content:center;text-align:center;margin:20px 0 15px}
 .guide p.hint{font-size:var(--fs-base);max-width:41ch}
-.booklet{position:relative;background:#fffaed;border:1.6px solid;box-shadow:4px 5px var(--ink);padding:4.6%;margin:26px 4px 0 0;animation:issue .46s steps(6) backwards;container-type:inline-size}
-.booklet::before{content:'';position:absolute;inset:0 auto 0 0;width:1.4%;background-color:var(--red);background-image:var(--vermilion)}
-.holder,.pass-links{display:flex;align-items:center;justify-content:space-between}
+.holder{display:flex;align-items:center;justify-content:space-between}
 .holder h2{font-size:clamp(30px,10.4cqw,52px);margin:0}
-.pass-links{font-size:clamp(13px,4.4cqw,17px);letter-spacing:-.035em;margin-bottom:-2%}
 .swap{font-size:clamp(14px,4.4cqw,18px);color:var(--blue);text-decoration:underline}
 .idphoto{width:29%;aspect-ratio:1;background:var(--blue) var(--sea-ink);transform:rotate(4deg);border:4px solid #fff9ec;box-shadow:1px 2px 3px #2418033b}
 .idphoto canvas{width:100%;height:auto}
@@ -808,14 +800,10 @@ main.museum.returning .fan .ticket,.returning .disc,
 .stamp.visited{border:3px double var(--blue);transform:rotate(-4deg);color:var(--blue)}
 .stamp.visited:is(:hover,:focus-visible){color:white}
 .stamp.visited:nth-child(2n){transform:rotate(4deg)}
-.pass .keepsakes{max-width:570px;margin:50px auto 0}
-.pass .keepsakes h2{font-size:clamp(30px,6vw,45px)}
-.pass details{max-width:570px;margin:auto}
 @media(min-width:820px){
  .pass-layout{max-width:none;display:grid;grid-template-columns:44% 49%;justify-content:space-between;align-items:center}
  .guide h1{font-size:clamp(51px,6.3vw,87px);max-width:100%;text-wrap:balance}
  .guide .action{max-width:350px;font-size:var(--fs-base)}
- .booklet{margin-top:0;transform:rotate(1.5deg)}
 }
 #app .ocean .bubble:not([hidden]){display:block;position:absolute;width:fit-content;max-width:min(330px,100% - 24px);background:#ff4925;color:#111116;padding:16px 40px 17px 18px;box-shadow:none;animation:remark .2s steps(4) backwards;transform-origin:var(--tip) 100%}
 #app .ocean .bubble::after{content:'';position:absolute;top:calc(100% - 1px);left:calc(var(--tip) - 15px);border:16px solid transparent;border-top:19px solid #ff4925}
@@ -824,7 +812,7 @@ main.museum.returning .fan .ticket,.returning .disc,
 #app .ocean .bubble p{margin:0;font:650 var(--fs-base)/1.3 Work,sans-serif;letter-spacing:-.035em;text-wrap:pretty}
 #app .ocean .bubble button{width:40px;height:40px;font-size:var(--fs-m)}
 @keyframes remark{from{transform:scale(.85) rotate(-2deg);opacity:.2}}
-@media(prefers-reduced-motion:reduce){#app .ocean .bubble:not([hidden]),.booklet{animation:none}}
+@media(prefers-reduced-motion:reduce){#app .ocean .bubble:not([hidden]){animation:none}}
 
 
 .ocean{overflow:clip}
@@ -856,18 +844,6 @@ main.landing{position:relative}
 .ocean .find.collected:after{content:'';position:absolute;width:15%;aspect-ratio:1;border:2px solid var(--paper);border-radius:50%;background:var(--blue);bottom:3%;right:1%}
 #app .weather{display:block;font:550 var(--fs-s)/1.5 Work,sans-serif;letter-spacing:-.02em;margin:28px auto 0;text-align:center;max-width:560px}
 .weather a{display:inline-block;margin-left:4px;color:var(--blue)}
-.pass .booklet{scroll-margin:120px}
-.pass .keepsakes{max-width:760px;margin:36px auto 18px;padding-top:26px;border-top:1px solid}
-.pass .keepsakes h2{margin:0 0 10px}
-.pass .keepsakes p{max-width:48ch;font-size:var(--fs-base)}
-.pass .keepsakes .collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,44%),1fr));gap:10px}
-.collection button{padding:10px 0 12px;border-bottom:1px dotted;display:grid;align-content:start;justify-items:center;gap:6px;min-width:0}
-.collection button[aria-expanded=true]{background:#e2d7c6}
-.collection strong{font:650 var(--fs-base)/1.1 Work,sans-serif}
-.collection svg,.blank-print{display:grid;place-items:center;aspect-ratio:1;width:min(108px,88%);margin:auto}
-.blank-print{border:2px dashed;border-radius:50%;color:var(--blue);font:650 var(--fs-s)/1 Work,sans-serif}
-.keepsakes .print-note:not([hidden]){display:block;background:#fff9e9;padding:18px;border-left:4px solid var(--blue);scroll-margin-bottom:24px}
-.print-note p{margin:0}
 .stamp-ink{color:var(--ink);transform:rotate(var(--tilt));opacity:var(--o);font-family:Work,sans-serif;font-weight:650;letter-spacing:0}
 @media(max-height:500px){
  #app .ocean .bubble:not([hidden]){max-height:calc(100% - 20px);overflow:auto;touch-action:pan-y}
@@ -876,10 +852,6 @@ main.landing{position:relative}
 }
 #app .ocean{background:var(--blue) var(--ocean)}
 
-#app .pass .keepsakes .print-note[hidden]{display:none}
-#app .pass .keepsakes .collection{grid-template-columns:repeat(3,minmax(0,1fr))}
-#app .pass .keepsakes .collection strong{font-size:var(--fs-s)}
-@media(min-width:700px){#app .pass .keepsakes .collection{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 
 /* The weather sheet sits over the film. Only the film has a paper back. */
@@ -888,12 +860,6 @@ main.landing{position:relative}
 #app .tray-head h2{font-size:clamp(20px,5.7vw,35px);margin:0}
 .tray-head span{font-size:clamp(12px,3vw,16px);text-align:right;line-height:1.1;letter-spacing:-.035em}
 .tray-head{gap:10px}
-.passport-page{display:grid;gap:40px}
-#app .pass-front h1{font-size:clamp(39px,10.7vw,76px);margin:0 0 30px}
-#app .pass-front .action{width:100%;margin-top:24px;font-size:var(--fs-m)}
-.pass-links{margin-top:12px;border-top:1px dashed}
-#app .pass-pages .keepsakes{border:none;margin:0;padding:0}
-.pass-pages .keepsakes h2 span{color:var(--ink);font-size:.6em;white-space:nowrap;letter-spacing:-.035em}
 .stubs h2{font-size:clamp(26px,6vw,36px);margin-bottom:20px}
 .stub{background:var(--red) var(--vermilion);display:flex;align-items:center;width:100%;gap:3%;margin:12px 0;padding-right:4%;clip-path:polygon(.4% 2%,99.8% 0,99.5% 48%,98.7% 56%,100% 63%,99.8% 99%,0 100%,.4% 61%,1.4% 53%,0 46%)}
 .stub span:first-child{padding:16px 4%;margin-right:1%;border-right:2px dashed}
@@ -901,12 +867,6 @@ main.landing{position:relative}
 .stub span:last-child{margin-left:auto;font-size:var(--fs-s);letter-spacing:-.035em}
 .stub:hover{transform:rotate(-1deg)}
 @media(min-width:875px){
- .passport-page{grid-template-columns:45% 1fr;gap:9%;align-items:start}
- .pass-front{position:sticky;top:106px}
- #app .pass-front h1{font-size:min(5.2vw,72px)}
- .pass-inner,.pass-pages{min-width:0}
- .passport-page .keepsakes h2{font-size:clamp(32px,3.8vw,48px)}
- #app .pass .keepsakes .collection{grid-template-columns:repeat(3,minmax(0,1fr))}
  #app main.pass{overflow:visible}
 }
 
@@ -940,7 +900,7 @@ main.landing{position:relative}
 .card-links a{font:500 clamp(13px,3.6cqw,18px)/1.3 Work,sans-serif;letter-spacing:-.03em;color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:36px}
 .card-links a:hover{text-decoration-thickness:2px}
 .card-links a:focus-visible{outline-offset:3px}
-.post .exchange{padding:5% 0 26cqw;overflow:visible}
+.exchange:has(.offering){padding:5% 0 26cqw;overflow:visible}
 /* Cut through each sleeve at an angle and leave a slim paper rim. */
 .offering{position:absolute;width:36%;aspect-ratio:1;bottom:0;pointer-events:none;filter:drop-shadow(1.5px 1.5px #fffaf0) drop-shadow(-1.5px -1.5px #fffaf0) drop-shadow(0 2px 1px #32180836)}
 .offering::before{
@@ -955,9 +915,9 @@ main.landing{position:relative}
 @media(prefers-reduced-motion:no-preference){
  /* Both hands take the weight at the same instant, then settle together. */
  .post .exchange.awaiting:not(.delivered):not(:focus-within){opacity:0}
- .post .exchange.delivered{animation:catch-card .48s .5s}
+ .exchange.delivered{animation:catch-card .48s .5s}
  .delivered .calling-card{animation:deliver .5s backwards}
- .delivered .offering{animation:accept .41s .09s backwards;transform-origin:24% 83%}
+ .delivered .offering{animation:accept .41s .09s backwards;transform-origin:50% 83%}
  .delivered .offering.right{animation-duration:.34s;animation-delay:.16s}
  @keyframes deliver{
   from{transform:translate(6%,-27%) rotate(9deg) scale(.91);opacity:0}
@@ -1027,7 +987,7 @@ main.landing{position:relative}
  .exhibit-list button:hover{text-decoration:underline}
  .on-view aside{position:sticky;top:100px;max-height:calc(100dvh - 116px);overflow:auto}
 }
-body:has(.viewer[open],.wall-card[open]){overflow:hidden}
+body:has(.viewer[open],.wall-card[open],.invite-card[open]){overflow:hidden}
 .viewer{background:#15151b;color:var(--paper);margin:0;padding:0 4% env(safe-area-inset-bottom);width:100%;max-width:none;height:100dvh;max-height:none;border:0}
 .viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
 .viewer-head,.viewer-foot{font-size:var(--fs-base);font-weight:650;letter-spacing:-.035em;min-height:62px;padding:6px 0}
@@ -1142,30 +1102,17 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 .chart .door:is(:hover,:focus-visible)+.caption small,.chart .caption:hover small{color:var(--blue)}
 .pass-route li+li:after{content:'';position:absolute;top:1.65cqw;left:-1.7cqw;width:1.9cqw;height:1.9cqw;border:solid;border-width:.6cqw .6cqw 0 0;rotate:45deg}
 .pass-route button{font:inherit;letter-spacing:inherit;width:100%;display:block;padding:8.6cqw 0 0;margin-top:-8.6cqw;position:relative;text-wrap:balance}
-.pass-route button span{display:block;font:420 clamp(12px,3.15cqw,16px)/1.16 Work,sans-serif;letter-spacing:-.02em;margin-top:1.6cqw}
 .pass-route button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.14em}
 .pass-route button:focus-visible{outline-offset:3px;outline-color:currentColor}
-.handover .seal{animation:markPass .19s steps(4) .43s backwards}
-@keyframes markPass{from{scale:2;opacity:0}to{scale:1;opacity:1}}
-#app .pass-front h1{margin:0 0 16px}
-#app .pass-front>p,.pass-pages p,.info p{font-size:var(--fs-base);line-height:1.5;max-width:50ch}
-.pass-front .booklet{animation:none;padding:0;rotate:-1deg;transform:none;margin:23px 4px 0 0}
-.pass-front .booklet:before{display:none}
-.pass-front .pass-links{margin:0;padding:1% 5%;border:0}
-#app .pass-front .action{margin:22px 0 0;font-size:clamp(18px,4.9vw,22px)}
-#app .pass-pages h2{margin:0 0 10px;font-size:clamp(28px,6.8vw,40px);line-height:1.1}
-#app .pass-pages>:is(.keepsakes,.saved-contact,h2){margin:38px 0 0;padding-top:24px;border-top:1px solid}
+
+.info p{font-size:var(--fs-base);line-height:1.5;max-width:50ch}
 .admit{width:100%;display:grid;grid-template-columns:14% 1fr auto;align-items:center;text-align:left;background:var(--red) var(--vermilion);color:var(--ink);padding:0 4% 0 0;gap:4%;margin:11px 0;clip-path:polygon(0 1%,99% 0,100% 38%,98.8% 50%,100% 63%,99.6% 99%,0 100%,1% 51%);font-size:var(--fs-s);letter-spacing:-.035em;font-weight:550}
 .admit.seen{background:#fffaee;box-shadow:inset 0 0 0 2px #332c2459;color:var(--blue)}
 .admit span:first-child{display:grid;place-items:center;min-height:74px;height:100%;border-right:2px dashed;font-weight:650}
 .admit strong{display:block;font:500 var(--fs-m)/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:-.03em}
 .admit:hover span:last-child{text-decoration:underline}
 #app .pass .programme p{margin:0 0 18px}
-#app .pass .pass-pages p{font-size:var(--fs-base)}
-#app .pass .pass-pages h2:has(+ details){margin-bottom:20px}
 @media(max-width:355px){.admit{gap:3%;grid-template-columns:11% 1fr auto}.admit span:nth-child(2){font-size:var(--fs-xs)}}
-@media(min-width:875px){.pass-front{top:calc(var(--bar) + 32px)}}
-@media(max-height:680px){.pass-front{position:static}}
 
 /* The information desk */
 #app .info .kiosk{position:relative;overflow:visible;margin-bottom:22px}
@@ -1188,11 +1135,15 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 #app .ocean .lenses .locate svg{display:block;width:22px;height:22px}
 #app .ocean .lenses{max-width:418px}
 #app .ocean .lenses .instructions{margin-right:0}
-#app .chart .find.hinted{z-index:7;outline:none}
+#app .chart .find.hinted{z-index:7}
 .locator-slip{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;rotate:-4deg;
  white-space:nowrap;pointer-events:none;background:var(--blue) var(--sea-ink);color:#fff9ed;
  font:650 23px/1.1 Work,sans-serif;letter-spacing:-.03em;padding:8px 14px;scale:var(--reading);transform-origin:bottom;
  box-shadow:2px 3px 0 #16161a30;outline:2px solid #fff9ed}
+.hinted .rental-sign{opacity:0}
+.chart.overview .locator-slip{scale:max(var(--reading),1.85)}
+.locator-slip.below{top:calc(100% + 10px);bottom:auto;transform-origin:top;rotate:3deg}
+.locator-slip.below:before,.locator-slip.below:after{top:auto;bottom:100%;rotate:180deg}
 .locator-slip:before{content:'';position:absolute;top:100%;left:calc(50% - 12px);border:12px solid transparent;border-top-color:#fff9ed}
 .locator-slip:after{content:'';position:absolute;top:97%;left:calc(50% - 9px);border:9px solid transparent;border-top-color:var(--blue)}
 @media(prefers-reduced-motion:no-preference){
@@ -1200,98 +1151,148 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 }
 @keyframes place-slip{from{transform:translate(6px,-18px) rotate(10deg);opacity:0}70%{transform:translateY(2px);opacity:1}}
 #app .boarding .guest em{text-wrap:balance;font-weight:550;max-width:19ch}
-#app .pass-front .booklet{margin-top:20px}
-#app .pass-front>p{margin:24px 0 16px}
-.choices{display:grid;gap:0}
-.choices button{display:flex;justify-content:space-between;text-align:left;align-items:center;font-size:var(--fs-base);line-height:1.1;letter-spacing:-.035em;padding:15px 0}
-.choices button.primary-stop{background:var(--blue) var(--sea-ink);color:#fff7e6;padding:17px 18px;font-weight:650;font-size:var(--fs-m)}
-.choices .island-link{display:block;width:100%;margin-top:12px;color:var(--blue)}
-.choices button:hover{text-decoration:underline}
-.choices small{display:block;text-transform:none;font:400 var(--fs-base)/1.3 Work,sans-serif;letter-spacing:-.035em;color:var(--ink);margin-top:5px}
-#app .pass .keepsakes .slot strong{text-wrap:balance;padding-inline:2px}
+/* The pass opens flat. The route and the stamp sheet share a perforated edge. */
 #app .stamp-desk button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-#app .pass .keepsakes{padding:0;margin:0;border:0}
-#app .pass .keepsakes h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-#app .pass .keepsakes p{margin:12px 0}
-#app .pass .keepsakes .find-help{margin:0 0 15px}
-#app .pass .keepsakes .collection{gap:0 9px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-#app .pass .collection .slot:last-of-type:nth-of-type(3n+1){grid-column:2}
-#app .pass .collection .slot{padding:12px 0;gap:6px;grid-template-rows:auto 1fr auto;align-content:stretch;line-height:1.1;min-width:0;background:transparent}
-#app .pass .collection .slot[aria-expanded=true]{background:#fffaf0;border-bottom-color:transparent}
-#app .pass .slot .stamp-ink{width:88%;max-width:112px;aspect-ratio:1}
-#app .pass .slot span{font-size:clamp(12px,3.4vw,14px);color:var(--blue);font-weight:550;letter-spacing:-.035em;text-decoration:underline;text-underline-offset:2px}
-#app .pass .slot:is(:hover,:focus-visible) .stamp-ink{opacity:1}
-#app .pass .slot:not(.printed):is(:hover,:focus-visible) .stamp-ink{color:var(--blue);opacity:.69}
-#app .pass .print-note{grid-column:1/-1;min-width:0;font:400 var(--fs-base)/1.3 Work,sans-serif;letter-spacing:-.035em;padding:18px;border:0;background:#fffaf0}
-#app .pass .print-note>strong{font-size:var(--fs-m)}
-#app .pass .print-note p{font-size:var(--fs-base);margin-bottom:0}
-@media(min-width:530px) and (max-width:874px), (min-width:1160px){
- #app .pass .keepsakes .collection{grid-template-columns:repeat(8,minmax(0,1fr))}
- #app .pass .collection .slot,#app .pass .collection .slot:last-of-type:nth-of-type(3n+1){grid-column:span 2}
- #app .pass .collection .slot:nth-of-type(5):nth-last-of-type(3){grid-column:2/span 2}
+.passport-page{
+ display:grid;grid-template-columns:45% minmax(0,1fr);align-items:start;
+ position:relative;isolation:isolate;max-width:1120px;margin:auto;
+ --sheet:#fff9ed;--perforation:1.5px dashed #7b654d88
 }
-@media(min-width:875px) and (max-height:959px){.pass-front{position:static}}
-@media(max-width:874px){.passport-page{gap:30px}}
-@media(max-width:365px){#app .pass .collection .slot strong{font-size:var(--fs-xs)}}
+.passport-page:before{
+ content:'';position:absolute;inset:-4px -2px;z-index:-1;
+ background:var(--sheet) var(--stone);background-blend-mode:soft-light;
+ clip-path:polygon(.25% .6%,13% .2%,22% .35%,35% .1%,45% .6%,60% .25%,80% .48%,99.8% 0,100% 12%,99.8% 18%,100% 38%,99.85% 55%,100% 87%,99.8% 99.7%,74% 100%,69% 99.7%,60% 100%,45% 99.5%,25% 100%,12% 99.76%,.15% 100%,0 60%,.2% 20%);
+ border-left:clamp(7px,1vw,12px) solid var(--red)
+}
+.pass-front,.keepsakes{min-width:0;container-type:inline-size}
+.pass-front{padding:7.5% 0 1.5%;margin-left:10px}
+#app .pass-front h1{font-size:clamp(42px,13.7cqw,74px);margin:0 7%;line-height:1.08;letter-spacing:-.03em}
+.pass-front .pass-print{background:transparent}
+.pass-front .pass-id{border:0;padding:6cqw 7cqw 7cqw}
+.pass-front .pass-id strong{font:670 max(1.25rem,6.65cqw)/1.08 Work,sans-serif;letter-spacing:-.055em}
+.pass-front .pass-id span{font-size:max(.9375rem,4cqw);font-weight:430;line-height:1.16;max-width:50cqw}
+.pass-front .pass-id .seal{bottom:3.6cqw}
+.pass-front .pass-route{padding-block:5.5cqw 6cqw}
+.pass-front .pass-route button{font-size:max(.875rem,3.8cqw);text-wrap:balance}
+.pass-options{border:none;margin:0 7%;padding:1.2cqw 0 0}
+.pass-options summary{font:550 var(--fs-s)/1.2 Work,sans-serif;width:fit-content;padding-right:1.55em}
+.pass-options summary:after{font-size:1.2em;right:0}
+.pass-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.pass-links .swap{font-size:var(--fs-s)}
+.keepsakes{align-self:stretch;border-left:var(--perforation);padding:6.5% 7% 4%}
+#app #stamp-heading{margin:0;font:650 clamp(1.55rem,6.8cqw,2.4rem)/1.1 Work,sans-serif;letter-spacing:-.055em}
+.stamp-count{font:500 var(--fs-base)/1.35 Work,sans-serif;margin-top:6px;letter-spacing:-.025em}
+.collection{display:flex;flex-wrap:wrap;justify-content:center;row-gap:5cqw;margin:6cqw -2cqw}
+.slot{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;gap:2cqw;width:25%;min-width:0;scroll-margin-block:110px 40px}
+.slot strong{font:550 max(.8125rem,2.95cqw)/1.13 Work,sans-serif;letter-spacing:-.03em;text-wrap:balance;max-width:100%;padding-inline:.6cqw}
+.slot .stamp-ink{display:block;width:81%;height:auto;max-width:115px;aspect-ratio:1;mix-blend-mode:multiply}
+.slot:not(.printed) .stamp-ink{color:#796c58;opacity:.44}
+.slot:focus-visible strong{color:var(--blue)}
+@media(hover:hover){
+ .slot:hover strong{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+ .slot:not(.printed):hover .stamp-ink{opacity:.76}
+}
+.stamp-guide{border-top:var(--perforation);padding-top:4cqw;font-size:var(--fs-s);line-height:1.35;letter-spacing:-.02em;text-wrap:pretty}
+.print-note,.stamp-index{scroll-margin-block:calc(var(--bar) + 18px) 25px}
+.all-stamps{color:var(--blue);font-size:var(--fs-s);text-decoration:underline}
+.print-note>.stamp-ink{float:right;width:min(24%,112px);margin:0 0 4cqw 3cqw;mix-blend-mode:multiply}
+#app #stamp-place{font:500 max(.8125rem,3cqw)/1.25 'Syne Mono',monospace;text-transform:uppercase;letter-spacing:.07em;margin:5cqw 0 1.6cqw}
+.print-note .island-story{clear:both}
+.print-note .island-story h3{font-size:max(1.9rem,8cqw)}
+#app .pass .print-note .island-story p{font-size:var(--fs-base);line-height:1.45}
+@media(prefers-reduced-motion:no-preference){
+ .slot.fresh .stamp-ink{animation:dry-ink .58s .08s backwards}
+ .handover .seal{--o:1;animation:dry-ink .42s .4s backwards}
+ @keyframes dry-ink{0%{opacity:.25}24%{opacity:1;filter:brightness(.58)}100%{opacity:var(--o);filter:brightness(1)}}
+}
+@media(max-width:874px){
+ .passport-page{max-width:520px;grid-template-columns:minmax(0,1fr)}
+ .pass-front{padding:5.5% 0 0;margin-left:7px}
+ .pass-front .pass-id{padding-block:3.5cqw 5cqw}
+ .pass-front .pass-id .seal{bottom:2.5cqw}
+ .pass-front .pass-route{padding-block:4.2cqw 4cqw}
+ .pass-options{padding:0}
+ .keepsakes{border-left:0;border-top:var(--perforation);padding:6% 6% 6% 8%}
+}
+@container (width < 17.5rem){
+ .slot{width:33.33%}
+ .slot:nth-child(n+4){width:25%}
+ .slot strong{font-size:.75rem}
+ .pass-front .pass-route li:before,.pass-front .pass-route li:after,.pass-front .pass-route ol:before{display:none}
+ .pass-front .pass-route ol{grid-template-columns:minmax(0,1fr)}
+ .pass-front .pass-route button{padding:6px;margin:0}
+ .pass-front .pass-route li+li{border-top:1px dashed #fff8e9a1}
+}
+@container (width < 15rem){
+ .slot,.slot:nth-child(n+4){width:50%}
+ .pass-front .pass-id{display:block}
+ .pass-front .pass-id span{max-width:none}
+ .pass-front .idphoto,.pass-front .seal{display:none}
+}
 /* Rubber stamp and the print it leaves behind. */
 #app .ocean .bubble:has(.stamp-desk){width:min(336px,100% - 24px);padding:16px;background:var(--paper);box-shadow:2px 3px var(--ink)}
 #app .ocean .bubble:has(.stamp-desk):after{border-top-color:var(--paper)}
 #app .stamp-desk{
  --die:88px;--rim:50%;position:relative;display:flex;align-items:center;
- border-top:1.5px dashed #50402f88;height:calc(var(--die) + 32px);margin-top:12px;isolation:isolate
+ border-top:1.5px dashed #50402f88;min-height:calc(var(--die) + 32px);margin-top:12px;isolation:isolate
 }
 #app .square-die{--rim:11%}
 #app .stamp-desk button,#app .ocean .bubble .stamp-desk button{
- position:static;width:100%;height:100%;padding:0;border:0;display:flex;align-items:center;text-align:left;
+ position:static;width:100%;height:auto;align-self:stretch;padding:12px 0;border:0;display:flex;align-items:center;text-align:left;
  color:var(--blue);font:600 var(--fs-base)/1.2 Work,sans-serif;letter-spacing:-.035em;text-decoration:underline;text-underline-offset:4px
 }
-#app .stamp-desk button span{width:calc(100% - var(--die) - 24px)}
+#app .stamp-desk button span,#app .stamp-desk>span{width:calc(100% - var(--die) - 24px);overflow-wrap:anywhere}
 #app .stamp-desk>span{font-size:var(--fs-base);color:var(--ink);font-weight:550}
 #app .stamp-desk .stamp-ink,.stamp-site{
  position:absolute;width:var(--die);height:var(--die);top:50%;right:12px;
  margin:0;translate:0 -50%;pointer-events:none;display:block
 }
-.stamp-site{rotate:var(--angle)}
-.cast-shadow{position:absolute;inset:78% 3% 1%;background:#29180875;filter:blur(4px);border-radius:40%;transform:translate(5%,25%)}
+.stamp-site{rotate:var(--angle);transform-origin:50% 70%}
+.cast-shadow{
+ position:absolute;inset:78% 4% 5%;border-radius:50%;
+ background:#29180864;filter:blur(4px);transform:translate(5%,2%)
+}
 .stamp-cutout{
- position:absolute;inset:-4%;background:url(../assets/collage/hand-stamp.webp) center/contain no-repeat;
- transform-origin:50% 95%;transform:translate(-3%,-11%) rotate(9deg);
- filter:drop-shadow(1px 1px 0 #fff8e9) drop-shadow(-1px -1px 0 #fff8e9) drop-shadow(1px 2px 1px #32180836)
+ position:absolute;inset:0;background:url(../assets/collage/hand-stamp.webp) center/contain no-repeat;
+ transform-origin:50% 98%;transform:translate(-3%,-8%) rotate(9deg)
 }
 #app .stamp-desk .press-print:disabled{opacity:1;cursor:default}
 #app .stamp-desk .press-print:active{opacity:1}
+/* The block rocks onto its lower edge, stays under pressure until release,
+   then lifts away. The print keeps the same size, angle and position. */
 @media(prefers-reduced-motion:no-preference){
- .press-print.lower .stamp-cutout{animation:ink-down .35s both}
- .press-print.lower .cast-shadow{animation:shade-down .35s both}
- .press-print.lift .stamp-cutout{animation:ink-up .46s both}
- .press-print.lift .cast-shadow{animation:shade-up .46s both}
- .press-print.lift .stamp-ink{animation:ink-transfer .46s both}
+ .press-print.lower .stamp-cutout{animation:ink-down .31s both}
+ .press-print.lower .cast-shadow{animation:shade-down .31s both}
+ .press-print.lift .stamp-cutout{animation:ink-up .47s both}
+ .press-print.lift .cast-shadow{animation:shade-up .47s both}
+ .press-print.lift .stamp-ink{animation:ink-transfer .47s both}
 }
 @keyframes ink-down{
- 0%{transform:translate(-3%,-11%) rotate(9deg)}
- 28%{transform:translate(-2%,-17%) rotate(-3deg);animation-timing-function:cubic-bezier(.57,.04,.89,.55)}
- 69%{transform:translateY(-1%) rotate(-1deg)}
- 79%{transform:translateY(0) rotate(.6deg)}
- 100%{transform:translateY(-1%)}
+ 0%{transform:translate(-3%,-8%) rotate(9deg)}
+ 34%{transform:translate(1%,-22%) rotate(-4deg);animation-timing-function:cubic-bezier(.58,.04,.86,.54)}
+ 76%{transform:translateY(-3%) rotate(-1.5deg)}
+ 88%{transform:translateY(-1%) scaleY(.95)}
+ 100%{transform:translateY(-1%) scaleY(.98)}
 }
 @keyframes shade-down{
- 28%{transform:translate(8%,35%);filter:blur(6px)}
- 69%,100%{transform:translateY(18%) scale(1,.38);filter:blur(1px)}
+ 34%{opacity:.55;transform:translate(9%,22%)}
+ 76%,100%{opacity:1;transform:translateY(34%) scaleY(.42);filter:blur(1px)}
 }
 @keyframes ink-up{
- 0%,16%{transform:translateY(-1%)}
- 30%{transform:translate(0,-5%) rotate(3deg)}
- 56%{transform:translate(2%,-18%) rotate(8deg);opacity:1}
- 100%{transform:translate(10%,-31%) rotate(14deg);opacity:0}
+ 0%,12%{transform:translateY(-1%) scaleY(.98)}
+ 24%{transform:translate(1%,-7%) rotate(4deg);animation-timing-function:cubic-bezier(.4,.1,.3,1)}
+ 66%{transform:translate(12%,-59%) rotate(12deg);opacity:1}
+ 100%{transform:translate(25%,-80%) rotate(17deg);opacity:0}
 }
 @keyframes shade-up{
- 0%,16%{transform:translateY(18%) scale(1,.38);filter:blur(1px)}
- 70%,100%{transform:translate(10%,30%);filter:blur(6px);opacity:0}
+ 0%,12%{transform:translateY(34%) scaleY(.42);filter:blur(1px)}
+ 62%,100%{transform:translate(15%,50%);filter:blur(5px);opacity:0}
 }
-/* Reveal the ink from the edge of the wooden block as it lifts. */
 @keyframes ink-transfer{
- 0%,15%{clip-path:inset(100% 0 0)}
- 53%,100%{clip-path:inset(0)}
+ 0%,10%{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);filter:brightness(.72)}
+ 24%{clip-path:polygon(0 79%,100% 91%,100% 100%,0 100%)}
+ 49%{clip-path:polygon(0 33%,100% 51%,100% 100%,0 100%)}
+ 72%,100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);filter:brightness(1)}
 }
 @media(max-width:360px){#app .stamp-desk button,#app .ocean .bubble .stamp-desk button{font-size:var(--fs-s)}}
 
@@ -1347,10 +1348,10 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 #app .ocean .bubble [aria-label=Dismiss]{width:44px;height:44px;line-height:1;font-family:Work,sans-serif}
 #app .ocean .bubble [aria-label=Dismiss]:focus-visible{outline:2px solid var(--blue);outline-offset:-5px}
 /* Two paper selection keys and a return cup for the coin and can. */
-.dispenser{position:relative;display:grid;grid-template-columns:58px 1fr 1fr;align-items:center;
+.dispenser{container:drinks / inline-size;position:relative;display:grid;grid-template-columns:58px 1fr 1fr;align-items:center;
  gap:8px;max-width:360px;margin-top:12px;padding:4px 0}
 #app .dispenser .vend,#app .ocean .dispenser .vend{
- display:block;position:static;width:auto;min-width:0;height:52px;padding:4px 5px;
+ display:block;position:static;width:auto;min-width:0;min-height:52px;height:auto;padding:7px 5px;overflow-wrap:anywhere;
  font:500 var(--fs-base)/1.1 Anton,'Arial Narrow',sans-serif;letter-spacing:.01em;
  text-wrap:balance;text-align:center;border:1.6px solid var(--ink);box-shadow:2px 3px var(--ink)
 }
@@ -1379,8 +1380,12 @@ body:has(.viewer[open],.wall-card[open]){overflow:hidden}
 @keyframes deliver-can{from{transform:translateY(-65px) rotate(25deg)}54%{transform:translateY(4px) rotate(-17deg)}76%{transform:translateY(-6px) rotate(3deg)}}
 @media(max-height:650px),(max-width:355px){
  .dispenser{margin-top:6px;gap:6px;grid-template-columns:51px 1fr 1fr;padding:0}
- #app .dispenser .vend,#app .ocean .dispenser .vend{font-size:var(--fs-s);height:46px}
+ #app .dispenser .vend,#app .ocean .dispenser .vend{font-size:var(--fs-s);min-height:46px}
  #app .bubble:has(.dispenser) .stamp-desk{--die:70px}
+}
+@container drinks (width < 16rem){
+ .chute{grid-row:1 / 3}
+ .vend{grid-column:2 / -1}
 }
 .tea-order{display:flex;align-items:center;justify-content:space-between;gap:8px;
  margin:12px 0 1px;max-width:332px;padding:8px 11px 9px;rotate:-1deg;color:var(--paper);
@@ -1591,8 +1596,7 @@ main.spread{row-gap:0}
  .stop:is(:hover,:focus-visible) strong span{translate:3px -3px}
  .studio details[open]>*:not(summary),.print-note,.print-story{animation:uncover .24s steps(6) both}
  @keyframes uncover{from{transform:translateY(-7px);opacity:0}}
- .slot .stamp-ink{transition:transform .19s steps(4)}
- .slot:is(:hover,:focus-visible) .stamp-ink{transform:rotate(-5deg) translateY(-2px)}
+ .slot .stamp-ink{transition:opacity .15s,color .15s}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
 
@@ -1793,8 +1797,6 @@ main.spread{row-gap:0}
  #app .boarding .guest em{font-size:1rem;text-wrap:pretty;line-height:1.26;overflow-wrap:anywhere;max-width:100%}
  #app .pass-links{flex-wrap:wrap}
  #app .pass-links .swap{font-size:.875rem}
- #app .pass .keepsakes .collection{grid-template-columns:repeat(2,minmax(0,1fr))}
- #app .pass .keepsakes h2{flex-wrap:wrap}
  #app .wall-card dl div{display:block}
  #app .wall-card dd{margin-top:5px}
  #app .wall-card .label-bar small{font-size:.75rem}
@@ -1806,11 +1808,9 @@ main.spread{row-gap:0}
  #app .bubble .stamp-total{font-size:.65rem}
 }
 
-#app .ticket:focus-visible,#app .print-note:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#app .ticket:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#app .print-note:focus{outline:none}
+#app .print-note:focus-visible .all-stamps{text-decoration-thickness:2px}
 #app:has(.map) #quick:focus-visible,
 #app .landing button:focus-visible{outline-color:var(--paper)}
 #app .ocean .find:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 4px var(--paper)}
-@container (width < 19rem){
- #app .pass .slot span{font-size:.75rem}
- #app .pass .collection .slot:last-of-type:nth-of-type(3n+1){grid-column:1/-1;justify-self:center;width:50%}
-}

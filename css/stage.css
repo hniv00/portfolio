@@ -85,6 +85,20 @@
 @media(max-width:780px){
  .stage-invite{display:grid;padding:36px 8% 30px}
 }
+/* Hand over the same card without taking the visitor away from the programme. */
+.invite-card{
+ width:min(100%,720px);max-width:none;max-height:100dvh;margin:auto;
+ padding:12px 0 24px;border:0;background:transparent;color:var(--ink);overscroll-behavior:contain
+}
+.invite-card:focus{outline:none}
+.invite-card::backdrop{background:#092bb8 var(--sea-ink,none);opacity:1}
+.print-story p{text-wrap:pretty}
+.invite-card form{width:90%;margin:auto;text-align:right}
+.invite-card form button{color:var(--paper);font-size:var(--fs-base);min-width:44px}
+.invite-card form button:hover{text-decoration:underline}
+.invite-card form button:focus-visible{outline-color:var(--paper);outline-offset:3px}
+.invite-card .meishi{width:92%;max-width:630px;margin:0 auto}
+.invite-card .card-links a{min-height:44px;font-size:max(.875rem,3.55cqw);overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
  .stage-invite.taped:after{animation:stick-tape .24s .32s backwards}
  @keyframes stick-tape{

@@ -1,17 +1,17 @@
-import {stage,bindStage} from './stage.js?v=7'
+import {stage,bindStage} from './stage.js?v=8'
 import {benchConversation,bindBench,leaveBench} from './bench.js?v=41'
 import {islandOrigin} from './backstage.js?v=7'
-import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=30'
-import {businessCard} from './card.js?v=33'
+import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=31'
+import {businessCard} from './card.js?v=34'
 import {titles} from './titles.js?v=1'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=15'
-import {passport,bindPass} from './stations.js?v=32'
-import {createWorld} from './explore.js?v=37'
+import {passport,bindPass} from './stations.js?v=33'
+import {createWorld} from './explore.js?v=38'
 import {buildingsIn,placesImage} from './islands.js?v=24'
 import {shoeCheck,shoeroom,names} from './feet.js?v=14'
 import {runLanding,runDeck} from './landing.js?v=27'
-import {studio,caseStudies as cases} from './content.js?v=35'
+import {studio,caseStudies as cases} from './content.js?v=36'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
 const panorama=matchMedia('(min-width: 820px) and (min-aspect-ratio: 9/5)')
@@ -61,16 +61,14 @@ function landing(){
 function pass(){
  return `<div class="passport-page">
   <div class="pass-front">
-   <h1>Your festival pass</h1>
-   <div class="booklet">
-    ${passPrint(names[state.who],state.who,venues,true,state.visited)}
+   <h1>Festival pass</h1>
+   ${passPrint(names[state.who],state.who,venues,true,state.visited)}
+   <details class="pass-options">
+    <summary>Pass options</summary>
     <div class="pass-links">${button('ferry','Change character','swap')}${button('landing','Replay arrival','swap')}</div>
-   </div>
-   <div class="choices">
-    ${button('info','About this site ↗','island-link')}
-   </div>
+   </details>
   </div>
-  <div class="pass-pages">${passport(state)}</div>
+  ${passport(state)}
  </div>`
 }
 function mapView(){return world.worldHTML({state,venues})}
@@ -134,7 +132,7 @@ async function render(){
  let gallery
  if(/^case[0-3]$/.test(route)){
   try{
-   gallery=await import('./exhibition.js?v=42')
+   gallery=await import('./exhibition.js?v=43')
   }catch{
    if(request!==navigation)return
    gallery=null
@@ -167,7 +165,7 @@ async function render(){
  if(Object.hasOwn(venues,stop)){state.spot=stop;state.location=world.doors[stop];state.wasWide=wide.matches;state.wasPanorama=panorama.matches;collect(state.visited,stop)}
  if(isCase)collect(state.torn,Number(id.at(-1)))
  main.className=page
- const section=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands Festival · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[1]))
+ const section=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[1]))
  document.title=page==='ferry'?'Veronika Hniličková · Senior Product Designer · Design Islands':section+' · Veronika Hniličková'
  main.setAttribute('aria-label',section)
  const content=isCase?gallery.exhibition(+id.at(-1),state.who):views[page]()
@@ -216,17 +214,17 @@ async function render(){
  }
  if(page==='pass'){
   portrait(state.who);bindPass(main,state,save)
-  if(locatePrint==='letter'){
+  if(locatePrint?.id==='letter'){
    main.querySelector('.mail')?.focus({preventScroll:true})
    main.querySelector('.stamp-letter')?.scrollIntoView({block:'center'})
   }
-  const item=locatePrint&&main.querySelector('[data-print="'+locatePrint+'"]')
-  locatePrint=null
+  const item=locatePrint&&main.querySelector('[data-print="'+locatePrint.id+'"]')
   if(item){
-   item.click()
    item.focus({preventScroll:true})
-   item.scrollIntoView({block:'center'})
+   item.closest('.stamp-index').scrollIntoView({block:'nearest'})
+   if(locatePrint.fresh)item.classList.add('fresh')
   }
+  locatePrint=null
  }
  if(page!=='map')buildingsIn(main)
  if(page==='bench')movie=bindBench(main,reduce)
@@ -275,7 +273,7 @@ document.addEventListener('click',e=>{
   stub.style.setProperty('--pull',getComputedStyle(stub).transform)
   b.classList.add('rip');timeout=setTimeout(()=>go('case'+i),585);return
  }
- if(b.dataset.locate)locatePrint=b.dataset.locate
+ if(b.dataset.locate)locatePrint={id:b.dataset.locate,fresh:b.hasAttribute('data-fresh')}
  const id=b.dataset.go
  if(/^pick[012]$/.test(id)){
   state.who=+id.at(-1)

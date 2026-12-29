@@ -1,3 +1,5 @@
+import {businessCard} from './card.js?v=34'
+
 const programme = [
   {
     place:'Design Matters Tokyo · Main stage', date:'14 November 2026',
@@ -15,7 +17,7 @@ const programme = [
     photo:'prague', alt:'Veronika presenting at an open evening in Prague.',
     reverse:'team',reverseAlt:'An internal Agent Experience workshop with colleagues in the room and online.',
     label:'Another workshop',
-    story:'An internal workshop on Agent Experience, with colleagues in Prague and online.'
+    story:'Veronika plans each workshop around what people ask for, what’s changing in the industry and what she and her colleagues are working on.'
   },
   {
     place:'UXcamp Europe · Berlin', date:'23 May 2026',
@@ -71,14 +73,22 @@ export function stage(who){
     <p>${e.copy}</p></div>
     ${eventPrint(e)}
   </section>`).join('')}
-  <div class="invite-wrap"><button class="stage-invite" data-go="post">
+  <div class="invite-wrap"><button class="stage-invite" aria-haspopup="dialog">
    <span>Interested in a talk or a workshop for your team?</span>
    <strong>Invite Veronika →</strong>
-  </button></div></div>`
+  </button></div></div>
+  <dialog autofocus class="invite-card" aria-label="Invite Veronika for a talk or workshop">
+    <form method="dialog"><button>Close ×</button></form>
+    ${businessCard({who})}
+  </dialog>`
 }
 
 export function bindStage(main){
   const invite=main.querySelector('.stage-invite')
+  const card=main.querySelector('.invite-card')
+  card.querySelector('.exchange').classList.add('delivered')
+  invite.onclick=()=>card.showModal()
+  card.onclick=e=>{if(e.target===card)card.close()}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const observer=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting)return
