@@ -386,9 +386,9 @@ export const curiosities = [
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
-    lines: ["Runs on tokens"],
+    lines: ["Got 100 yen?"],
     motif: 'can',
-    fact: "So does Veronika’s AI assistant. While building these islands, she kept running out of credits long before she ran out of ideas.",
+    fact: "If only Veronika’s AI assistant took coins, too. While building these islands, she kept running out of credits long before she ran out of ideas.",
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',

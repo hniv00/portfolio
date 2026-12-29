@@ -2,16 +2,16 @@ import {stage,bindStage} from './stage.js?v=7'
 import {benchConversation,bindBench,leaveBench} from './bench.js?v=41'
 import {islandOrigin} from './backstage.js?v=7'
 import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=30'
-import {businessCard} from './card.js?v=32'
+import {businessCard} from './card.js?v=33'
 import {titles} from './titles.js?v=1'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=15'
-import {passport,bindPass} from './stations.js?v=31'
-import {createWorld} from './explore.js?v=36'
+import {passport,bindPass} from './stations.js?v=32'
+import {createWorld} from './explore.js?v=37'
 import {buildingsIn,placesImage} from './islands.js?v=24'
 import {shoeCheck,shoeroom,names} from './feet.js?v=14'
 import {runLanding,runDeck} from './landing.js?v=27'
-import {studio,caseStudies as cases} from './content.js?v=34'
+import {studio,caseStudies as cases} from './content.js?v=35'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 1/1)')
 const panorama=matchMedia('(min-width: 820px) and (min-aspect-ratio: 9/5)')
@@ -134,7 +134,7 @@ async function render(){
  let gallery
  if(/^case[0-3]$/.test(route)){
   try{
-   gallery=await import('./exhibition.js?v=41')
+   gallery=await import('./exhibition.js?v=42')
   }catch{
    if(request!==navigation)return
    gallery=null

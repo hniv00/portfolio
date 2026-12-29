@@ -1,5 +1,5 @@
 import {objects,drawObject} from './print.js?v=14'
-import {site,curiosities} from './content.js?v=34'
+import {site,curiosities} from './content.js?v=35'
 import {mountains,stock,redInk,blueInk} from './paper.js?v=2'
 import {stampSVG} from './imprint.js?v=14'
 
@@ -30,7 +30,7 @@ function impression(q,date){
  const n=stations.indexOf(q)
  return stampSVG(q,date,{ink:date?(n%2?'#b32c13':'#0d37ad'):'#554b40',tilt:date?angle(q):0,o:date ? .95 : .33})
 }
-// One complimentary festival token per drink. No balance or stamp required.
+// A fresh 100-yen coin for each drink. No balance or stamp required.
 const drinks={peach:'Peach Juice',pocari:'POCARI SWEAT'}
 export function drinkCan(flavour){
  const can=document.createElement('span')
@@ -48,38 +48,39 @@ function vending(story,onVend){
  const unit=document.createElement('div')
  unit.className='dispenser'
  unit.setAttribute('role','group')
- unit.setAttribute('aria-label','Pick a drink. One festival token each.')
+ unit.setAttribute('aria-label','Pick a drink. 100 yen each.')
  unit.innerHTML='<div class="chute" aria-hidden="true"></div><div class="vending-status" role="status"></div>'
  const tray=unit.firstChild,status=unit.lastChild
- function coin(){
-  const token=document.createElement('span')
-  token.className='coin'
-  token.innerHTML='1<b>Token</b>'
-  tray.replaceChildren(token)
-  return token
+ function showCoin(){
+  const coin=new Image(48,48)
+  coin.className='coin'
+  coin.alt=''
+  coin.src='assets/collage/coin.webp'
+  tray.replaceChildren(coin)
+  return coin
  }
- coin()
+ showCoin()
  for(const [flavour,name] of Object.entries(drinks)){
   const pick=document.createElement('button')
   pick.className='vend '+flavour
-  pick.setAttribute('aria-label','Get '+name+' for one token')
+  pick.setAttribute('aria-label','Get '+name+' for 100 yen')
   pick.textContent=name
   pick.onclick=()=>{
    if(unit.hasAttribute('aria-busy'))return
-   const token=coin()
+   const coin=tray.querySelector('.coin')||showCoin()
    status.textContent=''
    function release(){
     if(!unit.isConnected)return
     unit.removeAttribute('aria-busy')
     const drink=drinkCan(flavour)
     tray.replaceChildren(drink)
-    setTimeout(()=>{if(drink.isConnected)coin()},3200)
-    status.textContent=name+' dispensed. One token used.'
+    setTimeout(()=>{if(drink.isConnected)showCoin()},3200)
+    status.textContent=name+' dispensed. One 100-yen coin used.'
     onVend?.(flavour)
    }
    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return release()
    unit.setAttribute('aria-busy','true')
-   const pay=token.animate([
+   const pay=coin.animate([
     {transform:'translateY(0)'},{transform:'translateY(-4px) rotate(12deg)',offset:.28},
     {transform:'translateY(2px) scaleX(.24)',offset:.6},{transform:'translateY(64px) scaleX(.24)'}
    ],{duration:470,easing:'steps(8)',fill:'forwards'})
