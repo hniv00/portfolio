@@ -3,7 +3,7 @@ import {benchConversation,bindBench,leaveBench} from './bench.js?v=41'
 import {islandOrigin} from './backstage.js?v=7'
 import {quickMenu,passPrint,portrait,issuePass,directory,markStops} from './welcome.js?v=31'
 import {businessCard} from './card.js?v=34'
-import {titles} from './titles.js?v=1'
+import {titles,slugs} from './titles.js?v=2'
 import {paper} from './paper.js?v=2'
 import {tide,weatherLayer,bulletin} from './tide.js?v=15'
 import {passport,bindPass} from './stations.js?v=33'
@@ -124,11 +124,17 @@ function go(id){
 let navigation=0
 async function render(){
  const request=++navigation
- const route=location.hash.slice(1)
- let gallery
+ let route=location.hash.slice(1)
+ // Links shared before the case studies had names, #case0 to #case3.
  if(/^case[0-3]$/.test(route)){
+  route=slugs[+route.at(-1)]
+  history.replaceState(history.state,'','#'+route)
+ }
+ const show=slugs.indexOf(route),isCase=show>=0
+ let gallery
+ if(isCase){
   try{
-   gallery=await import('./exhibition.js?v=43')
+   gallery=await import('./exhibition.js?v=44')
   }catch{
    if(request!==navigation)return
    gallery=null
@@ -143,7 +149,7 @@ async function render(){
  clearTimeout(timeout)
  releasePage?.();releasePage=null
  clearWeather?.()
- if(!gallery&&/^case[0-3]$/.test(route)){
+ if(!gallery&&isCase){
   page=route
   main.className='offline'
   main.setAttribute('aria-label','Project unavailable')
@@ -155,16 +161,15 @@ async function render(){
  let id=route
  if(id==='visitors'||id==='backstage')id='museum'
  if(id==='work')id='museum'
- const isCase=/^case[0-3]$/.test(id)
  page=Object.hasOwn(views,id)||isCase?id:'ferry'
  const stop=isCase?'museum':page
  if(Object.hasOwn(venues,stop)){state.spot=stop;state.location=world.doors[stop];state.wasWide=wide.matches;state.wasPanorama=panorama.matches;collect(state.visited,stop)}
- if(isCase)collect(state.torn,Number(id.at(-1)))
+ if(isCase)collect(state.torn,show)
  main.className=page
- const section=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[1]))
+ const section=(isCase?titles[show]:({landing:'The pier',ferry:'Design Islands · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[1]))
  document.title=page==='ferry'?'Veronika Hniličková · Senior Product Designer · Design Islands':section+' · Veronika Hniličková'
  main.setAttribute('aria-label',section)
- const content=isCase?gallery.exhibition(+id.at(-1),state.who):views[page]()
+ const content=isCase?gallery.exhibition(show,state.who):views[page]()
  main.innerHTML=content.replace(/assets\/(?:collage|projects)\/[\w.-]+/g,p=>window.festivalFiles?.[p]||p)
  if(['studio','post','info'].includes(page)){
   const aside=document.createElement('div'),detail=document.createElement('div')
@@ -194,7 +199,7 @@ async function render(){
  }
  if(isCase){
   if(previous==='museum')main.classList.add('from-ticket')
-  const releaseGallery=gallery.bindGallery(main),stopAudio=gallery.bindGuide(main,cases[+id.at(-1)])
+  const releaseGallery=gallery.bindGallery(main),stopAudio=gallery.bindGuide(main,cases[show])
   releasePage=()=>{releaseGallery();stopAudio()}
  }
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
@@ -225,11 +230,11 @@ async function render(){
  if(page!=='map')buildingsIn(main)
  if(page==='bench')movie=bindBench(main,reduce)
  if(page==='museum'){
-  const returning=/^case[0-3]$/.test(previous)
+  const returning=slugs.includes(previous)
   movie=shoeCheck(main,state.who,reduce,returning)
   if(returning){
    main.classList.add('returning')
-   const id=previous.at(-1),ticket=main.querySelector('[data-ticket="'+id+'"]')
+   const id=String(slugs.indexOf(previous)),ticket=main.querySelector('[data-ticket="'+id+'"]')
    ticket.focus({preventScroll:true})
    if(ticketPosition?.id===id && ticketPosition.width===innerWidth)
     window.scrollBy({top:ticket.getBoundingClientRect().top-ticketPosition.top,behavior:'instant'})
@@ -263,11 +268,11 @@ document.addEventListener('click',e=>{
   if(main.classList.contains('entering'))return
   ticketPosition={id:b.dataset.ticket,top:b.getBoundingClientRect().top,width:innerWidth}
   clearTimeout(timeout);const i=+b.dataset.ticket
-  if(reduce.matches)return go('case'+i)
+  if(reduce.matches)return go(slugs[i])
   movie.enter()
   const stub=b.querySelector('b')
   stub.style.setProperty('--pull',getComputedStyle(stub).transform)
-  b.classList.add('rip');timeout=setTimeout(()=>go('case'+i),585);return
+  b.classList.add('rip');timeout=setTimeout(()=>go(slugs[i]),585);return
  }
  if(b.dataset.locate)locatePrint={id:b.dataset.locate,fresh:b.hasAttribute('data-fresh')}
  const id=b.dataset.go
