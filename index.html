@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+ // Keep file paths working when the address changes to a case study, such as /ad-intelligence/.
+ const base = document.createElement('base')
+ base.href = new URL('.', location.href.split(/[?#]/)[0])
+ document.currentScript.after(base)
+</script>
 <meta name="theme-color" content="#fcf7ed">
 <title>Veronika Hniličková · Senior Product Designer · Design Islands</title>
 <meta name="description" content="Veronika Hniličková is a senior product designer and former developer who leads Experience at Ciklum. Explore four case studies, her CV, talks and workshops.">
@@ -19,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/collage/ticket-v-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/collage/ticket-v.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/collage/ticket-v-180.png">
-<link rel="modulepreload" href="js/collage.js?v=66">
+<link rel="modulepreload" href="js/collage.js?v=67">
 <link rel="preload" href="assets/collage/worksans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/collage.css?v=50">
 <link rel="stylesheet" href="css/stage.css?v=10">
@@ -76,4 +82,4 @@
   <a href="mailto:hnilickova.vh@gmail.com">hnilickova.vh@gmail.com</a><br><a href="https://www.linkedin.com/in/veronika-hnilickova/">LinkedIn ↗</a>
  </article>
 </main>
-</div><script type="module" src="js/collage.js?v=66"></script></body></html>
+</div><script type="module" src="js/collage.js?v=67"></script></body></html>

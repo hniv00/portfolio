@@ -116,21 +116,28 @@ function dock(){
  state.wideScale=0
  save()
 }
+// Case studies have their own path, /ad-intelligence/. Every other place is a #hash on the home page.
+const home=new URL('.',document.baseURI).pathname
+const address=id=>home+(slugs.includes(id)?id+'/'+location.search:location.search+'#'+id)
+function currentRoute(){
+ const place=location.hash.slice(1)
+ // Links shared before the case studies had names, #case0 to #case3.
+ if(/^case[0-3]$/.test(place))return slugs[+place.at(-1)]
+ return place||slugs.find(slug=>location.pathname===home+slug+'/')||''
+}
 function go(id){
  if(page==='landing'&&id==='map')arriving=true
- if(page==='landing'&&id!=='landing'){location.replace('#'+id);return}
- if(id===page)render();else location.hash=id
+ if(id===page){render();return}
+ history[page==='landing'?'replaceState':'pushState'](null,'',address(id))
+ setTimeout(render)
 }
-let navigation=0
+let navigation=0,shown
 async function render(){
  const request=++navigation
- let route=location.hash.slice(1)
- // Links shared before the case studies had names, #case0 to #case3.
- if(/^case[0-3]$/.test(route)){
-  route=slugs[+route.at(-1)]
-  history.replaceState(history.state,'','#'+route)
- }
+ const route=currentRoute()
  const show=slugs.indexOf(route),isCase=show>=0
+ if(route&&location.pathname+location.search+location.hash!==address(route))history.replaceState(history.state,'',address(route))
+ shown=location.href
  let gallery
  if(isCase){
   try{
@@ -203,7 +210,7 @@ async function render(){
   releasePage=()=>{releaseGallery();stopAudio()}
  }
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
- if(previous||location.hash)main.focus({preventScroll:true})
+ if(previous||route)main.focus({preventScroll:true})
  window.scrollTo(0,0)
  if(page==='map'){
   movie=world.startWorld({main,state,save,go,reduce,findOnMap})
@@ -317,5 +324,9 @@ reduce.addEventListener('change',()=>{
 
 })
 tide()
-addEventListener('hashchange',render)
+// Every page sets its own scroll position.
+history.scrollRestoration='manual'
+const arrive=()=>{if(location.href!==shown)render()}
+addEventListener('popstate',arrive)
+addEventListener('hashchange',arrive)
 render()

@@ -4,7 +4,7 @@ The collage edition runs from `index.html`. Serve this directory over HTTP, for 
 
 ## Collage edition
 
-- Go directly to `#map`, `#museum`, `#studio`, `#post`, `#pass` or a case study: `#ad-intelligence`, `#nordic-bank`, `#egov-justice` or `#mingly`. The names live in `js/titles.js`. Old `#case0` through `#case3` links still work. All work stays accessible without collecting stamps.
+- Go directly to `#map`, `#museum`, `#studio`, `#post`, `#pass`, or to a case study at `/ad-intelligence/`, `/nordic-bank/`, `/egov-justice/` or `/mingly/`. The names live in `js/titles.js`. Each has a folder with the same name, whose `index.html` holds its share preview and opens the case study. Old `#case0` through `#case3` links still work. All work stays accessible without collecting stamps.
 - Choosing a character takes you to the pier and onto the map. A stamped pass slides into Menu. It never blocks the map. With reduced motion the visitor gets a still pass. Menu lists each portfolio section with its location. The map controls float above the bottom edge.
 - The pass links to the four case studies in the museum, the island map and the festival guide. Each unused stamp shows where to find its story. Replaying the ferry returns the character to the pier without clearing the collection.
 - Art direction. Use warm monochrome photographic cutouts for people, buildings and vehicles. Use printed paper for scenery and large areas of colour. Use simple shapes for route lines, controls, seals and weather symbols. Motion follows the paper cutouts in short steps. Keep texture inside each piece. The boarding screen, arrival film and map share a single ferry print.
