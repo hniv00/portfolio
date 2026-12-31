@@ -3,7 +3,7 @@ export {bindGuide}
 import {caseStudies} from './content.js?v=36'
 import {caseDetails} from './cases.js?v=25'
 
-import {titles} from './titles.js?v=1'
+import {titles,slugs} from './titles.js?v=2'
 const number=n=>String(n+1).padStart(2,'0')
 const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
 const caption=s=>s.replaceAll('"','&quot;')
@@ -103,7 +103,7 @@ export function exhibition(i,who){
    </article>
   </div>
   <footer class="exit"><button data-go="museum">← All exhibitions</button>
-   <button data-go="case${next}">Next exhibition →</button></footer>
+   <button data-go="${slugs[next]}">Next exhibition →</button></footer>
   <dialog class="viewer" aria-label="Exhibition detail">
    <div class="viewer-head"><span>${titles[i]}</span><button data-close>Close ×</button></div>
    <div class="frame"><img alt=""></div>
